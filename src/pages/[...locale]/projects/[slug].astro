@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import { portfolio } from "../../../data";
+import { portfolio, filled } from "../../../data";
 import { status } from "../../../content/taxonomy";
 import Layout from "../../../Layout.astro";
 import Contacts from "../../../Contacts.astro";
@@ -25,6 +25,8 @@ const labels = {
   docs: t("Documentation", "תיעוד"),
   video: t("Video", "סרטון"),
 };
+const role = filled(p.role) ? p.role : "";
+const stack = p.stack.filter((s) => filled(s.name) && filled(s.why));
 const links = Object.keys(labels).filter((k) => p.links[k]);
 const nearby = [-1, 1].map(
   (d) => projects[(i + d + projects.length) % projects.length],
@@ -52,7 +54,7 @@ const quick =
         <span class={"status s-" + p.status}>
           {status[p.status][Number(he)]}
         </span>
-        {[p.year, p.role, p.duration, p.license].filter(Boolean).map((x) => (
+        {[p.year, role, p.duration, p.license].filter(Boolean).map((x) => (
           <span>· {x}</span>
         ))}
       </div>
@@ -126,30 +128,34 @@ const quick =
           </div>
         </section>
       )}
-      <section class="row">
-        <h2 class="label side">{t("Tech stack", "טכנולוגיות")}</h2>
-        <dl class="stack">
-          {p.stack.map((s) => (
-            <div>
-              <dt>{s.name}</dt>
-              <dd>{s.why}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section class="row">
-        <h2 class="label side">{t("My role", "התפקיד שלי")}</h2>
-        <div class="content">
-          {p.role}
-          {p.contributions && (
-            <ul>
-              {p.contributions.map((c) => (
-                <li>{c}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
+      {stack.length > 0 && (
+        <section class="row">
+          <h2 class="label side">{t("Tech stack", "טכנולוגיות")}</h2>
+          <dl class="stack">
+            {stack.map((s) => (
+              <div>
+                <dt>{s.name}</dt>
+                <dd>{s.why}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {(role || p.contributions) && (
+        <section class="row">
+          <h2 class="label side">{t("My role", "התפקיד שלי")}</h2>
+          <div class="content">
+            {role}
+            {p.contributions && (
+              <ul>
+                {p.contributions.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
       <section class="row">
         <h2 class="label side">{t("Links", "קישורים")}</h2>
         <div class="content">

@@ -1,10 +1,10 @@
 ---
 name: "Zvi Meir"
-eyebrow: "Placeholder · Role"
-lead: "[Placeholder] What I build"
-email: "Email [Placeholder]"
-linkedin: "LinkedIn [Placeholder]"
-timeline: [{"year":"—","title":"[Placeholder] Role or degree 1","detail":"[Placeholder] Focus area"},{"year":"—","title":"[Placeholder] Role or degree 2","detail":"[Placeholder] Focus area"},{"year":"—","title":"[Placeholder] Role or degree 3","detail":"[Placeholder] Focus area"}]
+eyebrow: "Industrial Engineer · Founder"
+lead: ""
+email: ""
+linkedin: "https://www.linkedin.com/in/zvimeir"
+timeline: [{"year": "2015–2020", "title": "Military service: combat to technology", "detail": "Combat soldier and ops-room commander, then intelligence officer, then innovation and technology officer matching new technologies to needs in the field."}, {"year": "2021–2025", "title": "B.Sc. in Industrial Engineering & Management", "detail": "Ruppin Academic Center, majoring in information systems."}, {"year": "2024–2025", "title": "Co-founder, ai360", "detail": "A platform for small businesses covering inventory, an online store and marketing campaigns. It began as my fourth-year final project, and I led product definition and customer research."}, {"year": "2025–2026", "title": "Founder, TesseraSense", "detail": "A Wi-Fi sensing startup for locating people trapped under rubble. I built the research prototypes."}, {"year": "2026", "title": "Building with AI agents", "detail": "I design, architect and quality-check AI agent systems, including a Hebrew birding guide site of about 786 pages."}]
 ---
 
 For as long as I can remember, I've loved solving problems.

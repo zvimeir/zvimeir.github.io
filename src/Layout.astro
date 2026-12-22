@@ -1,4 +1,4 @@
-﻿---
+---
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/heebo/wght.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
@@ -87,10 +87,10 @@ const today = new Date().toISOString().slice(0, 10);
         <div class="fine">
           <span>
             © {today.slice(0, 4)} {a.name} · {he ? "נבנה עם" : "Built with"}{" "}
-            Astro
+            <bdi lang="en">Astro</bdi>
           </span>
           <span>
-            {he ? "עדכון אחרון" : "Last updated"} <time>{today}</time>
+            {he ? "עדכון אחרון" : "Last updated"} <time dir="ltr">{today}</time>
           </span>
         </div>
       </div>

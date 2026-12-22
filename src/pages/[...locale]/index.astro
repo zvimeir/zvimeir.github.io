@@ -1,7 +1,9 @@
 ---
 import Layout from "../../Layout.astro";
 import Contacts from "../../Contacts.astro";
-import { portfolio } from "../../data";
+import Bidi from "../../Bidi.astro";
+import { render } from "astro:content";
+import { portfolio, filled } from "../../data";
 import { domain, tech, status } from "../../content/taxonomy";
 export async function getStaticPaths() {
   return Promise.all(
@@ -13,6 +15,7 @@ export async function getStaticPaths() {
 }
 const { he, about, projects, home } = Astro.props;
 const a = about.data;
+const { Content: AboutBody } = await render(about);
 const tax = { domain, tech, status };
 const names = he
   ? ["תחום", "טכנולוגיה", "סטטוס"]
@@ -39,8 +42,39 @@ const placeholder = he
       <div>
         <div class="label">{a.eyebrow}</div>
         <h1>{a.name}</h1>
-        <p class="lede">{a.lead}</p>
-        <p class="about">{about.body}</p>
+        {filled(a.lead) && <p class="lede">{a.lead}</p>}
+        <div class="about" id="about-text">
+          <AboutBody />
+        </div>
+        <button
+          class="read-more"
+          type="button"
+          hidden
+          aria-expanded="false"
+          aria-controls="about-text"
+          data-more={he ? "קרא עוד" : "Read more"}
+          data-less={he ? "הצג פחות" : "Show less"}
+        >
+          {he ? "קרא עוד" : "Read more"}
+        </button>
+        <script is:inline>
+          (() => {
+            const box = document.getElementById("about-text");
+            const btn = box.nextElementSibling;
+            box.classList.add("clamp");
+            if (box.scrollHeight <= box.clientHeight + 2) {
+              box.classList.remove("clamp");
+              return;
+            }
+            btn.hidden = false;
+            btn.onclick = () => {
+              const open = btn.getAttribute("aria-expanded") !== "true";
+              btn.setAttribute("aria-expanded", String(open));
+              box.classList.toggle("clamp", !open);
+              btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+            };
+          })();
+        </script>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">
             {he ? "לפרויקטים" : "View projects"} ↓
@@ -53,9 +87,13 @@ const placeholder = he
         <ol reversed>
           {a.timeline.map((x, i) => (
             <li class:list={{ now: i === 0 }}>
-              <time>{x.year}</time>
-              <strong>{x.title}</strong>
-              <span>{x.detail}</span>
+              <time dir="ltr">{x.year}</time>
+              <strong>
+                <Bidi t={x.title} he={he} />
+              </strong>
+              <span>
+                <Bidi t={x.detail} he={he} />
+              </span>
             </li>
           ))}
         </ol>

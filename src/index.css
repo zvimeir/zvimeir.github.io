@@ -288,6 +288,39 @@ svg {
   margin: 0 0 28px;
   max-width: 58ch;
 }
+.about p {
+  margin: 0 0 1em;
+}
+.about p:last-child {
+  margin-bottom: 0;
+}
+.about.clamp {
+  max-height: calc(5 * 1.7em);
+  max-height: 5lh;
+  overflow: hidden;
+  margin-bottom: 8px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+.read-more {
+  all: unset;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0 0 24px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.read-more:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.read-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -907,6 +940,10 @@ footer {
   font-family: var(--mono);
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+[lang="he"] .fine {
+  font-family: var(--font);
+  font-size: 0.8rem;
 }
 .fine a {
   color: var(--text-muted);

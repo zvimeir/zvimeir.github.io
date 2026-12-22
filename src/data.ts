@@ -40,3 +40,23 @@ export async function portfolio(lang: string) {
     );
   return { projects, about, lang, he, home: he ? "/he/" : "/" };
 }
+// Hide a field while it is empty or still a placeholder.
+export const filled = (s?: string | null) =>
+  !!s && !/placeholder|להשלמה/i.test(s);
+// Split Hebrew text into Latin runs (rendered in <bdi>) and the rest, so
+// punctuation such as the final dot of "B.Sc." stays attached to its word.
+export function isolate(s: string, he: boolean) {
+  if (!he) return [{ t: s, en: false }];
+  const out: { t: string; en: boolean }[] = [];
+  let last = 0;
+  for (const m of s.matchAll(/[A-Za-z][A-Za-z0-9+&-]*(?:\.[A-Za-z0-9]+)*/g)) {
+    let t = m[0];
+    const end = m.index! + t.length;
+    if (t.includes(".") && s[end] === ".") t += ".";
+    if (m.index! > last) out.push({ t: s.slice(last, m.index), en: false });
+    out.push({ t, en: true });
+    last = m.index! + t.length;
+  }
+  if (last < s.length) out.push({ t: s.slice(last), en: false });
+  return out;
+}

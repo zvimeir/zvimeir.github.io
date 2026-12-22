@@ -90,8 +90,8 @@ export const collections = {
     schema: z.object({
       name: text,
       eyebrow: text,
-      lead: text,
-      email: text,
+      lead: z.string().trim(),
+      email: z.string().trim(),
       linkedin: text,
       timeline: z
         .array(z.object({ year: text, title: text, detail: text }))

@@ -1,0 +1,6 @@
+---
+import { isolate } from "./data";
+const { t, he } = Astro.props;
+---
+
+{isolate(t, he).map((r) => (r.en ? <bdi lang="en">{r.t}</bdi> : r.t))}

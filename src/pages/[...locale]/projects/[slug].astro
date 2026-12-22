@@ -46,7 +46,12 @@ const quick =
       {p.title}
     </nav>
     <header class="title">
-      <h1>{p.title}</h1>
+      <h1>
+        {p.logo && (
+          <img class="emblem" src={p.logo} alt="" width="48" height="48" />
+        )}
+        {p.title}
+      </h1>
       <p class="pitch">{p.pitch}</p>
     </header>
     <div class="metabar">

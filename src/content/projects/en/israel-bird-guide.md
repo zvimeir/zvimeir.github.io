@@ -10,8 +10,9 @@ domain: ["web"]
 tech: []
 status: "live"
 year: null
-cover: {"src":"/bird.svg","alt":"Three bird entries in a field guide"}
-hero: {"type":"image","src":"/bird.svg","alt":"Three bird entries in a field guide","caption":"A guide to birds found in Israel"}
+logo: "/israel-bird-guide-logo.png"
+cover: {"src":"/israel-bird-guide-home.webp","alt":"Home page of the Israel Bird Guide site, with a hoopoe photo and species search"}
+hero: {"type":"image","src":"/israel-bird-guide-home.webp","alt":"Home page of the Israel Bird Guide site, with a hoopoe photo and species search","fit":"cover","caption":"A guide to birds found in Israel"}
 links: {"demo":"https://israelbirdguide.com/"}
 featured: true
 order: 1

@@ -213,6 +213,9 @@ const placeholder = he
           </div>
           <div class="body">
             <h3>
+              {p.logo && (
+                <img class="emblem" src={p.logo} alt="" width="22" height="22" />
+              )}
               <a class="stretch" href={home + "projects/" + p.slug + "/"}>
                 {p.title}
               </a>

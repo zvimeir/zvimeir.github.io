@@ -1,6 +1,6 @@
 :root {
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --font: "Inter Variable", "Heebo Variable", system-ui, sans-serif;
+  --font: "Inter Variable", "Rubik Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono", monospace;
   --gutter: 16px;
   --code-bg: #0b0e10;
@@ -25,7 +25,7 @@
   color-scheme: dark;
 }
 :root[lang="he"] {
-  --font: "Heebo Variable", "Inter Variable", system-ui, sans-serif;
+  --font: "Rubik Variable", "Inter Variable", system-ui, sans-serif;
 }
 @media (min-width: 641px) {
   :root {
@@ -994,4 +994,23 @@ footer {
 }
 .ph-mut-s {
   stroke: var(--text-muted);
+}
+
+/* Screenshot heroes fill the frame from the top */
+.hero-media img.fill {
+  object-fit: cover;
+  object-position: top;
+}
+/* Project emblem next to the title */
+.emblem {
+  display: inline-block;
+  vertical-align: -0.15em;
+  width: 1em;
+  height: 1em;
+  border-radius: 22%;
+  margin-inline-end: 0.4em;
+}
+.card h3 .emblem {
+  margin: 0;
+  flex: none;
 }

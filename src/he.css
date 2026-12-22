@@ -1,0 +1,56 @@
+/* Hebrew typography. Latin-oriented styling (tracking, uppercase, mono UI
+   labels) is switched off, and one family covers Hebrew and Latin. */
+:root[lang="he"] {
+  --font: "Rubik Variable", system-ui, sans-serif;
+  --mono: var(--font);
+}
+[lang="he"] body {
+  line-height: 1.75;
+  font-weight: 400;
+}
+[lang="he"] body * {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+[lang="he"] :is(pre, code, kbd) {
+  font-family: "JetBrains Mono", monospace;
+}
+[lang="he"] :is(time, .yr, .n, .count) {
+  font-variant-numeric: tabular-nums;
+}
+[lang="he"] .hero h1 {
+  font-weight: 600;
+  line-height: 1.15;
+}
+[lang="he"] :is(h2, h3, .card h3, .cta h2, .section-head h2) {
+  font-weight: 500;
+}
+[lang="he"] .label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+[lang="he"] .about {
+  font-size: 1.05em;
+}
+[lang="he"] .about.clamp {
+  max-height: calc(5 * 1.75em);
+  max-height: 5lh;
+}
+[lang="he"] .xp strong {
+  font-weight: 600;
+  font-size: 1rem;
+}
+[lang="he"] .xp span {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+[lang="he"] .xp time {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+[lang="he"] .card p {
+  line-height: 1.7;
+}
+[lang="he"] .btn {
+  font-weight: 500;
+}

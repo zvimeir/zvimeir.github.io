@@ -1,9 +1,13 @@
-﻿import { defineCollection, z } from "astro:content";
+import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { domain, tech, status } from "./content/taxonomy";
 const text = z.string().trim().min(1);
 const keys = (map: object) => z.enum(Object.keys(map) as [string, ...string[]]);
-const image = z.object({ src: text, alt: text });
+const image = z.object({
+  src: text,
+  alt: text,
+  fit: z.enum(["cover", "contain"]).optional(),
+});
 const media = image
   .extend({
     type: z.enum(["image", "loop", "video", "youtube"]),
@@ -50,6 +54,7 @@ const original = copy
     tech: z.array(keys(tech)).max(6),
     status: keys(status),
     year: z.number().int().nullable(),
+    logo: text.optional(),
     cover: image,
     hero: media,
     links: z

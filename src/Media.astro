@@ -8,6 +8,7 @@ const { m, he, n } = Astro.props;
       <img
         src={m.src}
         alt={m.alt}
+        class={m.fit === "cover" ? "fill" : undefined}
         loading={n === 1 ? "eager" : "lazy"}
         fetchpriority={n === 1 ? "high" : "auto"}
       />

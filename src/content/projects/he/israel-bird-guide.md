@@ -45,8 +45,6 @@ caption: "דף הבית של האתר israelbirdguide.com"
 <figure class="phone"><img src="/birding/sites.webp" alt="דף אתרי הצפרות בישראל" width="260" height="253" loading="lazy" /><figcaption>אתרי צפרות</figcaption></figure>
 </div>
 
-<figure class="wide"><img src="/israel-bird-guide-home.webp" alt="דף הבית של אתר מדריך הצפרות, עם תמונת דוכיפת וחיפוש מינים" width="1600" height="1000" loading="lazy" /><figcaption>דף הבית של <bdi dir="ltr">israelbirdguide.com</bdi></figcaption></figure>
-
 <aside class="cta-box">
 <img src="/israel-bird-guide-logo.png" alt="" width="64" height="64" />
 <p><strong>האתר פתוח לכולם.</strong> עיינו בו, ואפילו התקינו אותו כאפליקציה בטלפון.</p>

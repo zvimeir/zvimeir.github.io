@@ -54,8 +54,6 @@ There is only so much information you can fit into one. So I decided to build a 
 <figure class="phone"><img src="/birding/sites.webp" alt="The page of birding sites in Israel" width="260" height="253" loading="lazy" /><figcaption>Birding sites</figcaption></figure>
 </div>
 
-<figure class="wide"><img src="/israel-bird-guide-home.webp" alt="Home page of the Israel Bird Guide site, with a hoopoe photo and species search" width="1600" height="1000" loading="lazy" /><figcaption>The home page of israelbirdguide.com</figcaption></figure>
-
 <aside class="cta-box">
 <img src="/israel-bird-guide-logo.png" alt="" width="64" height="64" />
 <p><strong>The site is open to everyone.</strong> Browse it, and even install it as an app on your phone.</p>

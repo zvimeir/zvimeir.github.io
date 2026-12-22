@@ -1,0 +1,21 @@
+---
+const { email, linkedin } = Astro.props.about.data;
+---
+
+<a class="btn btn-ghost" href="https://github.com/zvimeir" lang="en">
+  GitHub ↗
+</a>
+{linkedin.startsWith("https://") ? (
+  <a class="btn btn-ghost" href={linkedin}>
+    LinkedIn ↗
+  </a>
+) : (
+  <span class="label">{linkedin}</span>
+)}
+{email.includes("@") ? (
+  <a class="btn btn-primary" href={"mailto:" + email}>
+    {email}
+  </a>
+) : (
+  <span class="label">{email}</span>
+)}

@@ -1,0 +1,267 @@
+---
+import { render } from "astro:content";
+import { portfolio } from "../../../data";
+import { status } from "../../../content/taxonomy";
+import Layout from "../../../Layout.astro";
+import Contacts from "../../../Contacts.astro";
+import Media from "../../../Media.astro";
+import "../../../project.css";
+export async function getStaticPaths() {
+  const sites = await Promise.all(["en", "he"].map(portfolio));
+  return sites.flatMap((site) =>
+    site.projects.map((p, i) => ({
+      params: { locale: site.he ? "he" : undefined, slug: p.slug },
+      props: { ...site, p, i },
+    })),
+  );
+}
+const { projects, home, p, i, he, about } = Astro.props;
+const { Content } = await render(p.entry);
+const t = (en, heb) => (he ? heb : en);
+const labels = {
+  demo: t("Live site", "לאתר"),
+  code: t("View code", "לקוד"),
+  readme: "README",
+  docs: t("Documentation", "תיעוד"),
+  video: t("Video", "סרטון"),
+};
+const links = Object.keys(labels).filter((k) => p.links[k]);
+const nearby = [-1, 1].map(
+  (d) => projects[(i + d + projects.length) % projects.length],
+);
+const quick =
+  p.quickStart?.code ??
+  (p.variant === "tool" && p.links.code
+    ? "git clone " + p.links.code + ".git\ncd " + p.slug + "\ngit status"
+    : "");
+---
+
+<Layout {...Astro.props}>
+  <Contacts slot="contacts" about={about} />
+  <div class="wrap">
+    <nav class="crumbs">
+      <a href={home + "#projects"}>{he ? "→ פרויקטים" : "← Projects"}</a> /{" "}
+      {p.title}
+    </nav>
+    <header class="title">
+      <h1>{p.title}</h1>
+      <p class="pitch">{p.pitch}</p>
+    </header>
+    <div class="metabar">
+      <div class="metas">
+        <span class={"status s-" + p.status}>
+          {status[p.status][Number(he)]}
+        </span>
+        {[p.year, p.role, p.duration, p.license].filter(Boolean).map((x) => (
+          <span>· {x}</span>
+        ))}
+      </div>
+      <div class="btns">
+        {links.slice(0, 2).map((k, j) => (
+          <a class:list={["btn", { "btn-primary": !j }]} href={p.links[k]}>
+            {labels[k]} ↗
+          </a>
+        ))}
+        {p.links.demo && !p.links.code && (
+          <a class="btn" href="#story">
+            {t("Case study", "על הפרויקט")}
+          </a>
+        )}
+      </div>
+    </div>
+    <Media m={p.hero} he={he} n={1} />
+    <article class="doc" id="story">
+      {p.why && (
+        <section class="row">
+          <h2 class="side label">{t("Why I built this", "למה בניתי את זה")}</h2>
+          <blockquote>{p.why}</blockquote>
+        </section>
+      )}
+      <div class="story">
+        <Content />
+      </div>
+      {p.metrics && (
+        <div class="metrics">
+          {p.metrics.map((m) => (
+            <div class="metric">
+              <b>{m.value}</b>
+              {m.label}
+            </div>
+          ))}
+        </div>
+      )}
+      {p.steps && (
+        <section class="row">
+          <h2 class="side label">{t("How it works", "איך זה עובד")}</h2>
+          <ol class="steps">
+            {p.steps.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {p.gallery && (
+        <div class="gallery">
+          {p.gallery.map((m, j) => (
+            <div>
+              <Media m={m} he={he} n={j + 2} />
+              {m.type === "image" && (
+                <button class="btn" data-zoom>
+                  {t("Enlarge", "הגדלה")}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {quick && (
+        <section class="row">
+          <h2 class="label side">{t("Quick start", "התחלה מהירה")}</h2>
+          <div class="content">
+            <div class="code-wrap">
+              <pre class="code" dir="ltr"><code>{quick}</code></pre>
+              <button class="copy">{t("Copy", "העתקה")}</button>
+            </div>
+            {p.links.readme && <a href={p.links.readme}>README ↗</a>}
+          </div>
+        </section>
+      )}
+      <section class="row">
+        <h2 class="label side">{t("Tech stack", "טכנולוגיות")}</h2>
+        <dl class="stack">
+          {p.stack.map((s) => (
+            <div>
+              <dt>{s.name}</dt>
+              <dd>{s.why}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section class="row">
+        <h2 class="label side">{t("My role", "התפקיד שלי")}</h2>
+        <div class="content">
+          {p.role}
+          {p.contributions && (
+            <ul>
+              {p.contributions.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+      <section class="row">
+        <h2 class="label side">{t("Links", "קישורים")}</h2>
+        <div class="content">
+          <div class="links">
+            {links.map((k) => (
+              <a class="lk" href={p.links[k]}>
+                <span class="ic">↗</span>
+                <span>
+                  <b>{labels[k]}</b>
+                  <small dir="ltr">{new URL(p.links[k]).hostname}</small>
+                </span>
+              </a>
+            ))}
+          </div>
+          {!p.links.code && p.links.demo && (
+            <small>{t("Source is private", "קוד המקור פרטי")}</small>
+          )}
+        </div>
+      </section>
+    </article>
+    <nav class="pn">
+      {nearby.map((item, j) => (
+        <a
+          class={j ? "next" : "prev"}
+          href={home + "projects/" + item.slug + "/"}
+        >
+          <img class="thumb" loading="lazy" src={item.cover.src} alt="" />
+          <span>
+            <span class="label">
+              {j ? t("Next →", "הבא ←") : t("← Previous", "→ הקודם")}
+            </span>
+            <b>{item.title}</b>
+          </span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</Layout>
+<style>
+  .story {
+    display: grid;
+    gap: 12px;
+    margin-block-end: 56px;
+  }
+  .story :global(h2) {
+    margin: 0;
+    color: var(--text-muted);
+    font:
+      500 0.8rem var(--mono),
+      var(--font);
+    text-transform: uppercase;
+  }
+  .story :global(p) {
+    margin: 0 0 24px;
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 18px;
+    max-width: 720px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    margin-block-end: 48px;
+  }
+  @media (min-width: 1024px) {
+    .story {
+      grid-template-columns: 160px minmax(0, 720px);
+      gap: 24px;
+    }
+    .story :global(h2) {
+      position: sticky;
+      top: 80px;
+      align-self: start;
+    }
+    .story :global(p) {
+      grid-column: 2;
+    }
+  }
+</style>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>(".crumbs a");
+  try {
+    back.search = sessionStorage.getItem("filters") || "";
+  } catch {}
+  const copy = document.querySelector<HTMLButtonElement>(".copy");
+  if (copy)
+    copy.onclick = async () => {
+      const he = document.documentElement.lang === "he";
+      try {
+        await navigator.clipboard.writeText(
+          document.querySelector("pre code").textContent,
+        );
+        copy.textContent = he ? "הועתק" : "Copied";
+      } catch {
+        copy.textContent = he ? "העתקה ידנית" : "Copy manually";
+      }
+    };
+  document.querySelectorAll<HTMLButtonElement>("[data-zoom]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const d = document.createElement("dialog"),
+          close = document.createElement("button");
+        const img = b.parentElement
+          .querySelector("img")
+          .cloneNode() as HTMLImageElement;
+        img.style.cssText = "display:block;max-width:85vw;max-height:80vh";
+        close.textContent = "×";
+        close.onclick = () => d.close();
+        d.onclose = () => d.remove();
+        d.append(close, img);
+        document.body.append(d);
+        d.showModal();
+      }),
+  );
+</script>

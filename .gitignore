@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.cache/
+.codex_out.txt
+*.bak_codex

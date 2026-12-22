@@ -1,0 +1,83 @@
+---
+const { m, he, n } = Astro.props;
+---
+
+<figure>
+  <div class="hero-media">
+    {m.type === "image" ? (
+      <img
+        src={m.src}
+        alt={m.alt}
+        loading={n === 1 ? "eager" : "lazy"}
+        fetchpriority={n === 1 ? "high" : "auto"}
+      />
+    ) : m.type === "youtube" ? (
+      <>
+        <img src={m.poster} alt={m.alt} />
+        <button
+          class="play"
+          data-video={m.src}
+          aria-label={(he ? "הפעלה " : "Play ") + m.alt}
+        >
+          <span>▶</span>
+        </button>
+      </>
+    ) : (
+      <video
+        controls
+        playsinline
+        preload="none"
+        muted={m.type === "loop"}
+        loop={m.type === "loop"}
+        poster={m.poster}
+        src={m.src}
+        aria-label={m.alt}
+      >
+        {m.captions && (
+          <track
+            kind="captions"
+            default
+            src={m.captions}
+            srclang={he ? "he" : "en"}
+          />
+        )}
+      </video>
+    )}
+  </div>
+  <figcaption>
+    {he ? "איור" : "Fig."} {n} — {m.caption}
+  </figcaption>
+  {m.transcript && (
+    <details>
+      <summary>{he ? "תמלול" : "Transcript"}</summary>
+      {m.transcript}
+    </details>
+  )}
+</figure>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-video]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const frame = document.createElement("iframe");
+        frame.src =
+          "https://www.youtube-nocookie.com/embed/" +
+          b.dataset.video +
+          "?autoplay=1&cc_load_policy=1";
+        frame.title = b.getAttribute("aria-label");
+        frame.allow = "autoplay; fullscreen";
+        b.parentElement.replaceChildren(frame);
+      }),
+  );
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }),
+    );
+    document
+      .querySelectorAll("video[loop]")
+      .forEach((v) => observer.observe(v));
+  }
+</script>

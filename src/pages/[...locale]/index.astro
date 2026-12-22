@@ -1,0 +1,219 @@
+---
+import Layout from "../../Layout.astro";
+import Contacts from "../../Contacts.astro";
+import { portfolio } from "../../data";
+import { domain, tech, status } from "../../content/taxonomy";
+export async function getStaticPaths() {
+  return Promise.all(
+    ["en", "he"].map(async (lang) => ({
+      params: { locale: lang === "en" ? undefined : lang },
+      props: await portfolio(lang),
+    })),
+  );
+}
+const { he, about, projects, home } = Astro.props;
+const a = about.data;
+const tax = { domain, tech, status };
+const names = he
+  ? ["תחום", "טכנולוגיה", "סטטוס"]
+  : ["Domain", "Tech", "Status"];
+const label = (g, k) => (g === "tech" ? tech[k] : tax[g][k][Number(he)]);
+const tags = (p) => ({ domain: p.domain, tech: p.tech, status: [p.status] });
+const options = (g) =>
+  Object.keys(tax[g])
+    .map((k) => ({
+      k,
+      n: projects.filter((p) => tags(p)[g].includes(k)).length,
+    }))
+    .filter((o) => o.n)
+    .sort((a, b) => b.n - a.n);
+const placeholder = he
+  ? "חיפוש פרויקטים, טכנולוגיות ונושאים…"
+  : "Search projects, tech, topics…";
+---
+
+<Layout {...Astro.props}>
+  <Contacts slot="contacts" about={about} />
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="label">{a.eyebrow}</div>
+        <h1>{a.name}</h1>
+        <p class="lede">{a.lead}</p>
+        <p class="about">{about.body}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">
+            {he ? "לפרויקטים" : "View projects"} ↓
+          </a>
+          <Contacts about={about} />
+        </div>
+      </div>
+      <aside class="xp">
+        <h2 class="label">{he ? "ניסיון" : "Experience"}</h2>
+        <ol reversed>
+          {a.timeline.map((x, i) => (
+            <li class:list={{ now: i === 0 }}>
+              <time>{x.year}</time>
+              <strong>{x.title}</strong>
+              <span>{x.detail}</span>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </div>
+  </section>
+  <section class="projects wrap" id="projects">
+    <div class="section-head">
+      <h2>{he ? "פרויקטים" : "Projects"}</h2>
+      <span class="count" aria-live="polite" id="count">
+        {projects.length} {he ? "פרויקטים" : "projects"}
+      </span>
+    </div>
+    <div hidden id="controls">
+      <div class="search" role="search">
+        <svg
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15l6 6" />
+        </svg>
+        <input
+          id="q"
+          type="search"
+          placeholder={placeholder}
+          aria-label={placeholder}
+        />
+        <kbd class="kbd">/</kbd>
+        <button
+          hidden
+          class="clear-q"
+          aria-label={he ? "ניקוי חיפוש" : "Clear search"}
+        >
+          ×
+        </button>
+      </div>
+      <div class="filters">
+        {Object.keys(tax).map((g, i) => (
+          <div class="fgroup" role="group" aria-labelledby={g}>
+            <span id={g} class="label">
+              {names[i]}
+            </span>
+            {options(g).map(({ k, n }, j) => (
+              <button
+                class="chip"
+                aria-pressed="false"
+                data-g={g}
+                data-k={k}
+                data-extra={j >= 8 ? "yes" : undefined}
+              >
+                {label(g, k)} <span class="n">{n}</span>
+              </button>
+            ))}
+            {options(g).length > 8 && (
+              <button class="chip more" aria-expanded="false">
+                +{options(g).length - 8} {he ? "עוד" : "more"}
+              </button>
+            )}
+          </div>
+        ))}
+        <button hidden class="clear-all">
+          {he ? "ניקוי הכל" : "Clear all"}
+        </button>
+      </div>
+    </div>
+    <div class="grid">
+      {projects.map((p, i) => (
+        <article
+          class="card"
+          style={"--h:" + ([165, 200, 345, 220, 30][i] ?? 165)}
+          data-tags={JSON.stringify(tags(p))}
+          data-search={[
+            p.title,
+            p.summary,
+            ...(p.keywords ?? []),
+            ...Object.entries(tags(p)).flatMap(([g, ks]) =>
+              ks.flatMap((k) => [k, label(g, k)]),
+            ),
+          ].join(" ")}
+        >
+          <div class="media">
+            <div class="media-inner">
+              <img
+                width="160"
+                height="100"
+                src={p.cover.src}
+                alt={p.cover.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class={"status s-" + p.status}>
+              {label("status", p.status)}
+            </span>
+          </div>
+          <div class="body">
+            <h3>
+              <a class="stretch" href={home + "projects/" + p.slug + "/"}>
+                {p.title}
+              </a>
+              <span class="arrow">↗</span>
+            </h3>
+            <p>{p.summary}</p>
+            <div class="meta">
+              <bdi lang="en">
+                {p.tech
+                  .slice(0, 3)
+                  .map((t) => tech[t])
+                  .join(" · ")}{" "}
+                {p.tech.length > 3 ? "+" + (p.tech.length - 3) : ""}
+              </bdi>
+              <span class="yr">{p.year}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="empty" hidden>
+      <svg
+        width="56"
+        height="56"
+        viewBox="0 0 56 56"
+        fill="none"
+        stroke="currentColor"
+      >
+        <path d="M6 4h36v44H6zM6 16h36M6 28h36M18 4v44M30 4v44" opacity=".35" />
+        <circle cx="30" cy="29" r="13" stroke-width="3" />
+        <path d="M40 39l12 12" stroke-width="3" />
+      </svg>
+      <p></p>
+      <div class="actions">
+        <button class="btn" id="resetQ">
+          {he ? "ניקוי חיפוש" : "Clear search"}
+        </button>
+        <button class="btn btn-primary" id="resetF">
+          {he ? "ניקוי מסננים" : "Clear filters"}
+        </button>
+      </div>
+      <div class="try">
+        {he ? "נסו" : "Try"}{" "}
+        {["python", "web", "research"].map((s) => (
+          <button data-try={s}>{s}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .media-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .status {
+    pointer-events: none;
+  }
+</style>
+<script src="../../filters.js"></script>

@@ -1,0 +1,106 @@
+﻿---
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/heebo/wght.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import latin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import hebrew from "@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url";
+import "./index.css";
+const { lang, he, home, about, p } = Astro.props;
+const a = about.data;
+const path = p ? "projects/" + p.slug + "/" : "";
+const projects = he ? "פרויקטים" : "Projects";
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<!doctype html>
+<html lang={lang} dir={he ? "rtl" : "ltr"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{p?.title??projects} · {a.name}</title>
+    <meta
+      name="description"
+      content={
+        p?.summary ??
+        (he
+          ? "פרויקטים של צבי מאיר בתחומי האינטרנט, הלמידה והמחקר."
+          : "Explore websites, learning tools and research projects by Zvi Meir.")
+      }
+    />
+    <link
+      rel="preload"
+      href={he ? hebrew : latin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a class="skip" href={home + "#projects"}>
+      {he ? "דילוג לפרויקטים" : "Skip to projects"}
+    </a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href={home}>
+          <span class="brand-mark" aria-hidden="true">
+            ZM
+          </span>
+          {a.name}
+        </a>
+        <nav class="nav-links">
+          <a href={home + "#projects"}>{projects}</a>
+          <a href={home + "#about"}>{he ? "עליי" : "About"}</a>
+          <a href="#contact">{he ? "יצירת קשר" : "Contact"}</a>
+        </nav>
+        <div class="toggles">
+          <div class="seg" dir="ltr">
+            <a
+              href={"/" + path}
+              lang="en"
+              aria-current={!he ? "page" : undefined}
+            >
+              EN
+            </a>
+            <a
+              lang="he"
+              aria-current={he ? "page" : undefined}
+              href={"/he/" + (p && !p.translated ? "" : path)}
+              title={p && !p.translated ? "Not translated yet" : undefined}
+            >
+              עב
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="cta">
+          <h2>{he ? "יש לכם רעיון לפרויקט?" : "Have a project in mind?"}</h2>
+          <div class="actions">
+            <slot name="contacts" />
+          </div>
+        </div>
+        <div class="fine">
+          <span>
+            © {today.slice(0, 4)} {a.name} · {he ? "נבנה עם" : "Built with"}{" "}
+            Astro
+          </span>
+          <span>
+            {he ? "עדכון אחרון" : "Last updated"} <time>{today}</time>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const header = document.querySelector(".site-header");
+      const scrollHeader = () =>
+        header.classList.toggle("scrolled", scrollY > 8);
+      scrollHeader();
+      addEventListener("scroll", scrollHeader, { passive: true });
+    </script>
+  </body>
+</html>

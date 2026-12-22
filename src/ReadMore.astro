@@ -1,0 +1,16 @@
+---
+const he = Astro.currentLocale === "he" || Astro.url.pathname.startsWith("/he");
+const more = he ? "קרא עוד" : "Read more";
+---
+
+<button
+  class="read-more"
+  type="button"
+  hidden
+  aria-expanded="false"
+  aria-controls="about-text xp-list"
+  data-more={more}
+  data-less={he ? "הצג פחות" : "Show less"}
+>
+  {more}
+</button>

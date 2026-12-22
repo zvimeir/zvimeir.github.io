@@ -2,6 +2,7 @@
 import Layout from "../../Layout.astro";
 import Contacts from "../../Contacts.astro";
 import Bidi from "../../Bidi.astro";
+import ReadMore from "../../ReadMore.astro";
 import { render } from "astro:content";
 import { portfolio, filled } from "../../data";
 import { domain, tech, status } from "../../content/taxonomy";
@@ -46,35 +47,7 @@ const placeholder = he
         <div class="about" id="about-text">
           <AboutBody />
         </div>
-        <button
-          class="read-more"
-          type="button"
-          hidden
-          aria-expanded="false"
-          aria-controls="about-text"
-          data-more={he ? "קרא עוד" : "Read more"}
-          data-less={he ? "הצג פחות" : "Show less"}
-        >
-          {he ? "קרא עוד" : "Read more"}
-        </button>
-        <script is:inline>
-          (() => {
-            const box = document.getElementById("about-text");
-            const btn = box.nextElementSibling;
-            box.classList.add("clamp");
-            if (box.scrollHeight <= box.clientHeight + 2) {
-              box.classList.remove("clamp");
-              return;
-            }
-            btn.hidden = false;
-            btn.onclick = () => {
-              const open = btn.getAttribute("aria-expanded") !== "true";
-              btn.setAttribute("aria-expanded", String(open));
-              box.classList.toggle("clamp", !open);
-              btn.textContent = open ? btn.dataset.less : btn.dataset.more;
-            };
-          })();
-        </script>
+        <ReadMore />
         <div class="actions">
           <a class="btn btn-primary" href="#projects">
             {he ? "לפרויקטים" : "View projects"} ↓
@@ -84,8 +57,8 @@ const placeholder = he
       </div>
       <aside class="xp">
         <h2 class="label">{he ? "ניסיון" : "Experience"}</h2>
-        <ol reversed>
-          {a.timeline.map((x, i) => (
+        <ol id="xp-list">
+          {[...a.timeline].reverse().map((x, i) => (
             <li class:list={{ now: i === 0 }}>
               <time dir="ltr">{x.year}</time>
               <strong>
@@ -97,7 +70,53 @@ const placeholder = he
             </li>
           ))}
         </ol>
+        <ReadMore />
       </aside>
+      <script is:inline>
+        (() => {
+          const box = document.getElementById("about-text");
+          const list = document.getElementById("xp-list");
+          const xp = list.parentElement;
+          const left = box.parentElement;
+          const btns = document.querySelectorAll(".read-more");
+          const wide = matchMedia("(min-width: 900px)");
+          let open = false;
+          const fit = () => {
+            list.style.maxHeight = "";
+            box.classList.toggle("clamp", !open);
+            list.classList.toggle("clamp", !open);
+            if (open) return;
+            // Collapsed: the timeline matches the about text (stacked) or
+            // ends level with the left column (side by side).
+            const extra = xp.offsetHeight - list.offsetHeight;
+            const h = wide.matches
+              ? left.getBoundingClientRect().bottom -
+                xp.getBoundingClientRect().top -
+                extra
+              : box.clientHeight;
+            list.style.maxHeight = Math.max(h, 120) + "px";
+          };
+          const set = (v) => {
+            open = v;
+            fit();
+            btns.forEach((b) => {
+              b.setAttribute("aria-expanded", String(open));
+              b.textContent = open ? b.dataset.less : b.dataset.more;
+            });
+          };
+          box.classList.add("clamp");
+          const needed = box.scrollHeight > box.clientHeight + 2;
+          box.classList.remove("clamp");
+          if (!needed) return;
+          btns.forEach((b) => {
+            b.hidden = false;
+            b.onclick = () => set(!open);
+          });
+          set(false);
+          addEventListener("resize", fit);
+          document.fonts?.ready.then(fit);
+        })();
+      </script>
     </div>
   </section>
   <section class="projects wrap" id="projects">

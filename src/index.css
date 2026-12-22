@@ -302,6 +302,14 @@ svg {
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
+.xp ol.clamp {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent);
+}
+.xp .read-more {
+  margin: 4px 0 16px;
+}
 .read-more {
   all: unset;
   cursor: pointer;

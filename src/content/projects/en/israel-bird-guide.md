@@ -25,9 +25,9 @@ I wanted to give her an observation journal for the birds of Israel. Around the 
 
 I am someone who loves solving problems. So I took it personally.
 
-I set up an agent system that collects data on all the birds in Israel, and a system that designs the book.
+I set up an agent system that collects data on all the birds in Israel, and a design system for the book. After a lot of work, iterations and checks, the result was as good as any off-the-shelf product.
 
-And that is how the book was made.
+One short visit to a print shop, and that is how the book was made.
 
 > But a book has its limits.
 

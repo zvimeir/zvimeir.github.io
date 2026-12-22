@@ -19,35 +19,45 @@ order: 1
 longform: true
 ---
 
-## The problem
+<p class="hook">The wedding gift I wanted to give my wife did not exist.</p>
 
-I wanted to give my wife a wedding gift: an observation journal for the birds of Israel. Journals like this are very common around the world, and to my surprise, one for Israel simply did not exist.
+I wanted to give her an observation journal for the birds of Israel. Around the world, that is a very common thing. Here, to my surprise, there simply was no such journal.
 
-## The solution
+I am someone who loves solving problems. So I took it personally.
 
-As someone who loves solving problems, I took it personally. I set up an agent system that collects data on all the birds in Israel, and a system that designs the book. That is how the book came to be.
+I set up an agent system that collects data on all the birds in Israel, and a system that designs the book.
 
-## The limits of a book
+And that is how the book was made.
 
-A book has a limit: you can only fit so much information into it. So I decided to build a website that complements the book, but also stands on its own.
+> But a book has its limits.
 
-## The companion site
+There is only so much information you can fit into one. So I decided to build a website that complements the book, and also stands on its own.
 
-The site has a page for every bird found in Israel, with information about it. It is designed both for people heading out into the field to watch birds and for enthusiasts who do not yet know birds in depth.
+<div class="beat">
+<p>A site where every bird found in Israel has its own page. For people heading out into the field to watch birds, and for people who do not yet know birds in depth.</p>
+<figure class="phone"><img src="/birding/bird.webp" alt="The hoopoe page on the site, on a phone" width="260" height="427" loading="lazy" /><figcaption>The hoopoe page</figcaption></figure>
+</div>
+<div class="beat">
+<p>Saw a bird and took a picture? The site suggests an identification from the photo. And you can download the identification tools to your phone, so they work even without reception.</p>
+<figure class="phone"><img src="/birding/photo-id.webp" alt="Photo ID: downloading the identification model to the phone" width="260" height="400" loading="lazy" /><figcaption>Photo ID, downloadable to your phone</figcaption></figure>
+</div>
+<div class="beat">
+<p>Did not manage to take a picture? You can also identify the bird from a description of what you saw.</p>
+<figure class="phone"><img src="/birding/identify.webp" alt="Form for identifying a bird by description" width="260" height="400" loading="lazy" /><figcaption>Identify by description</figcaption></figure>
+</div>
+<div class="beat">
+<p>And out in the field, with no reception? Download the bird pages ahead of time, just like with Google Maps, and head out.</p>
+<figure class="phone"><img src="/birding/offline.webp" alt="Button to download all the birds of a birding site to the phone" width="260" height="373" loading="lazy" /><figcaption>Bird pages for the field</figcaption></figure>
+</div>
+<div class="beat">
+<p>There is also a database of birdwatching observation spots.</p>
+<figure class="phone"><img src="/birding/sites.webp" alt="The page of birding sites in Israel" width="260" height="253" loading="lazy" /><figcaption>Birding sites</figcaption></figure>
+</div>
 
-<ul class="features">
-<li><b>Photo identification</b>Identification tools you can download to your device, so they work even without reception.</li>
-<li><b>Identify by description</b>Describe the bird you saw, and the site helps you identify it.</li>
-<li><b>Bird pages for the field</b>Download bird pages ahead of time and go out without reception, just like in Google Maps.</li>
-<li><b>Observation spots</b>A database of birdwatching observation spots.</li>
-<li><b>Phone app</b>You can install the site as an app on your phone.</li>
-</ul>
+<figure class="wide"><img src="/israel-bird-guide-home.webp" alt="Home page of the Israel Bird Guide site, with a hoopoe photo and species search" width="1600" height="1000" loading="lazy" /><figcaption>The home page of israelbirdguide.com</figcaption></figure>
 
 <aside class="cta-box">
 <img src="/israel-bird-guide-logo.png" alt="" width="64" height="64" />
-<div>
-<strong>The site is open to everyone</strong>
-<p>You are welcome to browse it, and even install it as an app on your phone.</p>
-</div>
+<p><strong>The site is open to everyone.</strong> Browse it, and even install it as an app on your phone.</p>
 <a class="btn btn-primary" href="https://israelbirdguide.com/">Visit israelbirdguide.com ↗</a>
 </aside>

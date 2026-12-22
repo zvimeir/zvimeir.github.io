@@ -76,7 +76,7 @@ const quick =
         )}
       </div>
     </div>
-    <Media m={p.hero} he={he} n={1} />
+    {!p.longform && <Media m={p.hero} he={he} n={1} />}
     <article class="doc" id="story">
       {p.why && (
         <section class="row">
@@ -221,74 +221,93 @@ const quick =
     padding-inline-start: 18px;
     max-width: 720px;
   }
-  /* Long-form story: real section headings and a single reading column */
+  /* Long-form story: short prose beats, screenshots beside the sentence they illustrate */
   .story.long {
     display: block;
-    max-width: 68ch;
+    max-width: 760px;
     margin-inline: auto;
-    font-size: 1.125rem;
-    line-height: 1.85;
-    counter-reset: sec;
-  }
-  .story.long :global(h2) {
-    position: static;
-    counter-increment: sec;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 56px 0 14px;
-    color: var(--text);
-    font: 600 1.6rem/1.3 var(--font);
-    text-transform: none;
-  }
-  .story.long :global(h2:first-child) {
-    margin-top: 0;
-  }
-  .story.long :global(h2::before) {
-    content: counter(sec);
-    flex: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font: 600 0.95rem/1 var(--font);
+    font-size: 1.2rem;
+    line-height: 1.8;
   }
   .story.long :global(p) {
     border: 0;
     padding: 0;
-    margin: 0 0 18px;
-    color: color-mix(in srgb, var(--text) 88%, var(--text-muted));
+    margin: 0 0 22px;
+    max-width: 60ch;
+    color: color-mix(in srgb, var(--text) 90%, var(--text-muted));
   }
-  .story.long :global(.features) {
-    list-style: none;
+  .story.long :global(p.hook) {
+    margin-bottom: 28px;
+    font-size: clamp(1.8rem, 4.4vw, 2.6rem);
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .story.long :global(blockquote) {
+    margin: 56px 0 24px;
     padding: 0;
-    margin: 28px 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: 12px;
   }
-  .story.long :global(.features li) {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-inline-start: 3px solid var(--accent);
-    border-radius: 12px;
-    padding: 16px 18px;
-    font-size: 1rem;
-    line-height: 1.65;
+  .story.long :global(blockquote p) {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .story.long :global(.beat) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+    gap: 36px;
+    margin: 40px 0;
+  }
+  .story.long :global(.beat:nth-of-type(even)) {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .story.long :global(.beat:nth-of-type(even) p) {
+    order: 2;
+  }
+  .story.long :global(.beat p) {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .story.long :global(.phone) {
+    margin: 0;
+  }
+  .story.long :global(.phone img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+    border: 6px solid #2a3036;
+    box-shadow: 0 14px 40px rgb(0 0 0 / 0.45);
+    background: #f6f2ea;
+  }
+  .story.long :global(.phone figcaption) {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.85rem;
     color: var(--text-muted);
   }
-  .story.long :global(.features b) {
+  .story.long :global(.wide) {
+    margin: 64px 0 0;
+  }
+  .story.long :global(.wide img) {
     display: block;
-    margin-bottom: 4px;
-    color: var(--text);
-    font-weight: 600;
-    font-size: 1.05rem;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .story.long :global(.wide figcaption) {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
   }
   .story.long :global(.cta-box) {
-    margin-top: 64px;
+    margin-top: 28px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -296,11 +315,7 @@ const quick =
     padding: 24px;
     border-radius: 16px;
     border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-    background: linear-gradient(
-      135deg,
-      var(--accent-soft),
-      var(--surface) 70%
-    );
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%);
   }
   .story.long :global(.cta-box img) {
     width: 64px;
@@ -308,28 +323,36 @@ const quick =
     border-radius: 22%;
     flex: none;
   }
-  .story.long :global(.cta-box div) {
-    flex: 1 1 220px;
-  }
-  .story.long :global(.cta-box strong) {
-    display: block;
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
   .story.long :global(.cta-box p) {
-    margin: 4px 0 0;
-    font-size: 1rem;
+    flex: 1 1 240px;
+    margin: 0;
+    font-size: 1.1rem;
     line-height: 1.6;
     color: var(--text-muted);
   }
-  @media (max-width: 560px) {
+  .story.long :global(.cta-box strong) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
     .story.long {
-      font-size: 1.06rem;
+      font-size: 1.1rem;
     }
-    .story.long :global(h2) {
-      font-size: 1.35rem;
-      margin-top: 44px;
+    .story.long :global(.beat),
+    .story.long :global(.beat:nth-of-type(even)) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      margin: 32px 0 40px;
+    }
+    .story.long :global(.beat:nth-of-type(even) p) {
+      order: 0;
+    }
+    .story.long :global(.beat p) {
+      font-size: 1.18rem;
+    }
+    .story.long :global(.phone) {
+      width: min(250px, 72%);
+      margin-inline: auto;
     }
     .story.long :global(.cta-box .btn) {
       width: 100%;
@@ -347,12 +370,12 @@ const quick =
       grid-template-columns: 160px minmax(0, 720px);
       gap: 24px;
     }
-    .story :global(h2) {
+    .story:not(.long) :global(h2) {
       position: sticky;
       top: 80px;
       align-self: start;
     }
-    .story :global(p) {
+    .story:not(.long) :global(p) {
       grid-column: 2;
     }
   }

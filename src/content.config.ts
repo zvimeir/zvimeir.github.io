@@ -63,6 +63,7 @@ const original = copy
     featured: z.boolean().default(false),
     order: z.number().default(999),
     draft: z.boolean().default(false),
+    longform: z.boolean().default(false),
     license: text.optional(),
     metrics: z
       .array(z.object({ value: text, label: text }))

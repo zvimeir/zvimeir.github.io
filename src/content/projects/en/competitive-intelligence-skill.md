@@ -10,8 +10,8 @@ domain: ["ai-tools","research"]
 tech: []
 status: "open-source"
 year: null
-cover: {"src":"/ci.svg","alt":"A matrix comparing several competitors"}
-hero: {"type":"image","src":"/ci.svg","alt":"A matrix comparing several competitors","caption":"An illustration of a competitor comparison"}
+cover: {"src":"/competitive-intelligence-skill/hero.webp","alt":"A line links the 90-day audit log retention for P01 to the Amber demo guide, source S01.","fit":"cover"}
+hero: {"type":"image","src":"/competitive-intelligence-skill/hero.webp","alt":"A line links the 90-day audit log retention for P01 to the Amber demo guide, source S01.","fit":"cover","caption":"The demo table traces a retention period back to its source."}
 links: {"code":"https://github.com/zvimeir/competitive-intelligence-skill","readme":"https://github.com/zvimeir/competitive-intelligence-skill#readme"}
 featured: false
 order: 4

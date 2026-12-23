@@ -22,7 +22,27 @@ longform: true
 
 Inspecting every item is expensive and slow, and sometimes the inspection destroys it. Acceptance sampling inspects a sample and uses it to accept or reject the whole lot.
 
-The plan comes down to two numbers: how many items to inspect, and how many defects you can find and still accept. For example, inspect 150 units and accept the lot if 3 or fewer are defective. The question is how to choose those two numbers.
+## What if the sample gives the wrong impression?
+
+Say we inspect 86 items. We accept the lot if we find at most two defective items. If we find three or more, we reject the whole lot. That gives us a sample size (**n**) of 86 and an acceptance number (**Ac**) of 2.
+
+Even when only 1% of the lot is defective, we might pick three or more defective items. In this example, 1% is the quality we consider acceptable (**AQL**). The chance of rejecting a lot at that level is the **producer's risk**.
+
+Now suppose 6% of the lot is defective. That's the quality we consider poor (**LQL**). We might still find just two defective items, or fewer. The chance of accepting that lot is the **consumer's risk**.
+
+<div class="beat stacked">
+<p>Why not play it safe and allow only one? The chance of accepting a poor lot drops to 3.54%. But now we reject more than one in five good lots.</p>
+<figure class="shot"><img src="/acceptance-sampling-classic/cutoff.webp" alt="With 86 inspected, raising Ac from 1 to 2 to 3 lowers producer’s risk from 21.29% to 5.64% to 1.16% and raises consumer’s risk from 3.54% to 11.18% to 24.33%." width="1000" height="500" loading="lazy" /><figcaption>Same sample size, three different cutoffs. Shorter bars mean fewer wrong decisions.</figcaption></figure>
+</div>
+
+<div class="beat stacked">
+<p>What if we keep the cutoff at two and inspect more items? We have more chances to find a third defective item, even in a good lot.</p>
+<figure class="shot"><img src="/acceptance-sampling-classic/sample-size.webp" alt="For samples of 81, 86 and 89 with Ac fixed at 2, producer’s risk rises from 4.89% to 5.64% to 6.12%. Consumer’s risk falls from 13.69% to 11.18% to 9.88%." width="1000" height="500" loading="lazy" /><figcaption>With the same cutoff, a larger sample makes rejection more likely at both quality levels.</figcaption></figure>
+</div>
+
+So how many should we inspect? Picking a number by feel leaves out half the question. We need to decide how often we can afford each mistake, then check both risks together.
+
+## How the tool chooses a plan
 
 I built this project in a statistical quality assurance course, as part of a B.Sc. in Industrial Engineering & Management. The classical method finds the answer in two lookup tables, and my first version read them from two Excel files.
 

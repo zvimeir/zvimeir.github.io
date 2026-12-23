@@ -2,8 +2,7 @@
 slug: "wedding-invite-kit"
 title: "Wedding Invite Kit"
 summary: "Build a right-to-left wedding invitation without writing code, host it on GitHub Pages and share it by SMS."
-pitch: "Create and send a wedding invitation in a right-to-left layout."
-steps: ['Build the invitation in the no-code editor.', 'Host the invitation on GitHub Pages.', 'Send the page link to guests by SMS.']
+pitch: "A phone-first wedding invitation, built without code and sent by text message."
 role: "[Placeholder]"
 stack: [{"name":"SMS","why":"Invitation delivery"}]
 variant: "product"
@@ -16,16 +15,32 @@ hero: {"type":"image","src":"/wedding.svg","alt":"A phone with a heart and two m
 links: {"code":"https://github.com/zvimeir/wedding-invite-kit","readme":"https://github.com/zvimeir/wedding-invite-kit#readme"}
 featured: false
 order: 3
+longform: true
 ---
 
-## Problem
+<p class="hook">Today, a wedding invitation arrives on the phone.</p>
 
-Couples need a way to prepare an invitation in a right-to-left language and send it to guests.
+Couples who write in Hebrew need a right-to-left layout, a page that opens well on any phone, and a way to get the link to every guest. Most of them do not write code.
 
-## Approach
+So I built a kit in three parts: a builder, an invitation site, and an SMS tool.
 
-The kit combines a no-code builder with a GitHub Pages invitation and SMS delivery.
+You open the builder in the browser and fill in the details. The preview updates as you type, and the invitation is in Hebrew by default, with English as an option.
 
-## Result
+The invitation is a static site. GitHub Pages hosts it for free from a public repository, with no server and no domain to buy.
 
-Couples can prepare the page without editing code and send guests a link by text.
+Guests see the date, the reception and ceremony times and the venue. One tap opens directions in Waze, another adds the event to the calendar, and a third opens a ready WhatsApp message to confirm attendance.
+
+> And then the link has to reach everyone.
+
+The SMS tool runs on your own computer. It reads the guest list from a spreadsheet, inserts each guest's name into the message, and before sending shows the number of recipients, duplicates, invalid numbers and the estimated cost.
+
+It starts in simulation, so you can practise without sending or paying. A real send goes through a provider you choose, from five supported ones, after a test message to yourself. If some messages fail, you can retry only those.
+
+> What stays private.
+
+The guest list and the provider keys stay on your computer and never go into the repository. The invitation page asks search engines not to list it. The guide is written for people with no technical background, and even suggests handing it to an AI assistant for step-by-step help.
+
+<aside class="cta-box">
+<p><strong>The kit is open source under the MIT license.</strong> Download it, build your invitation, and publish it for free.</p>
+<a class="btn btn-primary" href="https://github.com/zvimeir/wedding-invite-kit">View the code on GitHub ↗</a>
+</aside>

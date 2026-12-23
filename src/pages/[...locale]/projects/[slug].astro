@@ -291,6 +291,31 @@ const quick =
     font-size: 0.85rem;
     color: var(--text-muted);
   }
+  /* Beat with a wide screenshot (table, chart): sentence above, image below */
+  .story.long :global(.beat.stacked),
+  .story.long :global(.beat.stacked:nth-of-type(even)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .story.long :global(.beat.stacked p) {
+    order: 0;
+  }
+  .story.long :global(.shot) {
+    margin: 0;
+  }
+  .story.long :global(.shot img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .story.long :global(.shot figcaption) {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
   .story.long :global(.wide) {
     margin: 64px 0 0;
   }

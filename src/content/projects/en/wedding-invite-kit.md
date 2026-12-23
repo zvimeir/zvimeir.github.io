@@ -10,8 +10,8 @@ domain: ["web"]
 tech: ["sms"]
 status: "open-source"
 year: null
-cover: {"src":"/wedding.svg","alt":"A phone with a heart and two messages"}
-hero: {"type":"image","src":"/wedding.svg","alt":"A phone with a heart and two messages","caption":"A mobile invitation shared by SMS"}
+cover: {"src":"/wedding-invite-kit/hero.webp","alt":"An SMS to Maya links to a wedding invitation for Dana and Noam with reception and ceremony times on a phone.","fit":"cover"}
+hero: {"type":"image","src":"/wedding-invite-kit/hero.webp","alt":"An SMS to Maya links to a wedding invitation for Dana and Noam with reception and ceremony times on a phone.","fit":"cover","caption":"Each guest gets a personal text with a link to the same invitation."}
 links: {"code":"https://github.com/zvimeir/wedding-invite-kit","readme":"https://github.com/zvimeir/wedding-invite-kit#readme"}
 featured: false
 order: 3

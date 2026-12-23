@@ -10,8 +10,8 @@ domain: ["industrial-eng","education"]
 tech: ["python"]
 status: "open-source"
 year: null
-cover: {"src":"/oc.svg","alt":"Two curves with AQL and LQL marked"}
-hero: {"type":"image","src":"/oc.svg","alt":"Two curves with AQL and LQL marked","caption":"Operating characteristic curves for sampling plans"}
+cover: {"src":"/acceptance-sampling-classic/hero.webp","alt":"A sample of 86 items with two defects highlighted beside an acceptance probability curve marked at AQL and LQL"}
+hero: {"type":"image","src":"/acceptance-sampling-classic/hero.webp","alt":"A sample of 86 items with two defects highlighted beside an acceptance probability curve marked at AQL and LQL","fit":"cover","caption":"Inspect a sample, decide for the whole lot"}
 links: {"code":"https://github.com/zvimeir/acceptance-sampling-classic","readme":"https://github.com/zvimeir/acceptance-sampling-classic#readme"}
 featured: false
 order: 5

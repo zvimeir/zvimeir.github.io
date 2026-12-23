@@ -18,36 +18,36 @@ order: 4
 longform: true
 ---
 
-<p class="hook">Ask an AI agent to compare competitors, and you get a confident table.</p>
+<p class="hook">Every founder knows the drill: you need a competitor table.</p>
 
-But where did each "Yes" come from? A feature missing from the documentation quietly becomes "No". A vendor's promise becomes a fact. A feature of one edition is credited to another.
+It sounds simple. It isn't. You have to dig through hundreds of potential competitors, compare what they do with what you do, work out whether you're actually different, check how mature they are, learn who their customers are, and so on. That alone can eat a week... and six months later the whole market looks different.
 
-So I wrote a skill that gives research agents a method: map the market, research each competitor from public sources, and test where the target product might really differ.
+So I built a tool that lets my agent research my competitors in depth, safely, and surface exactly what matters.
 
 <div class="beat stacked">
-<p>Every company gets its own Markdown record, and the table points to it, together with its research status.</p>
-<figure class="shot"><img src="/competitive-intelligence-skill/companies.webp" alt="Companies table with company ID, name, research status and record path" width="1000" height="390" loading="lazy" /><figcaption>Company records</figcaption></figure>
+<p><strong>In depth.</strong> The agent maps the market by customer problem, use case and category, then opens a record for every company you approve: ownership, maturity, products and customers.</p>
+<figure class="shot"><img src="/competitive-intelligence-skill/companies.webp" alt="Companies table with company ID, name, research status and record path" width="1000" height="390" loading="lazy" /><figcaption>A record for every company</figcaption></figure>
 </div>
 <div class="beat stacked">
-<p>Products and versions are tracked separately and linked to their company, so one version's feature is not credited to another.</p>
+<p>Each product and version is researched on its own, against the capabilities you define for the project.</p>
 <figure class="shot"><img src="/competitive-intelligence-skill/products.webp" alt="Products table linking product IDs and versions to company IDs" width="1000" height="390" loading="lazy" /><figcaption>Products by company and version</figcaption></figure>
 </div>
 <div class="beat stacked">
-<p>Capabilities are compared on dimensions you define for each project. "Unknown" is a valid answer, and "not publicly found" can never become "No".</p>
-<figure class="shot"><img src="/competitive-intelligence-skill/capabilities.webp" alt="Capabilities table comparing SAML sign-in support and audit retention days, with Yes, Partial, No and Unknown values" width="1000" height="390" loading="lazy" /><figcaption>Project-defined capability dimensions</figcaption></figure>
-</div>
-<div class="beat stacked">
-<p>And every product leads back to its sources, with a title and a direct link.</p>
+<p><strong>Safely.</strong> Every claim rests on a public source with a direct link, and facts, vendor claims and inferences are kept apart.</p>
 <figure class="shot"><img src="/competitive-intelligence-skill/sources.webp" alt="Sources table linking each product to a source ID, title and URL" width="1000" height="390" loading="lazy" /><figcaption>Sources per product (demo data, all fictional)</figcaption></figure>
 </div>
+<div class="beat stacked">
+<p>What can't be found is marked "Unknown". The agent doesn't guess "No".</p>
+<figure class="shot"><img src="/competitive-intelligence-skill/capabilities.webp" alt="Capabilities table comparing SAML sign-in support and audit retention days, with Yes, Partial, No and Unknown values" width="1000" height="390" loading="lazy" /><figcaption>Capabilities on project-defined dimensions</figcaption></figure>
+</div>
 
-> The agent has to stop and ask.
+> Surfacing what matters: the differentiators.
 
-Before full research on any new competitor, the agent presents the candidates and waits for explicit approval. Before it claims a differentiator, it has to search for evidence that a competitor already delivers the same outcome.
+Before the agent presents a differentiator, it hunts for evidence that a competitor already delivers the same outcome, and narrows or drops the advantage when the evidence says so. And before fully researching any new competitor, it shows you the candidates and waits for your approval.
 
-A list of inference traps sets what each piece of evidence does not prove. A demo is not a sale, and a roadmap is not a shipped product. The Markdown records are the source of truth, and a script rebuilds the table from them, as XLSX or as CSV. The research stays in your project folder.
+When the market shifts, you ask the agent to refresh the project. It rechecks stale records, launches, versions, pricing and ownership, and updates the conclusions.
 
 <aside class="cta-box">
-<p><strong>The skill is open source.</strong> Copy one folder into Claude Code, Codex or another agent, and start a research project.</p>
+<p><strong>The tool is open source.</strong> Copy one folder into Claude Code, Codex or another agent, and start a research project.</p>
 <a class="btn btn-primary" href="https://github.com/zvimeir/competitive-intelligence-skill">View the code on GitHub ↗</a>
 </aside>

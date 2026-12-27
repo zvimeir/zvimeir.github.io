@@ -4,10 +4,10 @@ title: "Israel Bird Guide"
 summary: "A live field guide for birders looking up the birds of Israel on the web."
 pitch: "A wedding gift that became an observation book and a site with a page for every bird in Israel."
 role: "[Placeholder]"
-stack: [{"name":"Placeholder","why":"Technology details pending confirmation"}]
+stack: [{"name": "Astro", "why": "Site generation"}, {"name": "Leaflet", "why": "Maps"}, {"name": "ONNX Runtime Web", "why": "Running models in the browser"}]
 variant: "product"
 domain: ["web"]
-tech: []
+tech: [astro, leaflet, onnx]
 status: "live"
 year: null
 logo: "/israel-bird-guide-logo.png"
@@ -17,6 +17,8 @@ links: {"demo":"https://israelbirdguide.com/"}
 featured: true
 order: 1
 longform: true
+devStatus: live
+availability: site
 ---
 
 <p class="hook">The wedding gift I wanted to give my wife did not exist.</p>
@@ -35,7 +37,7 @@ There is only so much information you can fit into one. So I decided to build a 
 
 <div class="beat">
 <p>A site where every bird found in Israel has its own page. For people heading out into the field to watch birds, and for people who do not yet know birds in depth.</p>
-<figure class="phone"><img src="/birding/bird.webp" alt="The hoopoe page on the site, on a phone" width="260" height="427" loading="lazy" /><figcaption>The hoopoe page</figcaption></figure>
+<figure class="phone"><img src="/birding/bird.webp" alt="The hoopoe page on the site, on a phone" width="260" height="427" loading="lazy" /><figcaption>The hoopoe page · Photo: <a href="https://commons.wikimedia.org/wiki/File%3AWiedehopf_mit_Futter_f%C3%BCr_die_Brut.jpg">Sven Damerow</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
 </div>
 <div class="beat">
 <p>Saw a bird and took a picture? The site suggests an identification from the photo. And you can download the identification tools to your phone, so they work even without reception.</p>

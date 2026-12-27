@@ -14,8 +14,10 @@ cover: {"src":"/wedding-invite-kit/hero.webp","alt":"An SMS to Maya links to a w
 hero: {"type":"image","src":"/wedding-invite-kit/hero.webp","alt":"An SMS to Maya links to a wedding invitation for Dana and Noam with reception and ceremony times on a phone.","fit":"cover","caption":"Each guest gets a personal text with a link to the same guest page (sample data)."}
 links: {"code":"https://github.com/zvimeir/wedding-invite-kit","readme":"https://github.com/zvimeir/wedding-invite-kit#readme"}
 featured: false
-order: 3
+order: 4
 longform: true
+availability: repo
+license: MIT
 ---
 
 <p class="hook">The RSVP company was talking to my wedding guests in its words, not mine.</p>

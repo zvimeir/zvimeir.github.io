@@ -4,7 +4,7 @@ summary: "מדריך מקוון לצפרים שרוצים להכיר את הצי
 pitch: "מתנת חתונה שהפכה לספר תצפיות ולאתר עם דף לכל ציפור בישראל."
 keywords: [צפרות, ציפורים, ישראל]
 role: "[להשלמה]"
-stack: [{"name":"להשלמה","why":"פרטי הטכנולוגיה ממתינים לאישור"}]
+stack: [{"name": "Astro", "why": "בניית האתר"}, {"name": "Leaflet", "why": "מפות"}, {"name": "ONNX Runtime Web", "why": "הרצת מודלים בדפדפן"}]
 coverAlt: "דף הבית של אתר מדריך הצפרות, עם תמונת דוכיפת וחיפוש מינים"
 heroAlt: "דף הבית של אתר מדריך הצפרות, עם תמונת דוכיפת וחיפוש מינים"
 caption: "דף הבית של האתר israelbirdguide.com"
@@ -26,7 +26,7 @@ caption: "דף הבית של האתר israelbirdguide.com"
 
 <div class="beat">
 <p>אתר שבו לכל ציפור שקיימת בארץ יש דף משלה. בשביל מי שיוצא לשטח לתצפיות, וגם בשביל מי שעוד לא מכיר ציפורים לעומק.</p>
-<figure class="phone"><img src="/birding/bird.webp" alt="דף הדוכיפת באתר, בטלפון" width="260" height="427" loading="lazy" /><figcaption>דף הדוכיפת</figcaption></figure>
+<figure class="phone"><img src="/birding/bird.webp" alt="דף הדוכיפת באתר, בטלפון" width="260" height="427" loading="lazy" /><figcaption>דף הדוכיפת · צילום: <a href="https://commons.wikimedia.org/wiki/File%3AWiedehopf_mit_Futter_f%C3%BCr_die_Brut.jpg">Sven Damerow</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
 </div>
 <div class="beat">
 <p>ראיתם ציפור וצילמתם? האתר מציע זיהוי מהתמונה. את כלי הזיהוי אפשר להוריד לטלפון, כך שהוא עובד גם בלי קליטה.</p>

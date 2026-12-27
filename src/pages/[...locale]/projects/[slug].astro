@@ -1,9 +1,9 @@
 ---
 import { render } from "astro:content";
 import { portfolio, filled } from "../../../data";
-import { status } from "../../../content/taxonomy";
 import Layout from "../../../Layout.astro";
 import Contacts from "../../../Contacts.astro";
+import { imageAttrs } from "../../../images.mjs";
 import Media from "../../../Media.astro";
 import "../../../project.css";
 export async function getStaticPaths() {
@@ -18,6 +18,10 @@ export async function getStaticPaths() {
 const { projects, home, p, i, he, about } = Astro.props;
 const { Content } = await render(p.entry);
 const t = (en, heb) => (he ? heb : en);
+const facts = {
+  live: t("Live", "פעיל"), testing: t("Testing", "בבדיקות"), inUse: t("In use", "בשימוש"),
+  repo: t("Public repo", "מאגר ציבורי"), private: t("Private", "פרטי"), site: t("Live site", "אתר פעיל"),
+};
 const labels = {
   demo: t("Live site", "לאתר"),
   code: t("View code", "לקוד"),
@@ -48,20 +52,17 @@ const quick =
     <header class="title">
       <h1>
         {p.logo && (
-          <img class="emblem" src={p.logo} alt="" width="48" height="48" />
+          <img class="emblem" src={p.logo} alt="" {...imageAttrs(p.logo, "48px")} decoding="async" />
         )}
         {p.title}
       </h1>
-      <p class="pitch">{p.pitch}</p>
+      <p class="pitch">{p.slug === "english-speaking-coach" ? p.summary : p.pitch}</p>
     </header>
     <div class="metabar">
       <div class="metas">
-        <span class={"status s-" + p.status}>
-          {status[p.status][Number(he)]}
-        </span>
-        {[p.year, role, p.duration, p.license].filter(Boolean).map((x) => (
-          <span>· {x}</span>
-        ))}
+        {p.devStatus && <span class={"status s-" + p.status}>{facts[p.devStatus]}</span>}
+        {p.availability && <span>{facts[p.availability]}</span>}
+        {p.license && <bdi>{p.license}</bdi>}
       </div>
       <div class="btns">
         {links.slice(0, 2).map((k, j) => (
@@ -189,7 +190,7 @@ const quick =
           class={j ? "next" : "prev"}
           href={home + "projects/" + item.slug + "/"}
         >
-          <img class="thumb" loading="lazy" src={item.cover.src} alt="" />
+          <img class="thumb" {...imageAttrs(item.cover.src, "96px")} decoding="async" loading="lazy" src={item.cover.src} alt="" />
           <span>
             <span class="label">
               {j ? t("Next →", "הבא ←") : t("← Previous", "→ הקודם")}
@@ -325,7 +326,7 @@ const quick =
   .story.long :global(.phone figcaption) {
     margin-top: 10px;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: var(--caption-size);
     color: var(--text-muted);
   }
   /* Beat with a wide screenshot (table, chart): sentence above, image below */
@@ -348,9 +349,15 @@ const quick =
     border: 1px solid var(--border);
     background: #fff;
   }
+  .story.long :global(.shot img[src$="/sms-send.webp"]) {
+    width: auto;
+    max-width: min(100%, 420px);
+    max-height: 80vh;
+    margin-inline: auto;
+  }
   .story.long :global(.shot figcaption) {
     margin-top: 8px;
-    font-size: 0.85rem;
+    font-size: var(--caption-size);
     color: var(--text-muted);
   }
   .story.long :global(.wide) {
@@ -365,7 +372,7 @@ const quick =
   }
   .story.long :global(.wide figcaption) {
     margin-top: 10px;
-    font-size: 0.85rem;
+    font-size: var(--caption-size);
     color: var(--text-muted);
   }
   .story.long :global(.cta-box) {

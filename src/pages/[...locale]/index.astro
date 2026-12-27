@@ -1,4 +1,5 @@
 ---
+import { imageAttrs } from "../../images.mjs";
 import Layout from "../../Layout.astro";
 import Contacts from "../../Contacts.astro";
 import Bidi from "../../Bidi.astro";
@@ -181,8 +182,9 @@ const placeholder = he
         </button>
       </div>
     </div>
-    <div class="grid">
-      {projects.map((p, i) => (
+    {[true, false].map(featured => (
+    <div class:list={["grid", { featured }]}>
+      {projects.filter(p => p.featured === featured).map((p, i) => (
         <article
           class="card"
           style={"--h:" + ([165, 200, 345, 220, 30][i] ?? 165)}
@@ -190,6 +192,7 @@ const placeholder = he
           data-search={[
             p.title,
             p.summary,
+            p.pitch,
             ...(p.keywords ?? []),
             ...Object.entries(tags(p)).flatMap(([g, ks]) =>
               ks.flatMap((k) => [k, label(g, k)]),
@@ -199,29 +202,28 @@ const placeholder = he
           <div class="media">
             <div class="media-inner">
               <img
-                width="160"
-                height="100"
+                {...imageAttrs(p.cover.src, "(max-width: 640px) 100vw, (max-width: 999px) 50vw, 360px")}
                 src={p.cover.src}
                 alt={p.cover.alt}
                 loading="lazy"
                 decoding="async"
               />
             </div>
+          </div>
+          <div class="body">
             <span class={"status s-" + p.status}>
               {label("status", p.status)}
             </span>
-          </div>
-          <div class="body">
             <h3>
               {p.logo && (
-                <img class="emblem" src={p.logo} alt="" width="22" height="22" />
+                <img class="emblem" src={p.logo} alt="" {...imageAttrs(p.logo, "22px")} loading="lazy" decoding="async" />
               )}
               <a class="stretch" href={home + "projects/" + p.slug + "/"}>
                 {p.title}
               </a>
               <span class="arrow">↗</span>
             </h3>
-            <p>{p.summary}</p>
+            <p>{p.pitch}</p>
             <div class="meta">
               <bdi lang="en">
                 {p.tech
@@ -236,6 +238,7 @@ const placeholder = he
         </article>
       ))}
     </div>
+    ))}
     <div class="empty" hidden>
       <svg
         width="56"

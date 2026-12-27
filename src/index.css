@@ -140,7 +140,6 @@ svg {
   top: 0;
   z-index: 20;
   background: color-mix(in srgb, var(--bg) 92%, transparent);
-  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.18s var(--ease);
@@ -791,8 +790,17 @@ svg {
   font-weight: 600;
   color: var(--c);
   z-index: 2;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+
+}
+.card .status { position: static; align-self: flex-start; }
+.s-testing { --c: var(--status-research); }
+.grid:not(:has(.card:not([hidden]))) { display: none; }
+.featured { margin-bottom: 32px; }
+.featured .card h3 { font-size: 1.38rem; }
+.card, .body, .stretch { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 1000px) {
+  .grid.featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid:not(.featured) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .status::before {
   content: "";
@@ -858,7 +866,7 @@ svg {
   font-size: 0.93rem;
   line-height: 1.55;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: unset;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

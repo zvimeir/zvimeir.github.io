@@ -67,6 +67,8 @@ const original = copy
     order: z.number().default(999),
     draft: z.boolean().default(false),
     longform: z.boolean().default(false),
+    devStatus: z.enum(["live", "testing", "inUse"]).optional(),
+    availability: z.enum(["repo", "private", "site"]).optional(),
     license: text.optional(),
     metrics: z
       .array(z.object({ value: text, label: text }))
@@ -80,7 +82,6 @@ const original = copy
     (p) =>
       p.tech.length > 0 ||
       [
-        "israel-bird-guide",
         "english-speaking-coach",
         "competitive-intelligence-skill",
       ].includes(p.slug),

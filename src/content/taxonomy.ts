@@ -10,6 +10,8 @@ export const tech = {
   python: "Python",
   javascript: "JavaScript",
   typescript: "TypeScript",
+  leaflet: "Leaflet",
+  onnx: "ONNX Runtime Web",
   astro: "Astro",
   cloudflare: "Cloudflare",
   whisper: "Whisper",
@@ -20,6 +22,7 @@ export const tech = {
   sms: "SMS",
 };
 export const status = {
+  testing: ["Testing", "בבדיקות"],
   live: ["Live", "חי"],
   "open-source": ["Open source", "קוד פתוח"],
   research: ["Research", "מחקר"],

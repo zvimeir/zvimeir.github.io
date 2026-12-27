@@ -14,9 +14,11 @@ cover: {"src":"/agent-system/hero.webp","alt":"Diagram: the user talks over Tele
 hero: {"type":"image","src":"/agent-system/hero.webp","alt":"Diagram: the user talks over Telegram to one core agent, which fans out to ten permanent agents, each with temporary workers below.","fit":"cover","caption":"One voice, many hands: the core agent is the only one that talks to me."}
 links: {}
 metrics: [{"value":"275K → 74K","label":"average context per model call"},{"value":"742K → 204K","label":"peak context"},{"value":"−65%","label":"input tokens per output token"}]
-featured: false
-order: 6
+featured: true
+order: 2
 longform: true
+devStatus: inUse
+availability: private
 ---
 
 <p class="hook">On a bad day, every message I sent my agent made it reread half a million tokens.</p>

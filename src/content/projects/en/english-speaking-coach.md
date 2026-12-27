@@ -14,8 +14,10 @@ cover: {"src":"/english-speaking-coach/hero.webp","alt":"The i in ship and the e
 hero: {"type":"image","src":"/english-speaking-coach/hero.webp","alt":"The i in ship and the ee in sheep are highlighted above stylized sound waves and the symbols /ɪ/ and /i/.","fit":"cover","caption":"The listening drill pairs ship and sheep to practise hearing the difference between their vowels."}
 links: {"code":"https://github.com/zvimeir/english-speaking-coach","readme":"https://github.com/zvimeir/english-speaking-coach#readme"}
 featured: true
-order: 2
+order: 3
 longform: true
+availability: repo
+license: MIT
 ---
 
 <p class="hook">How do you get a brain to learn what it isn't built to learn?</p>

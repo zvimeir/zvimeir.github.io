@@ -146,14 +146,17 @@
 figure {
   margin: 0;
 }
+:root { --caption-size: .91rem; }
+:root[lang="he"] { --caption-size: 1rem; }
 figcaption {
   margin-top: 10px;
-  font-size: 0.85rem;
+  font-size: var(--caption-size);
   color: var(--text-muted);
   display: flex;
   gap: 10px;
   align-items: baseline;
 }
+.story figcaption, figure:has(.hero-media) figcaption { display: block; }
 figcaption .label {
   flex: none;
 }

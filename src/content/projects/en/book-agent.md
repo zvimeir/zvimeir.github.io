@@ -8,7 +8,7 @@ stack: [{"name":"Python","why":"Store scanners, matching, translation check, evi
 variant: "tool"
 domain: ["ai-tools"]
 tech: ["python","claude","javascript"]
-status: "live"
+status: "testing"
 year: null
 cover: {"src":"/book-agent/library-hero.webp","alt":"A long row of shelves full of books in a library reading room, with readers at wooden tables beside them","fit":"cover"}
 hero: {"type":"image","src":"/book-agent/library-hero.webp","alt":"A long row of shelves full of books in a library reading room, with readers at wooden tables beside them","fit":"cover","caption":"Photo: Davide Cantelli, New York Public Library (CC0, via Wikimedia Commons)"}
@@ -16,6 +16,8 @@ links: {}
 featured: false
 order: 7
 longform: true
+devStatus: testing
+availability: private
 ---
 
 <p class="hook">I knew which books I wanted. I didn't know which of them existed in Hebrew, which I already had, or which one was sitting in a store for 21 shekels.</p>

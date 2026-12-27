@@ -14,8 +14,10 @@ cover: {"src":"/competitive-intelligence-skill/hero.webp","alt":"A line links th
 hero: {"type":"image","src":"/competitive-intelligence-skill/hero.webp","alt":"A line links the 90-day audit log retention for P01 to the Amber demo guide, source S01.","fit":"cover","caption":"The demo table traces a retention period back to its source."}
 links: {"code":"https://github.com/zvimeir/competitive-intelligence-skill","readme":"https://github.com/zvimeir/competitive-intelligence-skill#readme"}
 featured: false
-order: 4
+order: 5
 longform: true
+availability: repo
+license: MIT
 ---
 
 <p class="hook">Every founder knows the drill: you need a competitor table.</p>

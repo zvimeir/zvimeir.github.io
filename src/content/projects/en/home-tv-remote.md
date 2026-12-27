@@ -16,6 +16,7 @@ links: {}
 featured: false
 order: 8
 longform: true
+devStatus: inUse
 ---
 
 <p class="hook">The TV in our living room is a "smart" TV from another decade. The screen is fine. Its apps stopped updating long ago.</p>

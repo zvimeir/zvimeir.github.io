@@ -10,8 +10,8 @@ domain: ["ai-tools"]
 tech: ["python","claude","javascript"]
 status: "live"
 year: null
-cover: {"src":"/book-agent/hero.webp","alt":"Flow diagram: I tell the agent in Telegram, it keeps one list of 209 books, a model-free morning scan checks four stores, the books page shows the result, and feedback flows back as exclusions and lessons.","fit":"cover"}
-hero: {"type":"image","src":"/book-agent/hero.webp","alt":"Flow diagram: I tell the agent in Telegram, it keeps one list of 209 books, a model-free morning scan checks four stores, the books page shows the result, and feedback flows back as exclusions and lessons.","fit":"cover","caption":"One list, checked every morning, corrected by the person who reads the books."}
+cover: {"src":"/book-agent/library-hero.webp","alt":"A long row of shelves full of books in a library reading room, with readers at wooden tables beside them","fit":"cover"}
+hero: {"type":"image","src":"/book-agent/library-hero.webp","alt":"A long row of shelves full of books in a library reading room, with readers at wooden tables beside them","fit":"cover","caption":"Photo: Davide Cantelli, New York Public Library (CC0, via Wikimedia Commons)"}
 links: {}
 featured: false
 order: 7
@@ -21,6 +21,8 @@ longform: true
 <p class="hook">I knew which books I wanted. I didn't know which of them existed in Hebrew, which I already had, or which one was sitting in a store for 21 shekels.</p>
 
 The book agent is one of the agents in my private agent system. It keeps my personal library: what I own, what I want and what I've read. Every morning it checks Hebrew bookstores for the books I want.
+
+<figure class="shot"><img src="/book-agent/diagram.webp" alt="Flow diagram: I tell the agent in Telegram, it keeps one list of 209 books, a model-free morning scan checks four stores, the books page shows the result, and feedback flows back as exclusions and lessons." width="1600" height="900" loading="lazy" /><figcaption>One list, checked every morning, corrected by the person who reads the books.</figcaption></figure>
 
 It is a tool for one reader, not a product. Building it turned out to be mostly about one question: when is an agent allowed to believe something?
 

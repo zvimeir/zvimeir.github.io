@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zvimeir.github.io/sitemap.xml

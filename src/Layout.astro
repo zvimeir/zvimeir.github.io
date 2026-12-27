@@ -10,6 +10,15 @@ const { lang, he, home, about, p } = Astro.props;
 const a = about.data;
 const path = p ? "projects/" + p.slug + "/" : "";
 const projects = he ? "פרויקטים" : "Projects";
+const { missing = false } = Astro.props;
+const title = missing ? "Page not found · הדף לא נמצא" : p ? p.title + " · " + a.name :
+  a.name + (he ? " · אתרים, כלי למידה ומחקר" : " · Websites, learning tools and research");
+const description = missing ? "Page not found · הדף לא נמצא" : p?.summary ?? (he
+  ? "פרויקטים של צבי מאיר בתחומי האינטרנט, הלמידה והמחקר."
+  : "Explore websites, learning tools and research projects by Zvi Meir.");
+const absolute = (url) => new URL(url, Astro.site).href;
+const canonical = absolute(missing ? "/404.html" : home + path);
+const ogName = p ? p.slug + (he && p.coverSrc ? "-he" : "") : "home";
 const today = new Date().toISOString().slice(0, 10);
 ---
 
@@ -18,16 +27,26 @@ const today = new Date().toISOString().slice(0, 10);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{p?.title??projects} · {a.name}</title>
-    <meta
-      name="description"
-      content={
-        p?.summary ??
-        (he
-          ? "פרויקטים של צבי מאיר בתחומי האינטרנט, הלמידה והמחקר."
-          : "Explore websites, learning tools and research projects by Zvi Meir.")
-      }
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {missing && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {!missing && ["en", "he", "x-default"].map(locale => (
+      <link rel="alternate" hreflang={locale} href={absolute((locale === "he" ? "/he/" : "/") + path)} />
+    ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={p ? "article" : "website"} />
+    <meta property="og:image" content={absolute("/og/" + ogName + ".jpg")} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={p?.cover.alt ?? "ZM · Zvi Meir"} />
+    <meta property="og:locale" content={he ? "he_IL" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
       href={he ? hebrew : latin}
@@ -37,8 +56,8 @@ const today = new Date().toISOString().slice(0, 10);
     />
   </head>
   <body>
-    <a class="skip" href={home + "#projects"}>
-      {he ? "דילוג לפרויקטים" : "Skip to projects"}
+    <a class="skip" href="#main">
+      {he ? "דילוג לתוכן" : "Skip to content"}
     </a>
     <header class="site-header">
       <div class="wrap nav">
@@ -74,7 +93,7 @@ const today = new Date().toISOString().slice(0, 10);
         </div>
       </div>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer id="contact">

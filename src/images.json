@@ -1,0 +1,222 @@
+{
+  "/acceptance-sampling-classic/candidates.webp": {
+    "width": 1000,
+    "height": 675,
+    "srcset": "/responsive/acceptance-sampling-classic-candidates-192.webp 192w, /responsive/acceptance-sampling-classic-candidates-400.webp 400w, /responsive/acceptance-sampling-classic-candidates-800.webp 800w, /acceptance-sampling-classic/candidates.webp 1000w"
+  },
+  "/acceptance-sampling-classic/curve.webp": {
+    "width": 1000,
+    "height": 520,
+    "srcset": "/responsive/acceptance-sampling-classic-curve-192.webp 192w, /responsive/acceptance-sampling-classic-curve-400.webp 400w, /responsive/acceptance-sampling-classic-curve-800.webp 800w, /acceptance-sampling-classic/curve.webp 1000w"
+  },
+  "/acceptance-sampling-classic/cutoff.he.webp": {
+    "width": 1000,
+    "height": 500,
+    "srcset": "/responsive/acceptance-sampling-classic-cutoff.he-192.webp 192w, /responsive/acceptance-sampling-classic-cutoff.he-400.webp 400w, /responsive/acceptance-sampling-classic-cutoff.he-800.webp 800w, /acceptance-sampling-classic/cutoff.he.webp 1000w"
+  },
+  "/acceptance-sampling-classic/cutoff.webp": {
+    "width": 1000,
+    "height": 500,
+    "srcset": "/responsive/acceptance-sampling-classic-cutoff-192.webp 192w, /responsive/acceptance-sampling-classic-cutoff-400.webp 400w, /responsive/acceptance-sampling-classic-cutoff-800.webp 800w, /acceptance-sampling-classic/cutoff.webp 1000w"
+  },
+  "/acceptance-sampling-classic/hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/acceptance-sampling-classic-hero-192.webp 192w, /responsive/acceptance-sampling-classic-hero-400.webp 400w, /responsive/acceptance-sampling-classic-hero-800.webp 800w, /responsive/acceptance-sampling-classic-hero-1200.webp 1200w, /acceptance-sampling-classic/hero.webp 1600w"
+  },
+  "/acceptance-sampling-classic/plan.webp": {
+    "width": 1000,
+    "height": 219,
+    "srcset": "/responsive/acceptance-sampling-classic-plan-192.webp 192w, /responsive/acceptance-sampling-classic-plan-400.webp 400w, /responsive/acceptance-sampling-classic-plan-800.webp 800w, /acceptance-sampling-classic/plan.webp 1000w"
+  },
+  "/acceptance-sampling-classic/risks.webp": {
+    "width": 1000,
+    "height": 276,
+    "srcset": "/responsive/acceptance-sampling-classic-risks-192.webp 192w, /responsive/acceptance-sampling-classic-risks-400.webp 400w, /responsive/acceptance-sampling-classic-risks-800.webp 800w, /acceptance-sampling-classic/risks.webp 1000w"
+  },
+  "/acceptance-sampling-classic/sample-size.he.webp": {
+    "width": 1000,
+    "height": 500,
+    "srcset": "/responsive/acceptance-sampling-classic-sample-size.he-192.webp 192w, /responsive/acceptance-sampling-classic-sample-size.he-400.webp 400w, /responsive/acceptance-sampling-classic-sample-size.he-800.webp 800w, /acceptance-sampling-classic/sample-size.he.webp 1000w"
+  },
+  "/acceptance-sampling-classic/sample-size.webp": {
+    "width": 1000,
+    "height": 500,
+    "srcset": "/responsive/acceptance-sampling-classic-sample-size-192.webp 192w, /responsive/acceptance-sampling-classic-sample-size-400.webp 400w, /responsive/acceptance-sampling-classic-sample-size-800.webp 800w, /acceptance-sampling-classic/sample-size.webp 1000w"
+  },
+  "/agent-system/hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/agent-system-hero-192.webp 192w, /responsive/agent-system-hero-400.webp 400w, /responsive/agent-system-hero-800.webp 800w, /responsive/agent-system-hero-1200.webp 1200w, /agent-system/hero.webp 1600w"
+  },
+  "/birding/bird.webp": {
+    "width": 520,
+    "height": 853,
+    "srcset": "/responsive/birding-bird-192.webp 192w, /responsive/birding-bird-400.webp 400w, /birding/bird.webp 520w"
+  },
+  "/birding/card.webp": {
+    "width": 1600,
+    "height": 1000,
+    "srcset": "/responsive/birding-card-192.webp 192w, /responsive/birding-card-400.webp 400w, /responsive/birding-card-800.webp 800w, /responsive/birding-card-1200.webp 1200w, /birding/card.webp 1600w"
+  },
+  "/birding/identify.webp": {
+    "width": 520,
+    "height": 800,
+    "srcset": "/responsive/birding-identify-192.webp 192w, /responsive/birding-identify-400.webp 400w, /birding/identify.webp 520w"
+  },
+  "/birding/offline.webp": {
+    "width": 520,
+    "height": 747,
+    "srcset": "/responsive/birding-offline-192.webp 192w, /responsive/birding-offline-400.webp 400w, /birding/offline.webp 520w"
+  },
+  "/birding/photo-id.webp": {
+    "width": 520,
+    "height": 800,
+    "srcset": "/responsive/birding-photo-id-192.webp 192w, /responsive/birding-photo-id-400.webp 400w, /birding/photo-id.webp 520w"
+  },
+  "/birding/sites.webp": {
+    "width": 520,
+    "height": 507,
+    "srcset": "/responsive/birding-sites-192.webp 192w, /responsive/birding-sites-400.webp 400w, /birding/sites.webp 520w"
+  },
+  "/book-agent/deals.webp": {
+    "width": 520,
+    "height": 1013,
+    "srcset": "/responsive/book-agent-deals-192.webp 192w, /responsive/book-agent-deals-400.webp 400w, /book-agent/deals.webp 520w"
+  },
+  "/book-agent/diagram.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/book-agent-diagram-192.webp 192w, /responsive/book-agent-diagram-400.webp 400w, /responsive/book-agent-diagram-800.webp 800w, /responsive/book-agent-diagram-1200.webp 1200w, /book-agent/diagram.webp 1600w"
+  },
+  "/book-agent/feedback.webp": {
+    "width": 520,
+    "height": 1013,
+    "srcset": "/responsive/book-agent-feedback-192.webp 192w, /responsive/book-agent-feedback-400.webp 400w, /book-agent/feedback.webp 520w"
+  },
+  "/book-agent/library-hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/book-agent-library-hero-192.webp 192w, /responsive/book-agent-library-hero-400.webp 400w, /responsive/book-agent-library-hero-800.webp 800w, /responsive/book-agent-library-hero-1200.webp 1200w, /book-agent/library-hero.webp 1600w"
+  },
+  "/book-agent/library.webp": {
+    "width": 520,
+    "height": 1013,
+    "srcset": "/responsive/book-agent-library-192.webp 192w, /responsive/book-agent-library-400.webp 400w, /book-agent/library.webp 520w"
+  },
+  "/book-agent/translations.webp": {
+    "width": 520,
+    "height": 1013,
+    "srcset": "/responsive/book-agent-translations-192.webp 192w, /responsive/book-agent-translations-400.webp 400w, /book-agent/translations.webp 520w"
+  },
+  "/book-agent/universe.webp": {
+    "width": 520,
+    "height": 1013,
+    "srcset": "/responsive/book-agent-universe-192.webp 192w, /responsive/book-agent-universe-400.webp 400w, /book-agent/universe.webp 520w"
+  },
+  "/competitive-intelligence-skill/capabilities.webp": {
+    "width": 1000,
+    "height": 390,
+    "srcset": "/responsive/competitive-intelligence-skill-capabilities-192.webp 192w, /responsive/competitive-intelligence-skill-capabilities-400.webp 400w, /responsive/competitive-intelligence-skill-capabilities-800.webp 800w, /competitive-intelligence-skill/capabilities.webp 1000w"
+  },
+  "/competitive-intelligence-skill/companies.webp": {
+    "width": 1000,
+    "height": 390,
+    "srcset": "/responsive/competitive-intelligence-skill-companies-192.webp 192w, /responsive/competitive-intelligence-skill-companies-400.webp 400w, /responsive/competitive-intelligence-skill-companies-800.webp 800w, /competitive-intelligence-skill/companies.webp 1000w"
+  },
+  "/competitive-intelligence-skill/hero.he.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/competitive-intelligence-skill-hero.he-192.webp 192w, /responsive/competitive-intelligence-skill-hero.he-400.webp 400w, /responsive/competitive-intelligence-skill-hero.he-800.webp 800w, /responsive/competitive-intelligence-skill-hero.he-1200.webp 1200w, /competitive-intelligence-skill/hero.he.webp 1600w"
+  },
+  "/competitive-intelligence-skill/hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/competitive-intelligence-skill-hero-192.webp 192w, /responsive/competitive-intelligence-skill-hero-400.webp 400w, /responsive/competitive-intelligence-skill-hero-800.webp 800w, /responsive/competitive-intelligence-skill-hero-1200.webp 1200w, /competitive-intelligence-skill/hero.webp 1600w"
+  },
+  "/competitive-intelligence-skill/products.webp": {
+    "width": 1000,
+    "height": 390,
+    "srcset": "/responsive/competitive-intelligence-skill-products-192.webp 192w, /responsive/competitive-intelligence-skill-products-400.webp 400w, /responsive/competitive-intelligence-skill-products-800.webp 800w, /competitive-intelligence-skill/products.webp 1000w"
+  },
+  "/competitive-intelligence-skill/sources.webp": {
+    "width": 1000,
+    "height": 390,
+    "srcset": "/responsive/competitive-intelligence-skill-sources-192.webp 192w, /responsive/competitive-intelligence-skill-sources-400.webp 400w, /responsive/competitive-intelligence-skill-sources-800.webp 800w, /competitive-intelligence-skill/sources.webp 1000w"
+  },
+  "/english-speaking-coach/feedback.webp": {
+    "width": 820,
+    "height": 925,
+    "srcset": "/responsive/english-speaking-coach-feedback-192.webp 192w, /responsive/english-speaking-coach-feedback-400.webp 400w, /responsive/english-speaking-coach-feedback-800.webp 800w, /english-speaking-coach/feedback.webp 820w"
+  },
+  "/english-speaking-coach/hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/english-speaking-coach-hero-192.webp 192w, /responsive/english-speaking-coach-hero-400.webp 400w, /responsive/english-speaking-coach-hero-800.webp 800w, /responsive/english-speaking-coach-hero-1200.webp 1200w, /english-speaking-coach/hero.webp 1600w"
+  },
+  "/english-speaking-coach/listening.webp": {
+    "width": 820,
+    "height": 195,
+    "srcset": "/responsive/english-speaking-coach-listening-192.webp 192w, /responsive/english-speaking-coach-listening-400.webp 400w, /responsive/english-speaking-coach-listening-800.webp 800w, /english-speaking-coach/listening.webp 820w"
+  },
+  "/english-speaking-coach/reading.webp": {
+    "width": 820,
+    "height": 780,
+    "srcset": "/responsive/english-speaking-coach-reading-192.webp 192w, /responsive/english-speaking-coach-reading-400.webp 400w, /responsive/english-speaking-coach-reading-800.webp 800w, /english-speaking-coach/reading.webp 820w"
+  },
+  "/english-speaking-coach/weakness.webp": {
+    "width": 820,
+    "height": 880,
+    "srcset": "/responsive/english-speaking-coach-weakness-192.webp 192w, /responsive/english-speaking-coach-weakness-400.webp 400w, /responsive/english-speaking-coach-weakness-800.webp 800w, /english-speaking-coach/weakness.webp 820w"
+  },
+  "/home-tv-remote/hero-he.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/home-tv-remote-hero-he-192.webp 192w, /responsive/home-tv-remote-hero-he-400.webp 400w, /responsive/home-tv-remote-hero-he-800.webp 800w, /responsive/home-tv-remote-hero-he-1200.webp 1200w, /home-tv-remote/hero-he.webp 1600w"
+  },
+  "/home-tv-remote/hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/home-tv-remote-hero-192.webp 192w, /responsive/home-tv-remote-hero-400.webp 400w, /responsive/home-tv-remote-hero-800.webp 800w, /responsive/home-tv-remote-hero-1200.webp 1200w, /home-tv-remote/hero.webp 1600w"
+  },
+  "/israel-bird-guide-home.webp": {
+    "width": 1600,
+    "height": 1000,
+    "srcset": "/responsive/israel-bird-guide-home-192.webp 192w, /responsive/israel-bird-guide-home-400.webp 400w, /responsive/israel-bird-guide-home-800.webp 800w, /responsive/israel-bird-guide-home-1200.webp 1200w, /israel-bird-guide-home.webp 1600w"
+  },
+  "/israel-bird-guide-logo.png": {
+    "width": 512,
+    "height": 512,
+    "srcset": "/responsive/israel-bird-guide-logo-48.webp 48w, /responsive/israel-bird-guide-logo-96.webp 96w, /responsive/israel-bird-guide-logo-144.webp 144w, /israel-bird-guide-logo.png 512w"
+  },
+  "/wedding-invite-kit/builder.webp": {
+    "width": 1000,
+    "height": 781,
+    "srcset": "/responsive/wedding-invite-kit-builder-192.webp 192w, /responsive/wedding-invite-kit-builder-400.webp 400w, /responsive/wedding-invite-kit-builder-800.webp 800w, /wedding-invite-kit/builder.webp 1000w"
+  },
+  "/wedding-invite-kit/guest-page.webp": {
+    "width": 520,
+    "height": 1013,
+    "srcset": "/responsive/wedding-invite-kit-guest-page-192.webp 192w, /responsive/wedding-invite-kit-guest-page-400.webp 400w, /wedding-invite-kit/guest-page.webp 520w"
+  },
+  "/wedding-invite-kit/hero.he.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/wedding-invite-kit-hero.he-192.webp 192w, /responsive/wedding-invite-kit-hero.he-400.webp 400w, /responsive/wedding-invite-kit-hero.he-800.webp 800w, /responsive/wedding-invite-kit-hero.he-1200.webp 1200w, /wedding-invite-kit/hero.he.webp 1600w"
+  },
+  "/wedding-invite-kit/hero.webp": {
+    "width": 1600,
+    "height": 900,
+    "srcset": "/responsive/wedding-invite-kit-hero-192.webp 192w, /responsive/wedding-invite-kit-hero-400.webp 400w, /responsive/wedding-invite-kit-hero-800.webp 800w, /responsive/wedding-invite-kit-hero-1200.webp 1200w, /wedding-invite-kit/hero.webp 1600w"
+  },
+  "/wedding-invite-kit/sms-review.webp": {
+    "width": 780,
+    "height": 1040,
+    "srcset": "/responsive/wedding-invite-kit-sms-review-192.webp 192w, /responsive/wedding-invite-kit-sms-review-400.webp 400w, /wedding-invite-kit/sms-review.webp 780w"
+  },
+  "/wedding-invite-kit/sms-send.webp": {
+    "width": 780,
+    "height": 535,
+    "srcset": "/responsive/wedding-invite-kit-sms-send-192.webp 192w, /responsive/wedding-invite-kit-sms-send-400.webp 400w, /wedding-invite-kit/sms-send.webp 780w"
+  }
+}

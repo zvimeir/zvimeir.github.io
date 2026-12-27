@@ -1,4 +1,5 @@
 ---
+import { imageAttrs } from "./images.mjs";
 const { m, he, n } = Astro.props;
 ---
 
@@ -6,6 +7,8 @@ const { m, he, n } = Astro.props;
   <div class="hero-media">
     {m.type === "image" ? (
       <img
+        {...imageAttrs(m.src, "(max-width: 1152px) 100vw, 1120px")}
+        decoding="async"
         src={m.src}
         alt={m.alt}
         class={m.fit === "cover" ? "fill" : undefined}
@@ -46,7 +49,9 @@ const { m, he, n } = Astro.props;
     )}
   </div>
   <figcaption>
-    {he ? "איור" : "Fig."} {n} — {m.caption}
+    {he ? "איור" : "Fig."} {n} — {m.src === "/book-agent/library-hero.webp" ? (
+      <a href="https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg">{m.caption}</a>
+    ) : m.caption}
   </figcaption>
   {m.transcript && (
     <details>

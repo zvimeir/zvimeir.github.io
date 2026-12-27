@@ -1,0 +1,14 @@
+﻿---
+import Layout from "../Layout.astro";
+import Contacts from "../Contacts.astro";
+import { portfolio } from "../data";
+const site = await portfolio("en");
+---
+<Layout {...site} missing>
+  <Contacts slot="contacts" about={site.about} />
+  <section class="hero wrap">
+    <h1>404</h1>
+    <p>Page not found. <a href="/">Back to projects</a></p>
+    <p lang="he" dir="rtl">הדף לא נמצא. <a href="/he/">חזרה לפרויקטים</a></p>
+  </section>
+</Layout>

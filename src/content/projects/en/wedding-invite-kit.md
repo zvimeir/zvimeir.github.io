@@ -30,7 +30,12 @@ There was no setting for that. What our guests read about our wedding was exactl
 
 ## The fix: a page and a sender of my own
 
-So I built the two pieces myself. A landing page for our guests, with everything they needed in one link. And a small system that texts that link, or anything else, to each guest by name, through an SMS provider I connect to directly.
+<div class="beat">
+<p>So I built the two pieces myself. First, a landing page for our guests, with everything they needed in one link: the times, the venue, directions and the calendar.</p>
+<figure class="phone"><img src="/wedding-invite-kit/guest-page.webp" alt="Guest page on a phone: Dana and Noam, the date, reception, ceremony and end times, the venue and address, and buttons for Waze, Google Maps and the calendar" width="260" height="507" loading="lazy" /><figcaption>The guest page on a phone (sample data)</figcaption></figure>
+</div>
+
+Second, a small system that texts that link, or anything else, to each guest by name, through an SMS provider I connect to directly.
 
 It didn't replace the RSVP service. It worked alongside it, and I could finally send what I needed, when I needed it.
 
@@ -40,13 +45,27 @@ It didn't replace the RSVP service. It worked alongside it, and I could finally 
 
 Code that works for me is not a kit for someone else. Every decision after that point was about the couple who will never open a terminal willingly.
 
-**No code to build the page.** The guest page is built in a form in the browser. The preview updates as you type, and you download one settings file. The guide is written for people with no technical background, and starts by suggesting you hand it to an AI assistant and ask for one step at a time.
+<div class="beat stacked">
+<p><strong>No code to build the page.</strong> The guest page is built in a form in the browser. The preview updates as you type, and you download one settings file.</p>
+<figure class="shot"><img src="/wedding-invite-kit/builder.webp" alt="The builder: Hebrew form fields for names, headline and message on the right, and a live preview of the invitation on the left" width="1000" height="781" loading="lazy" /><figcaption>The builder: fill in the form and watch the preview (sample data)</figcaption></figure>
+</div>
+
+The guide is written for people with no technical background, and starts by suggesting you hand it to an AI assistant and ask for one step at a time.
 
 **No cost to host.** The guest page is a static site, so GitHub Pages hosts it for free from a public repository. There is no server to run and no domain to buy. The tradeoff is that the page is public, which shaped the next decision.
 
 **The guest list never leaves your computer.** The page and its details are public. The guest list, the provider keys and the send log stay local and never go into the repository. The guide has a table of exactly what is public and what isn't, and the page asks search engines not to list it.
 
-**A text to hundreds of people can't be taken back.** This is the part I treated most carefully. The SMS tool starts in simulation, so you can practise the whole flow without sending or paying. Before a real send it shows the number of recipients, duplicates, invalid numbers and the estimated cost. You send a test to your own phone first, and only then type a confirmation word to send to the whole list.
+**A text to hundreds of people can't be taken back.** This is the part I treated most carefully. The SMS tool starts in simulation, so you can practise the whole flow without sending or paying.
+
+<div class="beat stacked">
+<p>Before a real send, it shows the number of recipients, duplicates, invalid numbers, message segments and the estimated cost.</p>
+<figure class="shot"><img src="/wedding-invite-kit/sms-review.webp" alt="The SMS tool in simulation mode: a message with a name placeholder, a guest file with 12 rows, and a review showing 10 recipients, 1 invalid row, 1 duplicate, 20 SMS segments and an estimated cost of ILS 1.60" width="780" height="1040" loading="lazy" /><figcaption>The review before sending (simulation, made-up guest list)</figcaption></figure>
+</div>
+<div class="beat stacked">
+<p>You send a test to your own phone first. Only then do you type a confirmation word to send to the whole list.</p>
+<figure class="shot"><img src="/wedding-invite-kit/sms-send.webp" alt="The test step checked in simulation, and the send step that needs a typed confirmation word, with the result: 10 simulated, 0 failed, 0 unclear" width="780" height="535" loading="lazy" /><figcaption>Test first, then a typed confirmation. Here the whole run is a simulation.</figcaption></figure>
+</div>
 
 **Bring your own provider.** You open an account with the SMS provider and pay it directly, at its rates. The kit supports five: 019, Inforu, Twilio, sms4free and Vibrate. Nothing goes through me.
 

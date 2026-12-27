@@ -39,6 +39,11 @@ Instead of pushing harder on what does not work, the system opens other routes t
 - **A slower pace.** Any chunk can be played slowly, at 75% speed. In listen-and-repeat drills the slow version plays first, then the normal one.
 - **One piece of feedback at a time.** After each attempt you get a single note in Hebrew: one word to read again, or one mouth tip for one sound.
 
+<div class="beat stacked">
+<p>On screen, the chunk you are reading sits between two &amp; marks. Listen, Slow and Record are right below it.</p>
+<figure class="shot"><img src="/english-speaking-coach/reading.webp" alt="The reading screen: a passage titled The clever octopus with the first sentence highlighted between two ampersands, and buttons for Next, My voice, Record, Slow, Listen and Previous" width="820" height="780" loading="lazy" /><figcaption>The reading screen. The interface is in Hebrew.</figcaption></figure>
+</div>
+
 ## How the system does it
 
 Everything runs on the learner's own computer, with a Hebrew interface in the browser. Each chunk goes through five stages:
@@ -46,8 +51,23 @@ Everything runs on the learner's own computer, with a Hebrew interface in the br
 1. **Reference audio.** The chunk is synthesised ahead of time, first at normal speed and then slow, with installed Windows English voices or an optional local Kokoro model. The audio is ready before you need it.
 2. **Chunking.** A chunk ends at the end of a sentence. Long sentences split at natural breaks, and one- or two-word sentences join a neighbour, so no chunk is a stray fragment.
 3. **Speech recognition.** The learner records their reading, and Faster-Whisper transcribes it locally with word timings (large-v3 on an NVIDIA GPU, or a smaller model on the CPU). A comparison with the chunk separates three different problems: a skipped word, an added word, and a word read as a different word.
+
+<div class="beat stacked">
+<p>In this demo reading, <em>arms</em> was read as <em>legs</em> and <em>three</em> was skipped. The system caught both, and the note on top deals with one word only.</p>
+<figure class="shot"><img src="/english-speaking-coach/feedback.webp" alt="Feedback after a reading: arms and three underlined in the sentence, a score of 77, one Hebrew tip on the r sound in arms, and a list showing arms heard as legs and three skipped, with expected and heard phones" width="820" height="925" loading="lazy" /><figcaption>Feedback on a demo recording made with a synthetic voice. This is the built-in feedback, without Claude.</figcaption></figure>
+</div>
+
 4. **Pronunciation scoring.** Pronunciada with the ZIPA model scores each word and each phone. A second pass aligns the phones heard with the expected ones (Needleman-Wunsch, with costs from articulatory features) and runs targeted checks for errors typical of Hebrew speakers, such as *th* said as *t* or *s*, *w* said as *v*, and dropped endings. When a sound cannot be judged with confidence, the system says "worth checking" and suggests comparing the recording with the reference instead of declaring you wrong.
-5. **Choosing the next exercise.** If a word was misread, that word is the target. Otherwise it is the word with the lowest score, and the weakest sound inside it. You retry it in a short sentence, and it joins a review queue that comes back after 1, 3, 7 and 14 days; forgetting it starts the cycle again. The weakness profile is recomputed from every attempt: a sound moves from *learning* to *maintenance* after two clean sessions in a row, to *done* after five, and back to *learning* if the problem returns. The profile also picks minimal pairs for listening drills, such as *ship* and *sheep* or *think* and *sink*.
+5. **Choosing the next exercise.** If a word was misread, that word is the target. Otherwise it is the word with the lowest score, and the weakest sound inside it. You retry it in a short sentence, and it joins a review queue that comes back after 1, 3, 7 and 14 days; forgetting it starts the cycle again.
+
+<div class="beat stacked">
+<p>The weakness profile is recomputed from every attempt. A sound moves from <em>learning</em> to <em>maintenance</em> after two clean sessions in a row, to <em>done</em> after five, and back to <em>learning</em> if the problem returns.</p>
+<figure class="shot"><img src="/english-speaking-coach/weakness.webp" alt="The What to strengthen report: sounds to practise, each with how many times it was missed, examples such as arms, three and hearts, a learning status tag, a Hebrew mouth tip, and a list of words missed more than once" width="820" height="880" loading="lazy" /><figcaption>The weakness profile after a few demo attempts</figcaption></figure>
+</div>
+<div class="beat stacked">
+<p>The profile also picks minimal pairs for listening drills, such as <em>ship</em> and <em>sheep</em> or <em>think</em> and <em>sink</em>. You hear one word and choose which one it was.</p>
+<figure class="shot"><img src="/english-speaking-coach/listening.webp" alt="The What did you hear drill: word 1 of 5, a Play button and two choices, think and sink" width="820" height="195" loading="lazy" /><figcaption>A listening drill on think and sink</figcaption></figure>
+</div>
 
 The written feedback comes from Claude, run through Claude Code in headless mode. It receives only text (the chunk, the transcript and the scores) and never hears the audio. It is told to stay within 30 words, never to invent errors that are not in the data, and to start with the word to read again. Without Claude, the system keeps working with built-in feedback messages, the weakness report, focused retries and listening drills.
 

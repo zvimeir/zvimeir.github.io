@@ -4,3 +4,7 @@ dist/
 .cache/
 .codex_out.txt
 *.bak_codex
+.codex_task_*
+.codex_out_*
+REPORT_*.md
+*.bak_*

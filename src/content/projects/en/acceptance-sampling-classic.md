@@ -2,7 +2,7 @@
 slug: "acceptance-sampling-classic"
 title: "Acceptance Sampling Classic"
 summary: "A Python teaching tool that designs an acceptance sampling plan and shows the classical method step by step."
-pitch: "How many items do you need to inspect before you accept a whole lot?"
+pitch: "I told the lecturer it could be done in Python. She said: do it end to end, and you get 100."
 role: "[Placeholder]"
 stack: [{"name":"Python","why":"Sampling plan tool"}]
 variant: "tool"
@@ -18,7 +18,17 @@ order: 5
 longform: true
 ---
 
-<p class="hook">A lot of tens of thousands of products arrives. How many do you need to inspect to decide on all of them?</p>
+<p class="hook">"It's just a uniform process you can do in Python. It doesn't need a whole course."</p>
+
+In my B.Sc. in Industrial Engineering & Management, the statistical quality assurance course spent almost all of its time on acceptance sampling. I kept telling the lecturer the same thing: this is one uniform process, the same steps every time, and it can be done in Python code.
+
+She answered with a challenge. If I wrote Python code that runs the whole process end to end, I would get 100 in the course.
+
+This project is what I wrote to meet that challenge.
+
+## The question the course is about
+
+A lot of tens of thousands of products arrives. How many do you need to inspect to decide on all of them?
 
 Inspecting every item is expensive and slow, and sometimes the inspection destroys it. Acceptance sampling inspects a sample and uses it to accept or reject the whole lot.
 
@@ -42,9 +52,9 @@ Now suppose 6% of the lot is defective. That's the quality we consider poor (**L
 
 So how many should we inspect? Picking a number by feel leaves out half the question. We need to decide how often we can afford each mistake, then check both risks together.
 
-## How the tool chooses a plan
+## End to end, in code
 
-I built this project in a statistical quality assurance course, as part of a B.Sc. in Industrial Engineering & Management. The classical method finds the answer in two lookup tables, and my first version read them from two Excel files.
+The challenge was the whole process, from the inputs to a finished plan, with no step done by hand. The classical method finds the answer in two lookup tables, and my first version read them from two Excel files.
 
 It worked, but the code depended on file paths on one computer, and you could only enter risk values that happened to be in the table. Above all, there was no way to see where the numbers in the table came from.
 
@@ -66,6 +76,10 @@ It worked, but the code depended on file paths on one computer, and you could on
 <p>The library also calculates the operating characteristic curve: the chance of accepting a lot at each defect rate.</p>
 <figure class="shot"><img src="/acceptance-sampling-classic/curve.webp" alt="Operating characteristic curve for n = 86, Ac = 2, with acceptance of 94.36% at AQL 1% and 11.18% at LQL 6%" width="1000" height="520" loading="lazy" /><figcaption>Probability of acceptance by defect rate</figcaption></figure>
 </div>
+
+## Built to teach, not only to answer
+
+Once it worked, I chose to publish it as a learning project. I wanted any student who meets this topic, including one who doesn't yet understand the material, to be able to use it to see what they need to do, follow the process, understand the tools and get the idea behind them.
 
 > Deliberately not the shortest solver.
 

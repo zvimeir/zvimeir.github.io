@@ -62,7 +62,8 @@ const quick =
       <div class="metas">
         {p.devStatus && <span class={"status s-" + p.status}>{facts[p.devStatus]}</span>}
         {p.availability && <span>{facts[p.availability]}</span>}
-        {p.license && <bdi>{p.license}</bdi>}
+        {p.availability && p.license && <span class="dot" aria-hidden="true">·</span>}
+        {p.license && <span>{t("Licence", "רישיון")} <bdi>{p.license}</bdi></span>}
       </div>
       <div class="btns">
         {links.slice(0, 2).map((k, j) => (

@@ -93,7 +93,7 @@ svg {
 }
 .label {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -104,7 +104,7 @@ svg {
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
 }
 .sr-only {
   position: absolute;
@@ -213,7 +213,7 @@ svg {
 .seg a {
   all: unset;
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
@@ -435,7 +435,7 @@ svg {
 }
 .xp time {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
@@ -455,7 +455,7 @@ svg {
 .placeholder-tag {
   display: inline-block;
   margin-top: 4px;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--status-research);
   font-family: var(--mono);
 }
@@ -481,7 +481,7 @@ svg {
 }
 .count {
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 .search {
@@ -605,7 +605,7 @@ svg {
 }
 .chip .n {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 .chip[aria-pressed="true"] {
@@ -769,7 +769,7 @@ svg {
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--border);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--c);
   z-index: 2;
@@ -852,7 +852,7 @@ svg {
   gap: 6px;
   flex-wrap: wrap;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -864,7 +864,7 @@ svg {
   margin-inline-start: auto;
 }
 .soon-note {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--status-soon);
   font-weight: 600;
 }
@@ -902,7 +902,7 @@ svg {
   all: unset;
   cursor: pointer;
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--accent);
   padding: 2px 8px;
   border-radius: 6px;
@@ -946,7 +946,7 @@ footer {
   gap: 8px 16px;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 [lang="he"] .fine {

@@ -75,7 +75,7 @@
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--c);
 }
@@ -213,7 +213,7 @@ figcaption .label {
 }
 .dur span {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   padding: 3px 8px;
   border-radius: 6px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -448,7 +448,7 @@ figcaption .label {
   position: absolute;
   top: 10px;
   inset-inline-end: 10px;
-  font: 600 0.75rem var(--font);
+  font: 600 0.875rem var(--font);
   color: var(--code-text);
   background: rgb(255 255 255/0.08);
   border: 1px solid rgb(255 255 255/0.14);
@@ -545,7 +545,7 @@ figcaption .label {
 .lk small {
   display: block;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 .lk .go {

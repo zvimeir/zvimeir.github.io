@@ -32,7 +32,7 @@ A lot of tens of thousands of products arrives. How many do you need to inspect 
 
 Inspecting every item is expensive and slow, and sometimes the inspection destroys it. Acceptance sampling inspects a sample and uses it to accept or reject the whole lot.
 
-## What if the sample gives the wrong impression?
+### What if the sample gives the wrong impression?
 
 Say we inspect 86 items. We accept the lot if we find at most two defective items. If we find three or more, we reject the whole lot. That gives us a sample size (**n**) of 86 and an acceptance number (**Ac**) of 2.
 

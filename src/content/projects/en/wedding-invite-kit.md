@@ -81,7 +81,7 @@ So the page is built to be edited by an AI agent. You give it the page's folder,
 - **A guest page.** The date, reception and ceremony times and the venue. One tap opens Waze or Google Maps, one adds the event to the calendar, one opens a ready WhatsApp message to confirm attendance. Optional sections add a gallery, gift links for bit and PayBox, and your own text blocks.
 - **An SMS tool.** A small app on your computer that reads the guest list from a CSV or Excel file and sends each guest a personal message.
 
-## How it works
+### How it works
 
 The builder and the guest page share the same rendering code, so the preview is exactly what guests will see. All the details live in one `config.json` file next to the page.
 

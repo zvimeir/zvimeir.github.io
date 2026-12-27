@@ -22,9 +22,14 @@ export async function portfolio(lang: string) {
         ...t,
         entry: local,
         translated: translations.some((t) => t.id === entry.id),
-        cover: { ...p.cover, alt: t.coverAlt ?? p.cover.alt },
+        cover: {
+          ...p.cover,
+          src: t.coverSrc ?? p.cover.src,
+          alt: t.coverAlt ?? p.cover.alt,
+        },
         hero: {
           ...p.hero,
+          src: t.heroSrc ?? p.hero.src,
           alt: t.heroAlt ?? p.hero.alt,
           caption: t.caption ?? p.hero.caption,
           transcript: t.transcript ?? p.hero.transcript,

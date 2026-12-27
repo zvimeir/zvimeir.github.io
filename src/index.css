@@ -193,9 +193,27 @@ svg {
   color: var(--text);
   background: var(--surface-2);
 }
+/* Narrow screens: the links drop to a compact second row instead of hiding */
 @media (max-width: 560px) {
+  .nav {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 56px;
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .brand {
+    min-height: 56px;
+  }
   .nav-links {
-    display: none;
+    order: 3;
+    width: 100%;
+    margin-inline-start: -10px;
+  }
+  .nav-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 .toggles {
@@ -1013,4 +1031,29 @@ footer {
 .card h3 .emblem {
   margin: 0;
   flex: none;
+}
+
+/* Touch targets: at least 44px tall on phones without changing how
+   anything looks (padding, min-height or an invisible hit area). */
+@media (max-width: 640px) {
+  .seg a {
+    position: relative;
+  }
+  .seg a::after {
+    content: "";
+    position: absolute;
+    inset: -7px -2px;
+  }
+  .read-more {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    margin-block: -10px 14px;
+  }
+  .xp .read-more {
+    margin-block: -6px 6px;
+  }
+  .btn {
+    min-height: 44px;
+  }
 }

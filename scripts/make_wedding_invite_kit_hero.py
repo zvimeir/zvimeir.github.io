@@ -1,8 +1,13 @@
-"""Render with Pillow and Windows fonts."""
+"""Render with Pillow and Windows fonts. Pass --he for the mirrored Hebrew copy."""
+import sys
 from math import cos, pi, sin
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+
+from hebrew import visual
+
+HE = "--he" in sys.argv
 
 S = 3
 im = Image.new("RGB", (1600*S, 900*S), "#ffac8c")
@@ -10,6 +15,10 @@ d = ImageDraw.Draw(im)
 
 
 def pt(*values):
+    if HE:  # mirror left and right for the right-to-left copy
+        values = [1600-v if i % 2 == 0 else v for i, v in enumerate(values)]
+        if len(values) == 4:
+            values = [min(values[0], values[2]), values[1], max(values[0], values[2]), values[3]]
     return tuple(round(v*S) for v in values)
 
 
@@ -22,9 +31,17 @@ def line(points, color, width=3):
 
 
 def label(x, y, text, size, color, face="seguisb", anchor="mm"):
+    if HE:
+        text = visual(TEXT.get(text, text))
+        face = {"georgia": "davidbd", "georgiai": "davidbd"}.get(face, face)
+        anchor = {"l": "r", "r": "l"}.get(anchor[0], anchor[0]) + anchor[1]
     font = ImageFont.truetype(face+".ttf", size*S)
     d.text(pt(x, y), text, color, font, anchor=anchor)
 
+
+TEXT = {"Maya, join us!": "מאיה, מחכים לך!", "Dana": "דנה", "Noam": "נועם",
+        "18 June": "18 ביוני", "Reception   18:30": "קבלת פנים   18:30",
+        "Ceremony   19:30": "חופה   19:30"}
 
 # English rendering of invite/config.json, with an illustrative SMS.
 wine, cream, rose = "#642038", "#fff7df", "#cf4650"
@@ -63,6 +80,6 @@ label(1043, 637, "18 June", 44, wine)
 label(1043, 702, "Reception   18:30", 34, wine)
 label(1043, 754, "Ceremony   19:30", 34, wine)
 
-out = Path(__file__).resolve().parents[1] / "public/wedding-invite-kit/hero.webp"
+out = Path(__file__).resolve().parents[1] / ("public/wedding-invite-kit/hero" + (".he" if HE else "") + ".webp")
 out.parent.mkdir(parents=True, exist_ok=True)
 im.resize((1600, 900), Image.Resampling.LANCZOS).save(out, quality=94)

@@ -1,7 +1,16 @@
-"""Render with Pillow and Windows fonts."""
+"""Render with Pillow and Windows fonts. Pass --he for the mirrored Hebrew copy."""
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+
+from hebrew import visual
+
+HE = "--he" in sys.argv
+TEXT = {"Product": "מוצר", "Audit log": "יומן ביקורת", "Yes": "כן",
+        "Partial": "חלקי", "Unknown": "לא ידוע", "No": "לא",
+        "90 days": "90 יום", "30 days": "30 יום", "14 days": "14 יום",
+        "Source  S01": "מקור  S01", "demo guide": "מדריך הדגמה"}
 
 S = 3
 im = Image.new("RGB", (1600*S, 900*S), "#e1efff")
@@ -9,6 +18,10 @@ d = ImageDraw.Draw(im)
 
 
 def pt(*values):
+    if HE:  # mirror left and right for the right-to-left copy
+        values = [1600-v if i % 2 == 0 else v for i, v in enumerate(values)]
+        if len(values) == 4:
+            values = [min(values[0], values[2]), values[1], max(values[0], values[2]), values[3]]
     return tuple(round(v*S) for v in values)
 
 
@@ -21,6 +34,9 @@ def line(points, color, width=3):
 
 
 def label(x, y, text, size, color, face="seguisb", anchor="mm"):
+    if HE:
+        text = visual(TEXT.get(text, text))
+        anchor = {"l": "r", "r": "l"}.get(anchor[0], anchor[0]) + anchor[1]
     font = ImageFont.truetype(face+".ttf", size*S)
     d.text(pt(x, y), text, color, font, anchor=anchor)
 
@@ -62,6 +78,6 @@ label(1065, 433, "demo guide", 48, "white", "seguisb", "lm")
 line([(1067, 490), (1409, 490)], "#94b4ff", 5)
 line([(1067, 517), (1300, 517)], "#94b4ff", 5)
 
-out = Path(__file__).resolve().parents[1] / "public/competitive-intelligence-skill/hero.webp"
+out = Path(__file__).resolve().parents[1] / ("public/competitive-intelligence-skill/hero" + (".he" if HE else "") + ".webp")
 out.parent.mkdir(parents=True, exist_ok=True)
 im.resize((1600, 900), Image.Resampling.LANCZOS).save(out, quality=94)

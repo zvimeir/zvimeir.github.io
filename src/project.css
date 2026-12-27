@@ -683,3 +683,25 @@ figcaption .label {
     grid-template-columns: 160px minmax(0, 720px);
   }
 }
+
+/* Touch targets on phones (see index.css): same look, larger hit area */
+@media (max-width: 640px) {
+  .btn {
+    min-height: 44px;
+  }
+  .crumbs a {
+    min-height: 44px;
+    margin-block: -11px;
+  }
+  .copy::after {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
+  }
+  .content > a[href$="#readme"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -6px;
+  }
+}

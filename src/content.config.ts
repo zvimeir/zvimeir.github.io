@@ -41,6 +41,9 @@ const translated = copy
   .extend({
     coverAlt: text,
     heroAlt: text,
+    // Localised image (e.g. Hebrew text in the picture); falls back to the original.
+    coverSrc: text.optional(),
+    heroSrc: text.optional(),
     caption: text,
     transcript: text.optional(),
   })

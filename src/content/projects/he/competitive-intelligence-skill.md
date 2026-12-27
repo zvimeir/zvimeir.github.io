@@ -4,6 +4,8 @@ summary: "מיומנות לסוכני בינה מלאכותית שממקדת א�
 pitch: "טבלת מתחרים שבה אפשר לעקוב אחרי הראיה שמאחורי כל תא."
 role: "[להשלמה]"
 stack: [{"name":"מיומנות סוכן (SKILL.md)","why":"תיקייה אחת ל־Claude Code, ל־Codex או לסוכן אחר"},{"name":"רשומות Markdown","why":"הראיות שמאחורי כל חברה וכל מוצר"},{"name":"Python","why":"הקמת פרויקט וסנכרון לטבלאות ההשוואה"},{"name":"XLSX / CSV","why":"מאגר מתחרים לסינון, שנבנה מחדש מהרשומות"}]
+coverSrc: "/competitive-intelligence-skill/hero.he.webp"
+heroSrc: "/competitive-intelligence-skill/hero.he.webp"
 coverAlt: "קו מחבר בין תקופת השמירה של 90 יום במוצר P01 לבין המדריך של Amber, מקור S01."
 heroAlt: "קו מחבר בין תקופת השמירה של 90 יום במוצר P01 לבין המדריך של Amber, מקור S01."
 caption: "בטבלת הדוגמה אפשר לראות על איזה מקור מבוסס הנתון על משך שמירת היומן."

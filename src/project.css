@@ -592,7 +592,9 @@ figcaption .label {
 }
 .pn .thumb {
   width: 84px;
+  height: auto; /* the img height attribute (900) would otherwise override aspect-ratio */
   aspect-ratio: 16/10;
+  object-fit: cover;
   border-radius: 8px;
   flex: none;
   background: linear-gradient(

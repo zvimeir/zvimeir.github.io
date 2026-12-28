@@ -33,7 +33,10 @@ I didn't need a smarter TV. I needed to get to the episode without the fight.
 
 I kept the TV and replaced what's inside it: a small box now sits behind it on a single cable. Then I turned my phone into the remote.
 
-It has the usual buttons, but what matters is what a normal remote can't do. I type in Hebrew or English straight into whatever is open on the TV. The screen works as a touchpad for websites that were never meant for a remote. And a row at the bottom opens my own pages, like my book list or a bird identifier, full screen with one tap.
+<div class="beat">
+<p>It has the usual buttons, but what matters is what a normal remote can't do. I type in Hebrew or English straight into whatever is open on the TV. The screen works as a touchpad for websites that were never meant for a remote. And a row at the bottom opens my own pages, like my book list or a bird identifier, full screen with one tap.</p>
+<figure class="phone"><img src="/home-tv-remote/phone-remote.webp" alt="The remote on a phone, in Hebrew: a connected indicator, Remote, Agent and Build tabs, a touchpad with a keyboard button, arrow keys with OK, back, home and play/pause, a return-to-Stremio button, a volume slider at 29%, a row of TV apps and a row of my own pages such as books and a bird identifier" width="260" height="772" loading="lazy" /><figcaption>The remote on my phone. It controls the TV through the Pi. The app is in Hebrew.</figcaption></figure>
+</div>
 
 There's also a tab where I ask for design changes to the remote or to the TV's home screen. Every change is saved as a version. "Undo last change" takes it back, a second tap brings it back again, and a change to the TV waits until nobody is watching.
 

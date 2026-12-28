@@ -179,6 +179,11 @@
     "height": 900,
     "srcset": "/responsive/home-tv-remote-hero-192.webp 192w, /responsive/home-tv-remote-hero-400.webp 400w, /responsive/home-tv-remote-hero-800.webp 800w, /responsive/home-tv-remote-hero-1200.webp 1200w, /home-tv-remote/hero.webp 1600w"
   },
+  "/home-tv-remote/phone-remote.webp": {
+    "width": 520,
+    "height": 1544,
+    "srcset": "/responsive/home-tv-remote-phone-remote-192.webp 192w, /responsive/home-tv-remote-phone-remote-400.webp 400w, /home-tv-remote/phone-remote.webp 520w"
+  },
   "/israel-bird-guide-home.webp": {
     "width": 1600,
     "height": 1000,

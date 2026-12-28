@@ -40,9 +40,9 @@ Below it are **permanent agents**, whose identity, task and memory live in files
 
 ## The problem: one conversation that never ended
 
-The system worked. Then, on a Wednesday, my weekly token budget ran out, and for three days the system was silent.
+The system worked. Then my weekly token budget ran out, and the system went silent until it reset.
 
-I used those days to write it a spec for a new memory. The principle: don't compress the context when it fills up, prevent it from piling up. At the end of every stage, the agent writes a distilled conclusion, keeps the reasoning separately, ends the session and starts the next one in a clean context. On top of that I designed a full layered memory manager, whose maintenance cost grows at most linearly. I expected that sophisticated part to fix the problem.
+I used the pause to write it a spec for a new memory. The principle: don't compress the context when it fills up, prevent it from piling up. At the end of every stage, the agent writes a distilled conclusion, keeps the reasoning separately, ends the session and starts the next one in a clean context. On top of that I designed a full layered memory manager, whose maintenance cost grows at most linearly. I expected that sophisticated part to fix the problem.
 
 The first stage of the spec was to measure, from the transcripts kept on disk. In the 21 days before the fix, the core agent averaged **275,000 tokens of context per model call**, with a peak of 742,000. On the worst day it read about 113 million input tokens to write about 110 thousand.
 

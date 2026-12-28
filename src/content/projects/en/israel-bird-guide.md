@@ -84,7 +84,7 @@ The first plan: a recommended site is a place with enough sightings. But sightin
 
 So a site is chosen by how much the bird stands out there compared with all the other birds recorded at that site, so that lots of birders alone are not enough, and also by flock size and whether it was recorded there across several years and by several observers.
 
-In the week of the wedding, the site's home page was dedicated to my wife. Today she and her friends use it, and they installed it on their phones as an app.
+I gave her the book, and she was moved and uses it. In the week of the wedding the site's home page was dedicated to her too, and today she and her friends use it as an app on their phones.
 
 <aside class="cta-box">
 <img src="/israel-bird-guide-logo.png" alt="" width="64" height="64" />

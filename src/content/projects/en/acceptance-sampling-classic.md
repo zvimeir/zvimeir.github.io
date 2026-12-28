@@ -79,6 +79,8 @@ It worked, but the code depended on file paths on one computer, and you could on
 <figure class="shot"><img src="/acceptance-sampling-classic/curve.webp" alt="Operating characteristic curve for n = 86, Ac = 2, with acceptance of 94.36% at AQL 1% and 11.18% at LQL 6%" width="1000" height="520" loading="lazy" /><figcaption>Probability of acceptance by defect rate</figcaption></figure>
 </div>
 
+In the end, my course teammates told me it wasn't fair for me to get 100 alone while the rest of the group got a lower grade for the assignment. So I did the work and asked to be graded together with everyone. We got 96.
+
 ## Built to teach, not only to answer
 
 Once it worked, I chose to publish it as a learning project. I wanted any student who meets this topic, including one who doesn't yet understand the material, to be able to use it to see what they need to do, follow the process, understand the tools and get the idea behind them.

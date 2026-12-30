@@ -1,0 +1,152 @@
+WEBVTT
+
+1
+00:00:00.390 --> 00:00:04.898
+The TV in our living room is old,
+a smart TV from another decade.
+
+2
+00:00:05.128 --> 00:00:09.308
+The screen is perfectly fine. But
+its apps stopped updating long ago.
+
+3
+00:00:09.638 --> 00:00:11.893
+The obvious fix was a new TV.
+
+4
+00:00:12.373 --> 00:00:16.074
+Instead, I kept the TV,
+and changed what's inside.
+
+5
+00:00:16.304 --> 00:00:19.988
+Behind it, I connected a
+Raspberry Pi, with one cable.
+
+6
+00:00:20.218 --> 00:00:23.625
+Now the Pi runs the apps, and I
+control everything on the screen.
+
+7
+00:00:23.855 --> 00:00:25.954
+And I turned my phone into the remote.
+
+8
+00:00:26.434 --> 00:00:30.357
+Once I control everything, I can
+fix what bugs me on every TV.
+
+9
+00:00:30.587 --> 00:00:31.675
+Like the arrows.
+
+10
+00:00:31.785 --> 00:00:34.259
+Arrow, arrow, arrow, OK.
+
+11
+00:00:34.409 --> 00:00:37.618
+Then spelling a show's name
+in Hebrew, letter by letter.
+
+12
+00:00:38.028 --> 00:00:40.548
+So my remote still has the usual buttons.
+
+13
+00:00:40.738 --> 00:00:43.947
+But I can also type in
+Hebrew, straight into the TV.
+
+14
+00:00:44.177 --> 00:00:47.641
+There's a touchpad, for websites
+never built for a remote.
+
+15
+00:00:47.871 --> 00:00:51.755
+At the bottom, shortcuts to
+the TV's apps and my own pages.
+
+16
+00:00:51.885 --> 00:00:55.756
+One tap, and my bird identifier
+is open, full screen.
+
+17
+00:00:56.236 --> 00:01:00.610
+There's also an agent tab: I give
+it a task, and it runs the TV.
+
+18
+00:01:00.840 --> 00:01:03.873
+I say which show, which
+season, which episode.
+
+19
+00:01:04.063 --> 00:01:07.741
+It opens the right app, and checks
+that playback actually started.
+
+20
+00:01:08.051 --> 00:01:12.154
+It also sees what's playing, so I can
+ask if there's a dubbed second season.
+
+21
+00:01:12.534 --> 00:01:15.722
+Every step it proposes is
+checked against a closed list.
+
+22
+00:01:15.912 --> 00:01:18.373
+Anything outside it? Nothing runs.
+
+23
+00:01:18.923 --> 00:01:20.556
+But getting there wasn't simple.
+
+24
+00:01:20.846 --> 00:01:23.493
+At first, I tried Android on the Pi.
+
+25
+00:01:23.703 --> 00:01:27.321
+It choked the Pi, and gave no
+access to its graphics chip.
+
+26
+00:01:27.701 --> 00:01:30.554
+So today, everything
+runs directly on the Pi.
+
+27
+00:01:30.984 --> 00:01:34.778
+Then, on the first evening, the
+picture jumped every few seconds.
+
+28
+00:01:35.008 --> 00:01:39.126
+The video's frame rate and the screen's
+refresh rate just didn't divide.
+
+29
+00:01:39.656 --> 00:01:43.501
+So now, the Pi matches the screen's
+refresh rate to each video.
+
+30
+00:01:44.111 --> 00:01:45.544
+It's the same TV.
+
+31
+00:01:45.924 --> 00:01:48.847
+Instead of spelling the
+show's name, I just say it.
+
+32
+00:01:49.157 --> 00:01:51.989
+And the episode starts,
+and plays smoothly.

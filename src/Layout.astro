@@ -122,5 +122,25 @@ const today = new Date().toISOString().slice(0, 10);
       scrollHeader();
       addEventListener("scroll", scrollHeader, { passive: true });
     </script>
+    <!-- Cloudflare Web Analytics, loaded unless excluded:
+         ?notrack=1 sets localStorage notrack=1 on this browser (?notrack=0 clears it);
+         automated browsers (navigator.webdriver, used by screenshot tools) are skipped too. -->
+    <script is:inline>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("notrack");
+          if (q === "1") localStorage.setItem("notrack", "1");
+          if (q === "0") localStorage.removeItem("notrack");
+          if (localStorage.getItem("notrack") === "1") return;
+        } catch (e) {}
+        if (navigator.webdriver) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "1e7365212a3e4835888f7c4c71f06d1f"}');
+        document.body.appendChild(s);
+      })();
+    </script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

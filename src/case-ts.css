@@ -847,3 +847,282 @@
     display: none;
   }
 }
+
+/* ===== v5 (T143): achievements band, timeline, decision stories, honesty grid ===== */
+.case .ts-band {
+  margin-block: -24px 64px;
+}
+.case .ts-band ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--ts-line);
+}
+.case .ts-band li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 22px 24px;
+}
+.case .ts-band li + li {
+  border-inline-start: 1px solid var(--ts-line);
+}
+.case .ts-bnum {
+  font-size: clamp(2.4rem, 4.4vw, 3.3rem);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.case .ts-band li:last-child .ts-bnum {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+}
+.case .ts-bh {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.case .ts-bp {
+  font-size: 0.98rem;
+  color: #b9c2cc;
+  line-height: 1.5;
+}
+
+/* timeline */
+.case .ts-tl {
+  list-style: none;
+  margin: 8px 0 56px;
+  padding: 0;
+  position: relative;
+}
+.case .ts-tl::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 168px;
+  border-inline-start: 2px solid var(--ts-line);
+}
+.case .ts-tl-i {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 36px;
+  padding-block: 14px;
+  position: relative;
+}
+.case .ts-tl-i::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 162px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ts-deep);
+  border: 2px solid var(--ts-steel);
+}
+.case .ts-tl-ai::before {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.case .ts-tl-when {
+  padding-top: 14px;
+  font: 600 0.92rem var(--mono);
+  color: var(--ts-steel);
+  text-align: end;
+}
+[lang="he"] .case .ts-tl-when {
+  font-family: var(--font);
+}
+.case .ts-tl h3 {
+  display: inline;
+  font-size: 1.2rem;
+  margin-inline-end: 10px;
+}
+.case .ts-tl-who {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ts-line);
+  font-size: 0.85rem;
+  color: #c9d1d9;
+}
+.case .ts-tl-ai .ts-tl-who {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--ts-line));
+  color: var(--accent-hover);
+}
+.case .ts-tl p {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: #c9d1d9;
+}
+.case .ts .ts-h3 {
+  font-size: 1.25rem;
+  margin-block-end: 12px;
+}
+
+/* decision stories */
+.case .ts-stories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.case .ts-stories > li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+  padding-block: 30px;
+  border-top: 1px solid var(--ts-line);
+}
+.case .ts-stories > li:last-child {
+  border-bottom: 1px solid var(--ts-line);
+}
+.case .ts-stories header {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.case .ts-stories header h3 {
+  font-size: 1.32rem;
+  line-height: 1.35;
+}
+.case .ts-when {
+  font-size: 0.92rem;
+  color: var(--ts-steel);
+}
+.case .ts-stories dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.case .ts-stories dl > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+}
+.case .ts-stories dt {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.98rem;
+}
+.case .ts-stories dd {
+  margin: 0;
+  color: #d3d9df;
+}
+.case .ts-stories dl > div:last-child dd {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* principles line */
+.case .ts .ts-principles-line {
+  margin-block-start: 36px;
+  color: #c9d1d9;
+}
+
+/* honesty grid: built / shown / failed / limit / now / vision */
+.case .ts-honest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 28px 18px;
+}
+.case .ts-honest > div {
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-line);
+  background: var(--surface);
+}
+.case .ts-honest b {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 1.05rem;
+}
+.case .ts-honest p {
+  margin: 0;
+  color: #c9d1d9;
+  font-size: 1rem;
+}
+.case .ts-h-built, .case .ts-h-shown {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--ts-line)) !important;
+}
+.case .ts-h-failed b, .case .ts-h-limit b {
+  color: #e6b17a;
+}
+.case .ts-h-now {
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface) 70%) !important;
+}
+.case .ts-h-vision {
+  border-style: dashed !important;
+  background: transparent !important;
+}
+
+/* Generation 1 report mosaic (deliberately unreadable) */
+.case .ts-report {
+  margin-block-start: 40px;
+}
+.case .ts-report img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--ts-line);
+}
+.case .ts-report figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .case .ts-band ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case .ts-band li:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .case .ts-band li:nth-child(n + 3) {
+    border-top: 1px solid var(--ts-line);
+  }
+  .case .ts-stories > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .case .ts-honest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .case .ts-band {
+    margin-block-start: -12px;
+  }
+  .case .ts-band li {
+    padding: 16px 12px 18px;
+  }
+  .case .ts-tl::before {
+    inset-inline-start: 6px;
+  }
+  .case .ts-tl-i {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-inline-start: 30px;
+  }
+  .case .ts-tl-i::before {
+    inset-inline-start: 0;
+    top: 18px;
+  }
+  .case .ts-tl-when {
+    text-align: start;
+    padding-top: 0;
+  }
+  .case .ts-stories dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .case .ts-honest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

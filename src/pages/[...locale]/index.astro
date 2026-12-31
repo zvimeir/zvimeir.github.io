@@ -6,7 +6,8 @@ import Bidi from "../../Bidi.astro";
 import ReadMore from "../../ReadMore.astro";
 import { render } from "astro:content";
 import { portfolio, filled } from "../../data";
-import { domain, tech, status } from "../../content/taxonomy";
+import { domain, tech } from "../../content/taxonomy";
+import "../../home.css";
 export async function getStaticPaths() {
   return Promise.all(
     ["en", "he"].map(async (lang) => ({
@@ -18,265 +19,265 @@ export async function getStaticPaths() {
 const { he, about, projects, home } = Astro.props;
 const a = about.data;
 const { Content: AboutBody } = await render(about);
-const tax = { domain, tech, status };
-const names = he
-  ? ["תחום", "טכנולוגיה", "סטטוס"]
-  : ["Domain", "Tech", "Status"];
-const label = (g, k) => (g === "tech" ? tech[k] : tax[g][k][Number(he)]);
-const tags = (p) => ({ domain: p.domain, tech: p.tech, status: [p.status] });
-const options = (g) =>
-  Object.keys(tax[g])
-    .map((k) => ({
-      k,
-      n: projects.filter((p) => tags(p)[g].includes(k)).length,
-    }))
-    .filter((o) => o.n)
-    .sort((a, b) => b.n - a.n);
-const placeholder = he
-  ? "חיפוש פרויקטים, טכנולוגיות ונושאים…"
-  : "Search projects, tech, topics…";
+const t = (en, heb) => (he ? heb : en);
+// The layout reads only tier and order from each project; adding a project
+// never needs a change here. The carousel shows the first CAROUSEL_MAX.
+const CAROUSEL_MAX = 12;
+const flagship = projects.filter((p) => p.tier === "flagship");
+const core = projects.filter((p) => p.tier === "core");
+const more = projects.filter((p) => p.tier === "more");
+const rail = more.slice(0, CAROUSEL_MAX);
+const url = (p) => home + "projects/" + p.slug + "/";
+const href = (h) => (h.startsWith("#") || /^https?:/.test(h) ? h : home + h);
+const img = (p) => ({
+  src: p.card?.image ?? p.cover.src,
+  alt: p.card?.imageAlt ?? p.cover.alt,
+});
+const short = (p) => p.card?.short ?? p.pitch;
+const techLine = (p) => p.tech.slice(0, 3).map((k) => tech[k]).join(" · ");
+const L = {
+  problem: t("The problem", "הבעיה"),
+  built: t("What I built", "מה בניתי"),
+  value: t("Result", "התוצאה"),
+  need: t("The need", "הצורך"),
+  complexity: t("Why it's hard", "המורכבות"),
+  rnd: t("Research and development", "המחקר והפיתוח"),
+  key: t("Key result", "הישג מרכזי"),
+};
 ---
 
 <Layout {...Astro.props}>
   <Contacts slot="contacts" about={about} />
-  <section class="hero" id="about">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="label">{a.eyebrow}</div>
-        <h1>{a.name}</h1>
-        {filled(a.lead) && <p class="lede">{a.lead}</p>}
-        <div class="about" id="about-text">
-          <AboutBody />
-        </div>
-        <ReadMore />
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">
-            {he ? "לפרויקטים" : "View projects"} ↓
-          </a>
-          <Contacts about={about} />
-        </div>
+  <section class="hero home-hero" id="about">
+    <div class="wrap">
+      <div class="label eyebrow">{a.eyebrow}</div>
+      <h1>{a.name}</h1>
+      {filled(a.lead) && <p class="lede">{a.lead}</p>}
+      <div class="about" id="about-text">
+        <AboutBody />
       </div>
-      <aside class="xp">
-        <h2 class="label">{he ? "ניסיון" : "Experience"}</h2>
-        <ol id="xp-list">
-          {[...a.timeline].reverse().map((x, i) => (
-            <li class:list={{ now: i === 0 }}>
-              <time dir="ltr">{x.year}</time>
-              <strong>
-                <Bidi t={x.title} he={he} />
-              </strong>
-              <span>
-                <Bidi t={x.detail} he={he} />
-              </span>
-            </li>
-          ))}
-        </ol>
-        <ReadMore />
-      </aside>
-      <script is:inline>
-        (() => {
-          const box = document.getElementById("about-text");
-          const list = document.getElementById("xp-list");
-          const xp = list.parentElement;
-          const left = box.parentElement;
-          const btns = document.querySelectorAll(".read-more");
-          const wide = matchMedia("(min-width: 900px)");
-          let open = false;
-          const fit = () => {
-            list.style.maxHeight = "";
-            box.classList.toggle("clamp", !open);
-            list.classList.toggle("clamp", !open);
-            if (open) return;
-            // Collapsed: the timeline matches the about text (stacked) or
-            // ends level with the left column (side by side).
-            const extra = xp.offsetHeight - list.offsetHeight;
-            const h = wide.matches
-              ? left.getBoundingClientRect().bottom -
-                xp.getBoundingClientRect().top -
-                extra
-              : box.clientHeight;
-            list.style.maxHeight = Math.max(h, 120) + "px";
-          };
-          const set = (v) => {
-            open = v;
-            fit();
-            btns.forEach((b) => {
-              b.setAttribute("aria-expanded", String(open));
-              b.textContent = open ? b.dataset.less : b.dataset.more;
-            });
-          };
-          box.classList.add("clamp");
-          const needed = box.scrollHeight > box.clientHeight + 2;
+      <ReadMore />
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">
+          {t("View projects", "לפרויקטים")} ↓
+        </a>
+        <Contacts about={about} />
+      </div>
+    </div>
+    <script is:inline>
+      (() => {
+        const box = document.getElementById("about-text");
+        const btn = document.querySelector(".home-hero .read-more");
+        box.classList.add("clamp");
+        if (box.scrollHeight <= box.clientHeight + 2) {
           box.classList.remove("clamp");
-          if (!needed) return;
-          btns.forEach((b) => {
-            b.hidden = false;
-            b.onclick = () => set(!open);
-          });
-          set(false);
-          addEventListener("resize", fit);
-          document.fonts?.ready.then(fit);
-        })();
-      </script>
-    </div>
+          return;
+        }
+        btn.hidden = false;
+        btn.setAttribute("aria-controls", "about-text");
+        btn.onclick = () => {
+          const open = !box.classList.toggle("clamp");
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+        };
+      })();
+    </script>
   </section>
-  <section class="projects wrap" id="projects">
-    <div class="section-head">
-      <h2>{he ? "פרויקטים" : "Projects"}</h2>
-      <span class="count" aria-live="polite" id="count">
-        {projects.length} {he ? "פרויקטים" : "projects"}
-      </span>
-    </div>
-    <div hidden id="controls">
-      <div class="search" role="search">
-        <svg
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          fill="none"
-          stroke-width="2"
-        >
-          <circle cx="10" cy="10" r="7" />
-          <path d="M15 15l6 6" />
-        </svg>
-        <input
-          id="q"
-          type="search"
-          placeholder={placeholder}
-          aria-label={placeholder}
-        />
-        <kbd class="kbd">/</kbd>
-        <button
-          hidden
-          class="clear-q"
-          aria-label={he ? "ניקוי חיפוש" : "Clear search"}
-        >
-          ×
-        </button>
-      </div>
-      <div class="filters">
-        {Object.keys(tax).map((g, i) => (
-          <div class="fgroup" role="group" aria-labelledby={g}>
-            <span id={g} class="label">
-              {names[i]}
-            </span>
-            {options(g).map(({ k, n }, j) => (
-              <button
-                class="chip"
-                aria-pressed="false"
-                data-g={g}
-                data-k={k}
-                data-extra={j >= 8 ? "yes" : undefined}
-              >
-                {label(g, k)} <span class="n">{n}</span>
-              </button>
-            ))}
-            {options(g).length > 8 && (
-              <button class="chip more" aria-expanded="false">
-                +{options(g).length - 8} {he ? "עוד" : "more"}
-              </button>
-            )}
-          </div>
+
+  {a.stats && a.stats.length > 0 && (
+    <section class="wrap proof" aria-label={t("At a glance", "במבט אחד")}>
+      <ul class="stats">
+        {a.stats.map((s) => (
+          <li>
+            <span class="num" dir="ltr">{s.value}</span>
+            <span class="stat-label"><Bidi t={s.label} he={he} /></span>
+            <a class="stat-src" href={href(s.href)}><Bidi t={s.source} he={he} /></a>
+          </li>
         ))}
-        <button hidden class="clear-all">
-          {he ? "ניקוי הכל" : "Clear all"}
-        </button>
-      </div>
-    </div>
-    {[true, false].map(featured => (
-    <div class:list={["grid", { featured }]}>
-      {projects.filter(p => p.featured === featured).map((p, i) => (
-        <article
-          class="card"
-          style={"--h:" + ([165, 200, 345, 220, 30][i] ?? 165)}
-          data-tags={JSON.stringify(tags(p))}
-          data-search={[
-            p.title,
-            p.summary,
-            p.pitch,
-            ...(p.keywords ?? []),
-            ...Object.entries(tags(p)).flatMap(([g, ks]) =>
-              ks.flatMap((k) => [k, label(g, k)]),
-            ),
-          ].join(" ")}
-        >
-          <div class="media">
-            <div class="media-inner">
+      </ul>
+      {a.award && (
+        <p class="award">
+          <span class="award-title">{a.award.title}</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <bdi lang="en">{a.award.project}</bdi>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href={a.award.href} rel="noopener">{a.award.source} ↗</a>
+        </p>
+      )}
+    </section>
+  )}
+
+  <section class="wrap work" id="projects" aria-labelledby="projects-title">
+    <h2 class="sec-title" id="projects-title">{t("Projects", "פרויקטים")}</h2>
+
+    {flagship.map((p) => (
+      <article class="flag">
+        <div class="flag-text">
+          <p class="kicker">
+            <span>{t("Flagship", "פרויקט הדגל")}</span>
+            {p.card.eyebrow && <span class="soft">{p.card.eyebrow}</span>}
+          </p>
+          <h3>
+            <a class="stretch" href={url(p)}>{p.title.split(":")[0]}</a>
+          </h3>
+          <p class="flag-pitch">{p.pitch}</p>
+          {p.card.meta && <p class="meta-line"><Bidi t={p.card.meta} he={he} /></p>}
+          <dl class="rows">
+            <div><dt>{L.need}</dt><dd>{p.card.problem}</dd></div>
+            {p.card.complexity && <div><dt>{L.complexity}</dt><dd>{p.card.complexity}</dd></div>}
+            <div><dt>{L.rnd}</dt><dd><Bidi t={p.card.built} he={he} /></dd></div>
+            <div class="key"><dt>{L.key}</dt><dd>{p.card.value}</dd></div>
+          </dl>
+          <span class="more-link" aria-hidden="true">{t("Read the full story", "לסיפור המלא")} <span class="arr">→</span></span>
+        </div>
+        <div class="flag-side">
+          <div class="flag-media">
+            <img
+              {...imageAttrs(img(p).src, "(max-width: 899px) 100vw, 480px")}
+              src={img(p).src}
+              alt={img(p).alt}
+              decoding="async"
+            />
+          </div>
+          {p.card.facts && (
+            <ul class="facts">
+              {p.card.facts.map((f) => (
+                <li><span class="num" dir="ltr">{f.value}</span><span>{f.label}</span></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </article>
+    ))}
+
+    {core.length > 0 && (
+      <div class="core">
+        {core.map((p) => (
+          <article class="tile">
+            <div class="tile-media">
               <img
-                {...imageAttrs(p.cover.src, "(max-width: 640px) 100vw, (max-width: 999px) 50vw, 360px")}
-                src={p.cover.src}
-                alt={p.cover.alt}
+                {...imageAttrs(img(p).src, "(max-width: 767px) 100vw, 560px")}
+                src={img(p).src}
+                alt={img(p).alt}
                 loading="lazy"
                 decoding="async"
               />
             </div>
-          </div>
-          <div class="body">
-            <span class={"status s-" + p.status}>
-              {label("status", p.status)}
-            </span>
-            <h3>
-              {p.logo && (
-                <img class="emblem" src={p.logo} alt="" {...imageAttrs(p.logo, "22px")} loading="lazy" decoding="async" />
-              )}
-              <a class="stretch" href={home + "projects/" + p.slug + "/"}>
-                {p.title}
-              </a>
-              <span class="arrow">↗</span>
-            </h3>
-            <p>{p.pitch}</p>
-            <div class="meta">
-              <bdi lang="en">
-                {p.tech
-                  .slice(0, 3)
-                  .map((t) => tech[t])
-                  .join(" · ")}{" "}
-                {p.tech.length > 3 ? "+" + (p.tech.length - 3) : ""}
-              </bdi>
-              <span class="yr">{p.year}</span>
+            <div class="tile-body">
+              {p.card.eyebrow && <p class="kicker"><span>{p.card.eyebrow}</span></p>}
+              <h3>
+                {p.logo && <img class="emblem" src={p.logo} alt="" {...imageAttrs(p.logo, "22px")} loading="lazy" decoding="async" />}
+                <a class="stretch" href={url(p)}>{p.title}</a>
+              </h3>
+              {p.card.meta && <p class="meta-line"><Bidi t={p.card.meta} he={he} /></p>}
+              <dl class="rows">
+                <div><dt>{L.problem}</dt><dd>{p.card.problem}</dd></div>
+                <div><dt>{L.built}</dt><dd><Bidi t={p.card.built} he={he} /></dd></div>
+                <div class="key"><dt>{L.value}</dt><dd><Bidi t={p.card.value} he={he} /></dd></div>
+              </dl>
+              {p.tech.length > 0 && <p class="tags"><bdi lang="en">{techLine(p)}</bdi></p>}
             </div>
-          </div>
-        </article>
-      ))}
-    </div>
-    ))}
-    <div class="empty" hidden>
-      <svg
-        width="56"
-        height="56"
-        viewBox="0 0 56 56"
-        fill="none"
-        stroke="currentColor"
-      >
-        <path d="M6 4h36v44H6zM6 16h36M6 28h36M18 4v44M30 4v44" opacity=".35" />
-        <circle cx="30" cy="29" r="13" stroke-width="3" />
-        <path d="M40 39l12 12" stroke-width="3" />
-      </svg>
-      <p></p>
-      <div class="actions">
-        <button class="btn" id="resetQ">
-          {he ? "ניקוי חיפוש" : "Clear search"}
-        </button>
-        <button class="btn btn-primary" id="resetF">
-          {he ? "ניקוי מסננים" : "Clear filters"}
-        </button>
-      </div>
-      <div class="try">
-        {he ? "נסו" : "Try"}{" "}
-        {["python", "web", "research"].map((s) => (
-          <button data-try={s}>{s}</button>
+          </article>
         ))}
       </div>
-    </div>
+    )}
+  </section>
+
+  {rail.length > 0 && (
+    <section class="wrap more" aria-labelledby="more-title">
+      <div class="more-head">
+        <h2 class="sec-title" id="more-title">{t("More things I built", "עוד דברים שבניתי")}</h2>
+        <div class="rail-nav" hidden>
+          <button type="button" class="rail-btn" data-dir="-1" aria-controls="rail" aria-label={t("Previous projects", "הפרויקטים הקודמים")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" class="rail-btn" data-dir="1" aria-controls="rail" aria-label={t("Next projects", "הפרויקטים הבאים")}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail" id="rail" tabindex="0" aria-label={t("More things I built. Scrolls sideways.", "עוד דברים שבניתי. נגלל לצדדים.")}>
+        {rail.map((p) => (
+          <li class="slot">
+            <article class="mini">
+              <div class="mini-media">
+                <img
+                  {...imageAttrs(img(p).src, "(max-width: 639px) 80vw, 360px")}
+                  src={img(p).src}
+                  alt={img(p).alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="mini-body">
+                <p class="cat">{domain[p.domain[0]][Number(he)]}</p>
+                <h3><a class="stretch" href={url(p)}>{p.title}</a></h3>
+                <p><Bidi t={short(p)} he={he} /></p>
+              </div>
+            </article>
+          </li>
+        ))}
+        {more.length > rail.length && (
+          <li class="slot">
+            <a class="mini mini-all" href={home + "projects/"}>
+              {t(`All ${projects.length} projects`, `כל ${projects.length} הפרויקטים`)} <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        )}
+      </ul>
+      <p class="catalog-link">
+        <a href={home + "projects/"}>
+          {t(`All ${projects.length} projects, with search and filters`, `לכל ${projects.length} הפרויקטים, עם חיפוש וסינון`)}
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </p>
+      <script is:inline>
+        (() => {
+          const rail = document.getElementById("rail");
+          const nav = rail.parentElement.querySelector(".rail-nav");
+          const [prev, next] = nav.querySelectorAll(".rail-btn");
+          const rtl = getComputedStyle(rail).direction === "rtl";
+          const max = () => rail.scrollWidth - rail.clientWidth;
+          const pos = () => Math.abs(rail.scrollLeft);
+          const sync = () => {
+            const m = max();
+            nav.hidden = m < 4;
+            prev.disabled = pos() < 4;
+            next.disabled = pos() > m - 4;
+          };
+          const step = (d) => {
+            const slot = rail.querySelector(".slot");
+            const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+            const w = slot.offsetWidth + gap;
+            const per = Math.max(1, Math.floor((rail.clientWidth + gap) / w));
+            rail.scrollBy({ left: d * (rtl ? -1 : 1) * per * w });
+          };
+          prev.onclick = () => step(-1);
+          next.onclick = () => step(1);
+          rail.addEventListener("scroll", sync, { passive: true });
+          addEventListener("resize", sync);
+          sync();
+        })();
+      </script>
+    </section>
+  )}
+
+  <section class="wrap journey" id="journey" aria-labelledby="journey-title">
+    <h2 class="sec-title" id="journey-title">{t("Professional journey", "המסע המקצועי")}</h2>
+    <ol class="steps">
+      {a.timeline.map((x) => (
+        <li class:list={[x.kind, { current: x.current }]}>
+          <time dir="ltr">{x.year}</time>
+          <div>
+            {x.kind === "method" && <p class="step-tag">{t("How I work", "שיטת העבודה")}</p>}
+            {x.current && <p class="step-tag now">{t("Active venture", "מיזם פעיל")}</p>}
+            <h3>
+              {x.href ? <a href={href(x.href)}><Bidi t={x.title} he={he} /></a> : <Bidi t={x.title} he={he} />}
+            </h3>
+            <p><Bidi t={x.detail} he={he} /></p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 </Layout>
-<style>
-  .media-inner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .status {
-    pointer-events: none;
-  }
-</style>
-<script src="../../filters.js"></script>

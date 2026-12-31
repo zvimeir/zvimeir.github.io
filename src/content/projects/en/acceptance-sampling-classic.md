@@ -14,10 +14,11 @@ cover: {"src":"/acceptance-sampling-classic/hero.webp","alt":"A sample of 86 ite
 hero: {"type":"image","src":"/acceptance-sampling-classic/hero.webp","alt":"A sample of 86 items with two defects highlighted beside an acceptance probability curve marked at AQL and LQL","fit":"cover","caption":"Inspect a sample, decide for the whole lot"}
 links: {"code":"https://github.com/zvimeir/acceptance-sampling-classic","readme":"https://github.com/zvimeir/acceptance-sampling-classic#readme"}
 featured: false
-order: 6
+order: 2
 longform: true
 availability: repo
 license: MIT
+card: {"short": "A whole course on a process that is the same every time. My lecturer dared me, so I wrote a Python tool that designs a sampling plan end to end."}
 ---
 
 <p class="hook">"It's just a uniform process you can do in Python. It doesn't need a whole course."</p>

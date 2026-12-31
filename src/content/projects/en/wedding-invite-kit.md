@@ -18,6 +18,7 @@ order: 4
 longform: true
 availability: repo
 license: MIT
+card: {"short": "The RSVP service could only send its own texts to our guests. I built my own guest page and SMS sender, then opened it as a no-code kit."}
 ---
 
 <p class="hook">The RSVP company was talking to my wedding guests in its words, not mine.</p>

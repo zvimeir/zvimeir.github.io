@@ -1,10 +1,10 @@
-﻿import { portfolio } from "../data";
+import { portfolio } from "../data";
 
 export async function GET({ site }) {
   const { projects } = await portfolio("en");
-  const paths = ["", ...projects.map(p => "projects/" + p.slug + "/")];
+  const paths = ["", "projects/", ...projects.map(p => "projects/" + p.slug + "/")];
   const entries = paths.map(path => {
-    const languages = !path || projects.find(p => path === "projects/" + p.slug + "/")?.translated
+    const languages = !path || path === "projects/" || projects.find(p => path === "projects/" + p.slug + "/")?.translated
       ? ["en", "he"] : ["en"];
     const url = lang => new URL((lang === "he" ? "/he/" : "/") + path, site).href;
     const links = [...languages, "x-default"].map(lang =>

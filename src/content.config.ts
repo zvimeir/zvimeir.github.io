@@ -25,6 +25,22 @@ const media = image
     (m) => m.type !== "youtube" || /^[\w-]{11}$/.test(m.src),
     "Use YouTube ID",
   );
+// Home-page card. Text is translated; problem/built/value are required for
+// flagship and core tiers (checked in data.ts), short is enough for the rest.
+const card = z
+  .object({
+    eyebrow: text.optional(),
+    meta: text.optional(),
+    short: text.max(190),
+    problem: text.max(240).optional(),
+    complexity: text.max(240).optional(),
+    built: text.max(280).optional(),
+    value: text.max(240).optional(),
+    facts: z.array(z.object({ value: text, label: text })).max(4).optional(),
+    image: text.optional(),
+    imageAlt: text.optional(),
+  })
+  .strict();
 const copy = z.object({
   title: text.max(40),
   summary: text.max(160),
@@ -36,6 +52,7 @@ const copy = z.object({
   duration: text.optional(),
   contributions: z.array(text).min(2).max(4).optional(),
   steps: z.array(text).min(3).max(5).optional(),
+  card: card.optional(),
 });
 const translated = copy
   .extend({
@@ -63,6 +80,9 @@ const original = copy
     links: z
       .object({ code: url, demo: url, readme: url, docs: url, video: url })
       .strict(),
+    // Home placement: one flagship, core grid, the rest in the carousel.
+    tier: z.enum(["flagship", "core", "more"]).default("more"),
+    // Kept for older entries; the home page uses tier + order.
     featured: z.boolean().default(false),
     order: z.number().default(999),
     draft: z.boolean().default(false),
@@ -105,10 +125,28 @@ export const collections = {
       lead: z.string().trim(),
       email: z.string().trim(),
       linkedin: text,
+      cv: z.string().trim().optional(),
+      stats: z
+        .array(z.object({ value: text, label: text, source: text, href: text }))
+        .max(4)
+        .optional(),
+      award: z
+        .object({ title: text, project: text, source: text, href: z.string().url() })
+        .optional(),
       timeline: z
-        .array(z.object({ year: text, title: text, detail: text }))
+        .array(
+          z.object({
+            year: text,
+            title: text,
+            detail: text,
+            // major: a venture; method: how I work; current: active now.
+            kind: z.enum(["major", "method"]).optional(),
+            current: z.boolean().optional(),
+            href: text.optional(),
+          }),
+        )
         .min(3)
-        .max(5),
+        .max(8),
     }),
   }),
 };

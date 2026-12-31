@@ -1,4 +1,5 @@
 import { getCollection, getEntry } from "astro:content";
+export const tiers = ["flagship", "core", "more"];
 export async function portfolio(lang: string) {
   const he = lang === "he";
   const about = await getEntry("about", lang);
@@ -22,6 +23,7 @@ export async function portfolio(lang: string) {
         ...t,
         entry: local,
         translated: translations.some((t) => t.id === entry.id),
+        card: t.card ?? p.card,
         cover: {
           ...p.cover,
           src: t.coverSrc ?? p.cover.src,
@@ -39,10 +41,13 @@ export async function portfolio(lang: string) {
     .filter(Boolean)
     .sort(
       (a, b) =>
-        Number(b.featured) - Number(a.featured) ||
+        tiers.indexOf(a.tier) - tiers.indexOf(b.tier) ||
         a.order - b.order ||
-        b.year - a.year,
+        (b.year ?? 0) - (a.year ?? 0),
     );
+  for (const p of projects)
+    if (p.tier !== "more" && !(p.card?.problem && p.card?.built && p.card?.value))
+      throw Error("Card needs problem, built and value: " + p.slug + " (" + lang + ")");
   return { projects, about, lang, he, home: he ? "/he/" : "/" };
 }
 // Hide a field while it is empty or still a placeholder.
@@ -54,7 +59,7 @@ export function isolate(s: string, he: boolean) {
   if (!he) return [{ t: s, en: false }];
   const out: { t: string; en: boolean }[] = [];
   let last = 0;
-  for (const m of s.matchAll(/[A-Za-z][A-Za-z0-9+&-]*(?:\.[A-Za-z0-9]+)*/g)) {
+  for (const m of s.matchAll(/(?:\d+(?:\.\d+)?)?[A-Za-z][A-Za-z0-9+&-]*(?:\.[A-Za-z0-9]+)*(?: [A-Za-z][A-Za-z0-9+&-]*(?:\.[A-Za-z0-9]+)*)*/g)) {
     let t = m[0];
     const end = m.index! + t.length;
     if (t.includes(".") && s[end] === ".") t += ".";

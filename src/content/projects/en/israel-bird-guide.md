@@ -15,10 +15,12 @@ cover: {"src":"/birding/card.webp","alt":"Home page of the Israel Bird Guide sit
 hero: {"type":"image","src":"/israel-bird-guide-home.webp","alt":"Home page of the Israel Bird Guide site, with a hoopoe photo and species search","fit":"cover","caption":"The home page of israelbirdguide.com"}
 links: {"demo":"https://israelbirdguide.com/"}
 featured: false
-order: 1
+order: 3
 longform: true
 devStatus: live
 availability: site
+tier: "core"
+card: {"eyebrow": "End-to-end product", "meta": "Live site · israelbirdguide.com", "short": "The bird journal I wanted to give my wife didn't exist. So I made one, and a live field guide with a page for every bird in Israel.", "problem": "I wanted to give my wife an observation journal of Israel's birds as a wedding gift. It didn't exist, and I'm not a birder.", "built": "A printed observation journal and a site with a page for each of 600 birds, photo ID that works without reception, and a map of birding sites. I set the product and the quality bar; agents collected the data and built it.", "value": "On 170 photos taken in Israel, photo ID named the right species first in 80% of them. The site is live and in use."}
 ---
 
 <p class="hook">The wedding gift I wanted to give my wife did not exist.</p>

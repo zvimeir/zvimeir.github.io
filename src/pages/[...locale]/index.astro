@@ -80,23 +80,12 @@ const L = {
     </script>
   </section>
 
-  {a.stats && a.stats.length > 0 && (
+  {a.award && (
     <section class="wrap proof" aria-label={t("At a glance", "במבט אחד")}>
-      <ul class="stats">
-        {a.stats.map((s) => (
-          <li>
-            <span class="num" dir="ltr">{s.value}</span>
-            <span class="stat-label"><Bidi t={s.label} he={he} /></span>
-            <a class="stat-src" href={href(s.href)}><Bidi t={s.source} he={he} /></a>
-          </li>
-        ))}
-      </ul>
-      {a.award && (
-        <p class="award">
-          <bdi lang="en">{a.award.project}</bdi> {t("won", "זכה בפרס")} <span class="award-title">{t(a.award.title.toLowerCase(), a.award.title) + "."}</span>{" "}
-          <a href={a.award.href} rel="noopener">{a.award.source} ↗</a>
-        </p>
-      )}
+      <p class="award">
+        <bdi lang="en">{a.award.project}</bdi> {t("won", "זכה בפרס")} <span class="award-title">{t(a.award.title.toLowerCase(), a.award.title) + "."}</span>{" "}
+        <a href={a.award.href} rel="noopener">{a.award.source} ↗</a>
+      </p>
     </section>
   )}
 

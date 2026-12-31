@@ -58,48 +58,12 @@
 .proof {
   padding-block: 8px 72px;
 }
-.stats {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 24px;
-  border-block: 1px solid var(--border);
-  padding-block: 28px;
-}
-@media (min-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.stats li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.stats .num {
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
-}
-.stat-label {
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-.stat-src {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  text-decoration: none;
-}
-.stat-src:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
 .award {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 10px;
-  margin: 20px 0 0;
+  margin: 0;
   font-size: 0.95rem;
   color: var(--text-muted);
 }
@@ -136,7 +100,7 @@
 :is(.flag, .tile, .mini) a.stretch:focus-visible {
   outline: none;
 }
-:is(.flag, .tile, .mini) :is(.stat-src, .tags) {
+:is(.flag, .tile, .mini) .tags {
   position: relative;
   z-index: 2;
 }

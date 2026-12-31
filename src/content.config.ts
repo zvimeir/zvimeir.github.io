@@ -126,10 +126,6 @@ export const collections = {
       lead: z.string().trim(),
       email: z.string().trim(),
       linkedin: text,
-      stats: z
-        .array(z.object({ value: text, label: text, source: text, href: text }))
-        .max(4)
-        .optional(),
       award: z
         .object({ title: text, project: text, source: text, href: z.string().url() })
         .optional(),

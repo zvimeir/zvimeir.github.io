@@ -8,6 +8,7 @@ import Media from "../../../Media.astro";
 import "../../../project.css";
 import "../../../case.css";
 import "../../../case-ts.css";
+import "../../../case-ai360.css";
 export async function getStaticPaths() {
   const sites = await Promise.all(["en", "he"].map(portfolio));
   return sites.flatMap((site) =>

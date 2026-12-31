@@ -414,7 +414,7 @@ def cycle(L, steps):
         b.append(t(L, f"{x:.1f}", f"{y + 6:.1f}", str(i + 1), 16, TEXT, "middle", 700))
         lx, ly = cx + (R - 56) * math.cos(a), cy + (R - 56) * math.sin(a)
         b.append(t(L, f"{lx:.1f}", f"{ly + 5:.1f}", s_, 13.5, "#c9d1d9", "middle", 600))
-    return svg(L, (420, 420), "".join(b), L("מחזור המחקר", "The research cycle"), L("שבעה שלבים במעגל: " + ", ".join(steps), "Seven steps in a loop: " + ", ".join(steps)), "ts-fig ts-cyc")
+    return svg(L, (420, 420), "".join(b), L("מחזור המחקר", "The research cycle"), L("שלבים במעגל: " + ", ".join(steps), "Steps in a loop: " + ", ".join(steps)), "ts-fig ts-cyc")
 
 
 # ================================================================ round 2 figures

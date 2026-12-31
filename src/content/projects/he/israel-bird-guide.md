@@ -32,6 +32,8 @@ caption: "דף הבית של האתר israelbirdguide.com"
 
 אז החלטתי לבנות אתר שמשלים את הספר, וגם עומד בפני עצמו.
 
+<figure class="shot" style="margin:32px 0"><div class="hero-media"><img src="/birding/video-poster.webp" alt="סרטון: ספר לא הספיק. יומן התצפיות המודפס ליד האתר בטלפון" width="1280" height="720" loading="lazy" decoding="async" /><button class="play" data-video="-vyUtOL7wfM" data-cc="he" aria-label="הפעלת הסרטון: ספר לא הספיק"><span>▶</span></button></div><figcaption>יום בשטח עם האתר, בשתי דקות. הסרטון באנגלית, עם כתוביות בעברית. <a href="https://youtu.be/-vyUtOL7wfM" target="_blank" rel="noopener">לצפייה ביוטיוב</a></figcaption></figure>
+
 <div class="beat">
 <p>אתר שבו לכל ציפור שקיימת בארץ יש דף משלה. בשביל מי שיוצא לשטח לתצפיות, וגם בשביל מי שעוד לא מכיר ציפורים לעומק.</p>
 <figure class="phone"><img src="/birding/bird.webp" alt="דף הדוכיפת באתר, בטלפון" width="260" height="427" loading="lazy" /><figcaption>דף הדוכיפת · צילום: <a href="https://commons.wikimedia.org/wiki/File%3AWiedehopf_mit_Futter_f%C3%BCr_die_Brut.jpg">Sven Damerow</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>

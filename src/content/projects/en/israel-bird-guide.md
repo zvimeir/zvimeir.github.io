@@ -43,6 +43,8 @@ One short visit to a print shop, and that is how the book was made.
 
 So I decided to build a website that complements the book, and also stands on its own.
 
+<figure class="shot" style="margin:32px 0"><div class="hero-media"><img src="/birding/video-poster.webp" alt="Video: A book wasn't enough. The printed field journal next to the site on a phone" width="1280" height="720" loading="lazy" decoding="async" /><button class="play" data-video="-vyUtOL7wfM" data-cc="en" aria-label="Play video: A book wasn't enough"><span>▶</span></button></div><figcaption>A day in the field with the site, in two minutes. Subtitles in English and Hebrew. <a href="https://youtu.be/-vyUtOL7wfM" target="_blank" rel="noopener">Watch on YouTube</a></figcaption></figure>
+
 <div class="beat">
 <p>A site where every bird found in Israel has its own page. For people heading out into the field to watch birds, and for people who do not yet know birds in depth.</p>
 <figure class="phone"><img src="/birding/bird.webp" alt="The hoopoe page on the site, on a phone" width="260" height="427" loading="lazy" /><figcaption>The hoopoe page · Photo: <a href="https://commons.wikimedia.org/wiki/File%3AWiedehopf_mit_Futter_f%C3%BCr_die_Brut.jpg">Sven Damerow</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>

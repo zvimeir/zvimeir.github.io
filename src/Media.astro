@@ -68,7 +68,8 @@ const { m, he, n } = Astro.props;
         frame.src =
           "https://www.youtube-nocookie.com/embed/" +
           b.dataset.video +
-          "?autoplay=1&cc_load_policy=1";
+          "?autoplay=1&cc_load_policy=1" +
+          (b.dataset.cc ? "&cc_lang_pref=" + b.dataset.cc + "&hl=" + b.dataset.cc : "");
         frame.title = b.getAttribute("aria-label");
         frame.allow = "autoplay; fullscreen";
         b.parentElement.replaceChildren(frame);

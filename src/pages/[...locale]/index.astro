@@ -211,8 +211,8 @@ const L = {
           const step = (d) => {
             const slot = rail.querySelector(".slot");
             const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
-            const w = slot.offsetWidth + gap;
-            const per = Math.max(1, Math.floor((rail.clientWidth + gap) / w));
+            const w = slot.getBoundingClientRect().width + gap;
+            const per = Math.max(1, Math.floor((rail.clientWidth + gap) / w + 0.01));
             rail.scrollBy({ left: d * (rtl ? -1 : 1) * per * w });
           };
           prev.onclick = () => step(-1);
@@ -230,7 +230,7 @@ const L = {
     <ol class="steps">
       {a.timeline.map((x) => (
         <li class:list={[x.kind, { current: x.current }]}>
-          <time dir="ltr">{x.year}</time>
+          <span class="yr" dir="ltr">{x.year}</span>
           <div>
             {x.kind === "method" && <p class="step-tag">{t("How I work", "שיטת העבודה")}</p>}
             {x.current && <p class="step-tag now">{t("Active venture", "מיזם פעיל")}</p>}

@@ -95,7 +95,7 @@ def q_wall(L):
          t(L, 264, 120, "?", 64, TEAL, "middle", 600, ' opacity=".9"'),
          f'<path d="M40 150 l40 0" stroke="{STEEL}" stroke-width="2" marker-end="url(#ar)"/>',
          f'<path d="M40 112 l40 0" stroke="{STEEL}" stroke-width="2" stroke-opacity=".5" marker-end="url(#ar)"/>',
-         tag(L, 80, 200, L("כאן אנחנו", "We are here")), tag(L, 264, 200, L("המחשה: חדר בלי קשר עין", "Illustration: a room with no line of sight"))]
+         tag(L, 80, 200, L("כאן אנחנו", "We are here")), tag(L, 264, 200, L("המחשה: חדר בלי קשר עין", "Illustration: no line of sight"))]
     if L.he:  # mirror geometry so "we" stand on the reading start side
         b = [f'<g transform="translate(360 0) scale(-1 1)">' + "".join(b[:5]) + "".join(b[6:8]) + "</g>",
              t(L, 96, 120, "?", 64, TEAL, "middle", 600, ' opacity=".9"'),
@@ -136,7 +136,7 @@ def q_rubble(L):
             b.append(t(L, x, y + 5, "?", 14, "#7d8a96", "middle", 600))
     b.append(f'<path d="M210 0 L210 136" stroke="{TEAL}" stroke-width="2.4" stroke-dasharray="1 0"/>')
     b.append(f'<circle cx="210" cy="138" r="4" fill="{TEAL}"/>')
-    b.append(tag(L, 180, 214, L("המחשה: גשוש מגיע לחלל אחד, לשאר אין גישה", "Illustration: a probe reaches one void, the rest are out of reach")))
+    b.append(tag(L, 180, 214, L("המחשה: גשוש מגיע לחלל אחד, לשאר אין גישה", "Illustration: only one void is reachable")))
     return svg(L, (360, 220), "".join(b), L("הריסות עם הרבה חללים", "Rubble with many voids"),
                L("חתך של הריסות עם חמישה חללים. גשוש מגיע רק לאחד מהם.", "A cross-section of rubble with five voids; a probe reaches only one."), "ts-fig")
 

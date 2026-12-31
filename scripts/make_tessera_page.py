@@ -30,7 +30,7 @@ def page(L, preview=False):
     A('</header>')
 
     # ------------------------------------------------------------ achievements band
-    band = [("15", L("חודשי מחקר ופיתוח במשרה מלאה", "months of full-time R&amp;D"), L("מסתיו 2025. את 12 הראשונים עשיתי לבד, לפני שמערכת הסוכנים הצטרפה.", "From autumn 2025. The first 12 I did alone, before the agent system joined.")),
+    band = [("15", L("חודשי מחקר ופיתוח במשרה מלאה", "months of full-time R&amp;D"), L("מסתיו 2025. את כ־12 החודשים הראשונים עשיתי לבד, לפני שמערכת הסוכנים הצטרפה.", "From autumn 2025. The first 12 or so I did alone, before the agent system joined.")),
             ("2", L("דורות של מערכות ניסוי", "generations of test systems"), L("תכננתי ובניתי אותם. השני נבנה על המסקנות מהראשון.", "I designed and built them. The second was built on what the first taught me.")),
             ("16", L("תרחישי בדיקה בסדרת הניסויים הראשונה", "test scenarios in the first experiment series alone"), L("כל תרחיש הוגדר מראש, וכולם תועדו בדוח של 101 עמודים.", "Each one defined in advance, all documented in a 101-page report.")),
             (L("הודגם", "Shown"), L("בתנאי ניסוי", "under test conditions"), L("זיהוי אדם בקו ראייה, ודופק בתוך אותו חדר. מבעד לקיר: עוד לא.", "Detecting a person in line of sight, and heart rate in the same room. Through a wall: not yet."))]
@@ -97,9 +97,9 @@ def page(L, preview=False):
           (L("ספטמבר 2026", "September 2026"), L("מערכת הסוכנים מצטרפת", "The agent system joins"), both,
            L(f"בשלב מתקדם של הדור השני שילבתי את <a href=\"{pre}/projects/agent-system/\">מערכת הסוכנים שבניתי</a>. אני כתבתי את האפיון ואת חוקי העבודה. הסוכנים מריצים ניתוחים וביקורות ושולחים דוח כל יום, וכל שינוי בחומרה או בתצורה עובר דרכי.", f"At an advanced stage of Generation 2 I brought in <a href=\"{pre}/projects/agent-system/\">the agent system I built</a>. I wrote the spec and the working rules. The agents run analyses and reviews and report daily, and every change to hardware or configuration goes through me.")),
           (L("אוקטובר–דצמבר 2026", "Oct–Dec 2026"), L("אבחון ודרישות", "Diagnosis and requirements"), both,
-           L("איתרתי את מקור המגבלה מבעד לקיר, כשהסוכנים מריצים את הניתוחים, ואני מתרגם אותו לדרישות למערכת הבאה.", "I traced the source of the through-wall limit, with the agents running the analyses, and I am turning it into requirements for the next system.")),
+           L("איתרתי את מקור המגבלה מבעד לקיר, כשהסוכנים מריצים את הניתוחים, ותרגמתי את הממצאים לדרישות למערכת ייעודית ולתוכנית מחקר מעודכנת.", "I traced the source of the through-wall limit, with the agents running the analyses, and translated the findings into requirements for a dedicated system and an updated research plan.")),
           (L("היום", "Today"), L("ממשיך לצד העבודה", "Continuing alongside my job"), both,
-           L("המחקר ממשיך, והסוכנים עוזרים לשמור על הקצב.", "The research continues, and the agents help keep the pace."))]
+           L("המחקר ממשיך, והסוכנים עוזרים לשמור על הקצב.", "The research continues, and the agents help keep up the pace."))]
     A('<ol class="ts-tl">')
     for when, h, who, p in tl:
         cls = " ts-tl-ai" if who == both else ""
@@ -116,23 +116,23 @@ def page(L, preview=False):
     A('</section>')
 
     # ------------------------------------------------------------ 05 decisions
-    sec("decisions", "05", L("החלטות ששינו את הפרויקט", "Decisions that changed the project"), L("חמש נקודות שבהן הנתונים הכריעו", "Five points where the data decided"),
-        L("לפי סדר הזמן. חלקן הצליחו, וחלקן היו החלטה לעצור.", "In order of time. Some worked out; some were decisions to stop."))
+    sec("decisions", "05", L("החלטות ששינו את הפרויקט", "Decisions that changed the project"), L("חמש נקודות שבהן שיניתי כיוון", "Five points where I changed course"),
+        L("לפי סדר הזמן. חלקן הצליחו, וחלקן היו החלטה לעצור.", "In chronological order. Some worked out; some were decisions to stop."))
     K = lambda he_, en_: L(he_, en_)
     stories = [
-        (L("אוקטובר 2025", "October 2025"), L("שוק ראשון: משתמש אחד, לא רשימה", "First market: one user, not a list"),
+        (L("סתיו 2025", "Autumn 2025"), L("שוק ראשון: משתמש אחד, לא רשימה", "First market: one user, not a list"),
          [(K("הבעיה", "Problem"), L("הרשימה הראשונה שכתבתי נמתחה מחילוץ ועד ביטחון ומחקר החלל. מוצר שמנסה לשרת את כולם לא מגדיר דרישות לאף אחד.", "My first list stretched from rescue to security to space. A product that tries to serve everyone sets requirements for no one.")),
           (K("ההשערה", "Hypothesis"), L("מוצר ראשון צריך משתמש אחד שהכאב שלו ברור ושאפשר להגדיר את תנאי העבודה שלו.", "A first product needs one user whose pain is clear and whose working conditions can be defined.")),
           (K("הבדיקה", "Test"), L("מטריצה של 19 יכולות אפשריות מול 5 תחומי יישום, מחקר לקוחות, ומחקר על אמצעי החיפוש הקיימים ועל המגבלות שלהם.", "A matrix of 19 possible capabilities against 5 fields of use, customer research, and a study of existing search tools and their limits.")),
-          (K("ההחלטה", "Decision"), L("להתחיל מחיפוש והצלה. ביטחון, ניטור רפואי ורובוטיקה נשארו כיוונים להמשך.", "Start with search and rescue. Security, medical monitoring and robotics stayed as later directions.")),
-          (K("מה זה נתן", "What it gave"), L("כללי בדיקה מחייבים. צוות חילוץ לא יכול להקליט קודם את המבנה הריק או להציב מכשיר בצד השני, ולכן שיטה שצריכה את זה לא נחשבת, גם אם היא עובדת יפה במעבדה.", "Binding test rules. A rescue team can’t record the empty building first or place a device on the far side, so a method that needs either doesn’t count, however well it works in the lab."))]),
+          (K("ההחלטה", "Decision"), L("להתחיל מחיפוש והצלה, ולא מביטחון, ניטור רפואי או רובוטיקה. לחילוץ היה הצורך הברור ביותר, ותנאי עבודה שאפשר להפוך לכללי בדיקה.", "Start with search and rescue, not security, medical monitoring or robotics. Rescue had the clearest need, and working conditions that could be turned into test rules.")),
+          (K("מה זה נתן", "Outcome"), L("כללי בדיקה מחייבים. צוות חילוץ לא יכול להקליט קודם את המבנה הריק או להציב מכשיר בצד השני, ולכן שיטה שצריכה את זה לא נחשבת, גם אם היא עובדת יפה במעבדה.", "Binding test rules. A rescue team can’t record the empty building first or place a device on the far side, so a method that needs either doesn’t count, however well it works in the lab."))]),
         (L("דצמבר 2025", "December 2025"), L("מעבר בין דורות: מה שהדור הראשון לימד", "Between generations: what the first one taught"),
          [(K("הבעיה", "Problem"), L("הדור הראשון הוכיח שאפשר למדוד תנועה ונוכחות ברכיבים זולים. 16 התרחישים הראו גם איפה הוא נעצר.", "Generation 1 proved motion and presence can be measured with cheap parts. Its 16 scenarios also showed where it stopped.")),
           (K("הניתוח", "Analysis"), L("הדור הראשון ידע לומר שמשהו זז, אבל לא מאיזה כיוון. כדי להתקדם לשאלה הבאה הייתי צריך יכולות שהוא לא סיפק.", "Generation 1 could tell that something moved, but not from which direction. To move on to the next question I needed abilities it didn’t provide.")),
-          (K("ההחלטה", "Decision"), L("לכתוב דרישות לדור חדש ולבחור פלטפורמה שעומדת בהן, בפשרה מודעת: ויתרתי על יכולת אחת תמורת אחרות שהיו חשובות יותר למדידה. ואת כלי האיסוף בניתי בעצמי.", "Write requirements for a new generation and choose a platform that meets them, as a conscious trade-off: I gave up one capability for others that mattered more to the measurement. I built the capture tool myself.")),
-          (K("מה זה נתן", "What it gave"), L("מידע על כיוון, ובתוך החדר גם דופק.", "Direction information, and heart rate inside the room."))]),
+          (K("ההחלטה", "Decision"), L("לכתוב דרישות לדור חדש ולבחור פלטפורמה שעומדת בהן, בפשרה מודעת: ויתרתי על יכולת אחת תמורת אחרות שהיו חשובות יותר למדידה. הכלי הקיים לאיסוף לא רץ עליה, אז כתבתי כלי משלי.", "Write requirements for a new generation and choose a platform that meets them, as a conscious trade-off: I gave up one capability for others that mattered more to the measurement. The existing capture tool wouldn’t run on it, so I wrote my own.")),
+          (K("מה זה נתן", "Outcome"), L("מידע על כיוון, ובתוך החדר גם דופק.", "Direction information, and heart rate inside the room."))]),
         (L("אוקטובר 2026", "October 2026"), L("תוצאה טובה שנפסלה", "A good result, thrown out"),
-         [(K("המצב", "Situation"), L("מאחורי קיר הופיע רמז עקבי לנוכחות. אחרי חודשים של ״יש או אין״, זה נראה כמו פריצה.", "A consistent hint of presence showed up behind a wall. After months of “someone or no one”, it looked like a breakthrough.")),
+         [(K("המצב", "Situation"), L("מאחורי קיר הופיע רמז עקבי לנוכחות. אחרי חודשים של ״יש או אין״, זה נראה כמו פריצה.", "A consistent hint of presence showed up behind a wall. After months stuck at “someone or no one”, it looked like a breakthrough.")),
           (K("הספק", "Doubt"), L("לפני שחוגגים, בתהליך הביקורת שבניתי נבדק מה עוד יכול לייצר את אותו רמז.", "Before celebrating, the review process I built checked what else could produce the same hint.")),
           (K("מה התגלה", "Finding"), L("הרמז נבע מסחיפה קטנה במדידה בין שתי הקלטות שונות, לא מאדם. כשההשוואה נעשתה נכון, הוא נעלם.", "The hint came from a small measurement drift between two different recordings, not from a person. Compared properly, it disappeared.")),
           (K("ההחלטה", "Decision"), L("פסלתי את התוצאה והוספתי כלל ביקורת קבוע שמונע את הטעות הזו בכל ניתוח מאז.", "I threw the result out and added a permanent control rule that blocks this mistake in every analysis since."))]),
@@ -142,7 +142,7 @@ def page(L, preview=False):
           (K("הבדיקה", "Test"), L("עצרתי את הוספת השיטות ואפיינתי את מערכת המדידה עצמה, כדי לדעת מה היא בכלל מסוגלת להבחין בו.", "I stopped adding methods and characterised the measuring system itself, to learn what it can tell apart at all.")),
           (K("ההחלטה", "Decision"), L("לתכנן את מערכת החישה כמכלול, חומרה ותוכנה יחד. מהמדידה הזו נגזרות הדרישות למערכת הבאה.", "Design the sensing system as a whole, hardware and software together. The requirements for the next system come from that measurement."))]),
         (L("נובמבר 2026", "November 2026"), L("לעצור כיוון מעניין", "Stopping an interesting direction"),
-         [(K("המצב", "Situation"), L("כשהגילוי מאחורי קיר נתקע, משכתי את העבודה למיפוי של החדר. כעשרה ימים של עבודה נתנו תוצאות יפות ומעניינות.", "When through-wall detection stalled, I pulled the work toward mapping the room. About ten days of work gave nice, interesting results.")),
+         [(K("המצב", "Situation"), L("כשהגילוי מאחורי קיר נתקע, משכתי את העבודה למיפוי של החדר. כעשרה ימים של עבודה נתנו תוצאות מבטיחות.", "When through-wall detection stalled, I pulled the work toward mapping the room. About ten days of work gave promising results.")),
           (K("הבדיקה", "Check"), L("בסקירה של התקופה שאלתי שאלה פשוטה: האם זה מקרב אותי לאדם מאחורי קיר? התשובה הייתה לא.", "Reviewing the period, I asked one simple question: does this get me closer to a person behind a wall? The answer was no.")),
           (K("ההחלטה", "Decision"), L("לעצור את הכיוון, גם כשהוא נראה טוב. מאז כל צעד נבדק מול המטרה האחת.", "I stopped pursuing room mapping, even though it looked good. Since then every step is checked against the one goal."))])]
     A('<ol class="ts-stories">')
@@ -152,8 +152,8 @@ def page(L, preview=False):
 
     # ------------------------------------------------------------ 06 potential
     sec("potential", "06", L("הפוטנציאל", "The potential"), L("למה השקעתי בבעיה הזו שנה ורבע", "Why I gave this problem fifteen months"),
-        L("כי הפער אמיתי: בחילוץ, דקות של חיפוש במקום הלא נכון עלולות לעלות בחיים. היום, לדעת מה יש מעבר לקיר דורש בעיקר כלים יקרים או מוגבלים, ואם אפשר להפוך אותה לנגישה, ניידת ופשוטה, היא תגיע לעוד צוותים. חיפוש והצלה הוא נקודת ההתחלה, לא בהכרח הגבול.",
-          "Because the gap is real: in rescue, minutes spent searching in the wrong place can cost lives. Today, seeing beyond a wall mostly takes expensive or limited tools, and if it can be made affordable, portable and simple, it reaches more teams. Search and rescue is the starting point, not necessarily the limit."))
+        L("כי הפער אמיתי: בחילוץ, דקות של חיפוש במקום הלא נכון עלולות לעלות בחיים. היום, ראייה מעבר לקיר דורשת בעיקר כלים יקרים או מוגבלים. אם אפשר לפתח כלי נייד, פשוט להפעלה ובמחיר נגיש, יותר צוותים יוכלו להשתמש בו. חיפוש והצלה הוא נקודת ההתחלה, לא בהכרח הגבול.",
+          "Because the gap is real: in rescue, minutes spent searching in the wrong place can cost lives. Today, seeing beyond a wall mostly takes expensive or limited tools. If a portable, simple, affordable tool can be developed, more teams will be able to use it. Search and rescue is the starting point, not necessarily the limit."))
     A('<div class="ts-defense">')
     A(f'<div class="ts-defense-text"><span class="eyebrow">{L("כיוון עתידי", "Future direction")}</span><h3>{L("שימוש צבאי ומשטרתי: אנשים וחללים מאחורי קירות", "Military and police use: people and voids behind walls")}</h3>')
     A(f'<p>{L("לפני כניסה למבנה, כוח צבאי או משטרתי שואל את אותן שאלות: האם יש מישהו בחדר הבא, ואיפה יש חלל מוסתר. מידע כזה לפני שעוברים את הדלת יכול לשנות את ההחלטה איך ומתי להיכנס.", "Before entering a building, a military or police unit asks the same questions: is anyone in the next room, and where is a hidden space? Knowing this before entering can change how and when to go in.")}</p>')
@@ -175,7 +175,7 @@ def page(L, preview=False):
            ("shown", L("הודגם בניסוי", "Shown in experiments"), L("זיהוי אמין של אדם באותו חדר, עם קשר עין. מידע על כיוון. דופק בתוך החדר.", "Reliable detection of a person in the same room, with line of sight. Direction information. Heart rate inside the room.")),
            ("failed", L("נבדק ולא הצליח", "Tried and failed"), L("זיהוי אמין של אדם מבעד לקיר. אף שיטה לא עברה את הביקורת.", "Reliable detection of a person through a wall. No method passed the control.")),
            ("limit", L("מגבלה שהתגלתה", "Limit found"), L("המגבלה מבעד לקיר נובעת ממערכת המדידה, לא מהאלגוריתם.", "The through-wall limit comes from the measuring system, not the algorithm.")),
-           ("now", L("יעד הפיתוח כעת", "Current goal"), L("דרישות למערכת ייעודית שנגזרות מהאבחון, ותוכנית מחקר מעודכנת.", "Requirements for a dedicated system derived from the diagnosis, and an updated research plan.")),
+           ("now", L("המיקוד כעת", "Current focus"), L("מערכת ייעודית לפי הדרישות שנגזרו מהאבחון, ותוכנית המחקר המעודכנת.", "A dedicated system built to the requirements from the diagnosis, and the updated research plan.")),
            ("vision", L("חזון", "Vision"), L("כלי נייד ונגיש לצוותי חילוץ, שמראה איפה לחפש קודם ועד כמה זה ודאי.", "A portable, affordable tool for rescue teams that shows where to search first and how certain that is."))]
     A(f'<div class="ts-honest" role="list" aria-label="{L("מה קיים ומה עדיין לא", "What exists and what doesn’t yet")}">' + "".join(f'<div class="ts-h-{c}" role="listitem"><b>{h}</b><p>{p}</p></div>' for c, h, p in hon) + '</div>')
     A(f'<p class="ts-note">{L("TesseraSense הוא מיזם פעיל בשלבי מחקר ופיתוח. מה שקיים היום הוא אבות טיפוס מחקריים, לא מוצר. היעדים הם כיוון, לא הבטחה ולא לוח זמנים.", "TesseraSense is an active venture in research and development. Today it has research prototypes, not a product. Goals are a direction, not a promise or a timeline.")}</p>')

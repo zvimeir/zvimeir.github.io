@@ -95,7 +95,7 @@ def q_wall(L):
          t(L, 264, 120, "?", 64, TEAL, "middle", 600, ' opacity=".9"'),
          f'<path d="M40 150 l40 0" stroke="{STEEL}" stroke-width="2" marker-end="url(#ar)"/>',
          f'<path d="M40 112 l40 0" stroke="{STEEL}" stroke-width="2" stroke-opacity=".5" marker-end="url(#ar)"/>',
-         tag(L, 80, 200, L("כאן אנחנו", "We are here")), tag(L, 264, 200, L("המחשה: חדר בלי קשר עין", "Illustration: a room with no line of sight"))]
+         tag(L, 80, 200, L("כאן אנחנו", "We are here")), tag(L, 264, 200, L("המחשה: חדר בלי קשר עין", "Illustration: no line of sight"))]
     if L.he:  # mirror geometry so "we" stand on the reading start side
         b = [f'<g transform="translate(360 0) scale(-1 1)">' + "".join(b[:5]) + "".join(b[6:8]) + "</g>",
              t(L, 96, 120, "?", 64, TEAL, "middle", 600, ' opacity=".9"'),
@@ -136,7 +136,7 @@ def q_rubble(L):
             b.append(t(L, x, y + 5, "?", 14, "#7d8a96", "middle", 600))
     b.append(f'<path d="M210 0 L210 136" stroke="{TEAL}" stroke-width="2.4" stroke-dasharray="1 0"/>')
     b.append(f'<circle cx="210" cy="138" r="4" fill="{TEAL}"/>')
-    b.append(tag(L, 180, 214, L("המחשה: גשוש מגיע לחלל אחד, לשאר אין גישה", "Illustration: a probe reaches one void, the rest are out of reach")))
+    b.append(tag(L, 180, 214, L("המחשה: גשוש מגיע לחלל אחד, לשאר אין גישה", "Illustration: only one void is reachable")))
     return svg(L, (360, 220), "".join(b), L("הריסות עם הרבה חללים", "Rubble with many voids"),
                L("חתך של הריסות עם חמישה חללים. גשוש מגיע רק לאחד מהם.", "A cross-section of rubble with five voids; a probe reaches only one."), "ts-fig")
 
@@ -414,7 +414,7 @@ def cycle(L, steps):
         b.append(t(L, f"{x:.1f}", f"{y + 6:.1f}", str(i + 1), 16, TEXT, "middle", 700))
         lx, ly = cx + (R - 56) * math.cos(a), cy + (R - 56) * math.sin(a)
         b.append(t(L, f"{lx:.1f}", f"{ly + 5:.1f}", s_, 13.5, "#c9d1d9", "middle", 600))
-    return svg(L, (420, 420), "".join(b), L("מחזור המחקר", "The research cycle"), L("שבעה שלבים במעגל: " + ", ".join(steps), "Seven steps in a loop: " + ", ".join(steps)), "ts-fig ts-cyc")
+    return svg(L, (420, 420), "".join(b), L("מחזור המחקר", "The research cycle"), L("שלבים במעגל: " + ", ".join(steps), "Steps in a loop: " + ", ".join(steps)), "ts-fig ts-cyc")
 
 
 # ================================================================ round 2 figures

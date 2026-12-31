@@ -17,6 +17,7 @@ featured: false
 order: 8
 longform: true
 devStatus: inUse
+card: {"short": "The TV was fine; getting to the episode wasn't. A small box behind the screen and my phone as the remote: I ask for a show, and it starts playing."}
 ---
 
 <p class="hook">The TV in our living room is a "smart" TV from another decade. The screen is fine. Its apps stopped updating long ago.</p>

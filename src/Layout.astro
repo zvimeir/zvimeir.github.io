@@ -8,14 +8,15 @@ import "./index.css";
 import "./he.css";
 const { lang, he, home, about, p } = Astro.props;
 const a = about.data;
-const path = p ? "projects/" + p.slug + "/" : "";
+const { route = "", pageTitle } = Astro.props;
+const path = p ? "projects/" + p.slug + "/" : route;
 const projects = he ? "פרויקטים" : "Projects";
 const { missing = false } = Astro.props;
 const title = missing ? "Page not found · הדף לא נמצא" : p ? p.title + " · " + a.name :
-  a.name + (he ? " · אתרים, כלי למידה ומחקר" : " · Websites, learning tools and research");
+  pageTitle ? pageTitle + " · " + a.name : a.name + " · " + a.eyebrow;
 const description = missing ? "Page not found · הדף לא נמצא" : p?.summary ?? (he
-  ? "פרויקטים של צבי מאיר בתחומי האינטרנט, הלמידה והמחקר."
-  : "Explore websites, learning tools and research projects by Zvi Meir.");
+  ? "צבי מאיר: מהנדס תעשייה וניהול ויזם טכנולוגי. מחקר ופיתוח, מערכות ומוצרים שבניתי."
+  : "Zvi Meir: industrial and management engineer and tech entrepreneur. R&D, systems and products I built.");
 const absolute = (url) => new URL(url, Astro.site).href;
 const canonical = absolute(missing ? "/404.html" : home + path);
 const ogName = p ? p.slug + (he && p.coverSrc ? "-he" : "") : "home";
@@ -99,7 +100,7 @@ const today = new Date().toISOString().slice(0, 10);
     <footer id="contact">
       <div class="wrap">
         <div class="cta">
-          <h2>{he ? "יש לכם רעיון לפרויקט?" : "Have a project in mind?"}</h2>
+          <h2>{he ? "בואו נדבר" : "Let's talk"}</h2>
           <div class="actions">
             <slot name="contacts" />
           </div>

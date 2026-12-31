@@ -18,6 +18,7 @@ order: 7
 longform: true
 devStatus: live
 availability: private
+card: {"short": "Series, partial translations and four stores were too much to track. An agent keeps my library and scans Hebrew bookstores every morning, without a model."}
 ---
 
 <p class="hook">I knew which books I wanted. I didn't know which of them existed in Hebrew, which I already had, or which one was sitting in a store for 21 shekels.</p>

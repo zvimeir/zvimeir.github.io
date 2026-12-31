@@ -19,6 +19,8 @@ order: 2
 longform: true
 devStatus: inUse
 availability: private
+tier: "core"
+card: {"eyebrow": "Systems architecture", "meta": "In daily use · private system", "short": "More ideas than hands. I built a system of AI agents that works through one Telegram chat, then cut its running cost by measuring it.", "problem": "I have more ideas than time to build them, and AI agents that run every day have to stay cheap enough to keep running.", "built": "One core agent that talks to me in Telegram and delegates to permanent agents and short-lived workers, with tickets, a scheduler written as plain code, and a memory architecture I specified.", "value": "Average context per model call went from 275K to 74K tokens, and input tokens per output token fell by 65%."}
 ---
 
 <p class="hook">On a bad day, every message I sent my agent made it reread half a million tokens.</p>

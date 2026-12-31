@@ -18,6 +18,7 @@ order: 5
 longform: true
 availability: repo
 license: MIT
+card: {"short": "A competitor table can look finished and be quietly wrong. I built an agent skill where every cell traces back to the evidence behind it."}
 ---
 
 <p class="hook">Every founder knows the drill: you need a competitor table.</p>

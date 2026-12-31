@@ -18,6 +18,7 @@ order: 3
 longform: true
 availability: repo
 license: MIT
+card: {"short": "For dyslexic readers, sounding out letters never becomes automatic. I built a local coach that goes around it: hear first, short chunks, one note at a time."}
 ---
 
 <p class="hook">How do you get a brain to learn what it isn't built to learn?</p>

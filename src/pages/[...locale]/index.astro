@@ -34,50 +34,93 @@ const img = (p) => ({
   alt: p.card?.imageAlt ?? p.cover.alt,
 });
 const short = (p) => p.card?.short ?? p.pitch;
-const L = {
-  problem: t("The problem", "הבעיה"),
-  built: t("What I built", "מה בניתי"),
-  value: t("Result", "התוצאה"),
-  complexity: t("Why it's hard", "המורכבות"),
-};
+// Experience in the hero, newest first.
+const xp = [...a.timeline].reverse();
+const anyCurrent = xp.some((x) => x.current);
 ---
 
 <Layout {...Astro.props}>
   <Contacts slot="contacts" about={about} />
   <section class="hero home-hero" id="about">
-    <div class="wrap">
-      <div class="label eyebrow">{a.eyebrow}</div>
-      <h1>{a.name}</h1>
-      {filled(a.lead) && <p class="lede">{a.lead}</p>}
-      <div class="about" id="about-text">
-        <AboutBody />
+    <div class="wrap hero-grid">
+      <div>
+        <div class="label eyebrow">{a.eyebrow}</div>
+        <h1>{a.name}</h1>
+        {filled(a.lead) && <p class="lede">{a.lead}</p>}
+        <div class="about" id="about-text">
+          <AboutBody />
+        </div>
+        <ReadMore />
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">
+            {t("View projects", "לפרויקטים")} ↓
+          </a>
+          <Contacts about={about} />
+        </div>
       </div>
-      <ReadMore />
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">
-          {t("View projects", "לפרויקטים")} ↓
-        </a>
-        <Contacts about={about} />
-      </div>
-    </div>
-    <script is:inline>
-      (() => {
-        const box = document.getElementById("about-text");
-        const btn = document.querySelector(".home-hero .read-more");
-        box.classList.add("clamp");
-        if (box.scrollHeight <= box.clientHeight + 2) {
+      <aside class="xp">
+        <h2 class="label">{t("Experience", "ניסיון")}</h2>
+        <ol id="xp-list">
+          {xp.map((x, i) => (
+            <li class:list={{ now: x.current || (!anyCurrent && i === 0) }}>
+              <time dir="ltr">{x.year}</time>
+              <strong>
+                {x.href ? <a href={href(x.href)}><Bidi t={x.title} he={he} /></a> : <Bidi t={x.title} he={he} />}
+              </strong>
+              <span>
+                <Bidi t={x.detail} he={he} />
+              </span>
+            </li>
+          ))}
+        </ol>
+        <ReadMore />
+      </aside>
+      <script is:inline>
+        (() => {
+          const box = document.getElementById("about-text");
+          const list = document.getElementById("xp-list");
+          const xp = list.parentElement;
+          const left = box.parentElement;
+          const btns = document.querySelectorAll(".home-hero .read-more");
+          const wide = matchMedia("(min-width: 900px)");
+          let open = false;
+          const fit = () => {
+            list.style.maxHeight = "";
+            box.classList.toggle("clamp", !open);
+            list.classList.toggle("clamp", !open);
+            if (open) return;
+            // Collapsed: the timeline matches the about text (stacked) or
+            // ends level with the left column (side by side).
+            const extra = xp.offsetHeight - list.offsetHeight;
+            const h = wide.matches
+              ? left.getBoundingClientRect().bottom -
+                xp.getBoundingClientRect().top -
+                extra
+              : box.clientHeight;
+            list.style.maxHeight = Math.max(h, 120) + "px";
+          };
+          const set = (v) => {
+            open = v;
+            fit();
+            btns.forEach((b) => {
+              b.setAttribute("aria-expanded", String(open));
+              b.textContent = open ? b.dataset.less : b.dataset.more;
+            });
+          };
+          box.classList.add("clamp");
+          const needed = box.scrollHeight > box.clientHeight + 2;
           box.classList.remove("clamp");
-          return;
-        }
-        btn.hidden = false;
-        btn.setAttribute("aria-controls", "about-text");
-        btn.onclick = () => {
-          const open = !box.classList.toggle("clamp");
-          btn.setAttribute("aria-expanded", String(open));
-          btn.textContent = open ? btn.dataset.less : btn.dataset.more;
-        };
-      })();
-    </script>
+          if (!needed) return;
+          btns.forEach((b) => {
+            b.hidden = false;
+            b.onclick = () => set(!open);
+          });
+          set(false);
+          addEventListener("resize", fit);
+          document.fonts?.ready.then(fit);
+        })();
+      </script>
+    </div>
   </section>
 
   <section class="wrap work" id="projects" aria-labelledby="projects-title">
@@ -100,25 +143,13 @@ const L = {
               />
             </div>
             <div class="tile-body">
-              {p.card.eyebrow && <p class="kicker"><span>{p.card.eyebrow}</span></p>}
+              {r.eager && p.card.eyebrow && <p class="kicker"><span>{p.card.eyebrow}</span></p>}
               <h3>
                 {p.logo && <img class="emblem" src={p.logo} alt="" {...imageAttrs(p.logo, "22px")} loading="lazy" decoding="async" />}
                 <a class="stretch" href={url(p)}>{r.eager ? p.title.split(":")[0] : p.title}</a>
               </h3>
-              {p.card.meta && <p class="meta-line"><Bidi t={p.card.meta.replace(/ · /g, ", ")} he={he} /></p>}
-              <dl class="rows">
-                <div><dt>{L.problem}</dt><dd><Bidi t={p.card.problem} he={he} /></dd></div>
-                {r.eager && p.card.complexity && <div><dt>{L.complexity}</dt><dd><Bidi t={p.card.complexity} he={he} /></dd></div>}
-                <div><dt>{L.built}</dt><dd><Bidi t={p.card.built} he={he} /></dd></div>
-                <div class="key"><dt>{L.value}</dt><dd><Bidi t={p.card.value} he={he} /></dd></div>
-              </dl>
-              {r.eager && p.card.facts && (
-                <ul class="facts">
-                  {p.card.facts.map((f) => (
-                    <li><span class="num" dir="ltr">{f.value}</span><span><Bidi t={f.label} he={he} /></span></li>
-                  ))}
-                </ul>
-              )}
+              <p class="tile-problem"><Bidi t={p.card.problem} he={he} /></p>
+              <p class="tile-win"><Bidi t={p.card.value} he={he} /></p>
             </div>
           </article>
         ))}
@@ -204,23 +235,4 @@ const L = {
       </script>
     </section>
   )}
-
-  <section class="wrap journey" id="journey" aria-labelledby="journey-title">
-    <h2 class="sec-title" id="journey-title">{t("Professional journey", "המסע המקצועי")}</h2>
-    <ol class="steps">
-      {a.timeline.map((x) => (
-        <li class:list={[x.kind, { current: x.current }]}>
-          <span class="yr" dir="ltr">{x.year}</span>
-          <div>
-            {x.kind === "method" && <p class="step-tag">{t("How I work", "שיטת העבודה")}</p>}
-            {x.current && <p class="step-tag now">{t("Active venture", "מיזם פעיל")}</p>}
-            <h3>
-              {x.href ? <a href={href(x.href)}><Bidi t={x.title} he={he} /></a> : <Bidi t={x.title} he={he} />}
-            </h3>
-            <p><Bidi t={x.detail} he={he} /></p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
 </Layout>

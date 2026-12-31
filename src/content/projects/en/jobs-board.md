@@ -19,7 +19,7 @@ longform: true
 devStatus: inUse
 availability: private
 tier: "core"
-card: {"eyebrow": "Automation and data", "meta": "In daily use · private system", "short": "No one can check 500 career pages every evening. I built a board that does, and keeps only the openings that fit.", "problem": "No one can check 500 career pages every evening, and job boards repost the same opening again and again.", "built": "An evening tracker over 502 companies and 6 job boards, and a four-step filter from cheapest to most careful: rules, a score, a quick review and a close read. I calibrated the score cut-off against 108 openings that had already been assessed.", "value": "A full round takes about six minutes and leaves one short list. The board's load time fell from up to 48 seconds to about 0.3."}
+card: {"eyebrow": "Automation and data", "meta": "In daily use · private system", "short": "No one can check 500 career pages every evening. I built a board that does, and keeps only the openings that fit.", "problem": "No one can check 500 career pages every evening.", "built": "An evening tracker over 502 companies and 6 job boards, and a four-step filter from cheapest to most careful: rules, a score, a quick review and a close read. I calibrated the score cut-off against 108 openings that had already been assessed.", "value": "A six-minute evening run leaves one short list of openings that fit."}
 ---
 
 <p class="hook">Looking for a job in Israeli tech means hundreds of companies, each with its own careers page. Some of them post something new every day, and most of what appears isn't for me.</p>

@@ -1,5 +1,5 @@
 /* Home page. Hierarchy is carried by size and spacing, not by boxes:
-   flagship > core grid > carousel > journey. */
+   lead row > core row > carousel. Experience sits in the hero. */
 
 .home-hero {
   padding-block: 56px 40px;
@@ -82,7 +82,31 @@
 :is(.flag, .tile, .mini) a.stretch:focus-visible {
   outline: none;
 }
-:is(.flag, .tile, .mini) .tags {
+:is(.flag, .tile, .mini) .tile-problem {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.tile-win {
+  margin: 14px 0 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.row-core :is(.tile-problem, .tile-win) {
+  font-size: 0.95rem;
+}
+.xp strong a {
+  color: inherit;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.xp strong a:hover {
+  color: var(--accent);
+}
+.tags {
   position: relative;
   z-index: 2;
 }
@@ -95,29 +119,6 @@
   height: 100%;
   object-fit: cover;
 }
-.rows {
-  margin: 0;
-  display: grid;
-  gap: 14px;
-}
-.rows dt {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin: 0 0 2px;
-}
-.rows dd {
-  margin: 0;
-  line-height: 1.55;
-}
-.rows .key dd {
-  color: var(--text);
-  font-weight: 500;
-}
-.rows .key dt {
-  color: var(--accent);
-}
-
 /* Flagship */
 .work {
   padding-bottom: 72px;
@@ -143,16 +144,6 @@
   line-height: 1.45;
   color: var(--text);
 }
-.flag .rows {
-  margin-top: 8px;
-  gap: 16px;
-}
-.flag .rows dd {
-  color: var(--text-muted);
-}
-.flag .rows .key dd {
-  color: var(--text);
-}
 .more-link {
   display: inline-flex;
   gap: 6px;
@@ -171,25 +162,6 @@
 }
 .flag-media {
   aspect-ratio: 16 / 10;
-}
-.facts {
-  list-style: none;
-  margin: 0;
-  padding: 20px 24px 24px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.facts li {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-.facts .num {
-  font-size: 1.75rem;
 }
 @media (min-width: 900px) {
   .flag {
@@ -239,17 +211,8 @@
 .row-core .tile h3 {
   font-size: 1.1875rem;
 }
-.row-core .rows {
-  font-size: 0.9rem;
-  gap: 12px;
-}
 .row-core .tile-media {
   aspect-ratio: 16 / 10;
-}
-.tile .facts {
-  padding: 18px 0 0;
-  margin-top: 18px;
-  border-top: 1px solid var(--border);
 }
 .tile {
   display: flex;
@@ -273,18 +236,6 @@
   font-size: 1.375rem;
   line-height: 1.25;
   font-weight: 650;
-}
-.tile .meta-line {
-  margin-bottom: 16px;
-}
-.tile .rows {
-  font-size: 0.95rem;
-}
-.tile .rows dd {
-  color: var(--text-muted);
-}
-.tile .rows .key dd {
-  color: var(--text);
 }
 .tags {
   margin: auto 0 0;
@@ -436,76 +387,7 @@
   text-decoration: underline;
 }
 
-/* Journey */
-.journey {
-  padding-bottom: 72px;
-  scroll-margin-top: 64px;
-}
-.journey .steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 760px;
-  position: relative;
-}
-.journey .steps li {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 4px 24px;
-  padding: 0 0 28px;
-  position: relative;
-}
-.journey .steps li > div {
-  padding-inline-start: 20px;
-  border-inline-start: 1px solid var(--border);
-}
-.journey .steps li.major > div {
-  border-inline-start: 2px solid var(--accent);
-}
-.journey .yr {
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  padding-top: 3px;
-}
-.journey h3 {
-  margin: 0 0 4px;
-  font-size: 1.0625rem;
-  line-height: 1.35;
-  font-weight: 600;
-}
-.journey h3 a {
-  color: inherit;
-  text-decoration-color: var(--border);
-}
-.journey h3 a:hover {
-  color: var(--accent);
-}
-.journey li.major h3 {
-  font-size: 1.25rem;
-}
-.journey li p:not(.step-tag) {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-.step-tag {
-  margin: 0 0 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-.step-tag.now {
-  color: var(--accent);
-}
-@media (max-width: 559px) {
-  .journey .steps li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-[lang="he"] :is(.sec-title, .tile h3, .mini h3, .journey h3) {
+[lang="he"] :is(.sec-title, .tile h3, .mini h3) {
   font-weight: 500;
 }
 [lang="he"] .flag h3 {

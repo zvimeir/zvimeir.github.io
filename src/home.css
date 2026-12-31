@@ -107,19 +107,6 @@
   color: var(--text);
   font-weight: 600;
 }
-.award-title::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-inline-end: 10px;
-  border-radius: 50%;
-  background: var(--status-research);
-  vertical-align: 0.1em;
-}
-.award .sep {
-  opacity: 0.5;
-}
 
 /* Shared card behaviour */
 .flag,
@@ -276,15 +263,47 @@
   }
 }
 
-/* Core grid: 2x2 on desktop */
-.core {
+/* Project rows: lead = two equal large cards, core = three cards. */
+.row {
   display: grid;
   gap: 24px;
+  margin-bottom: 24px;
 }
 @media (min-width: 768px) {
-  .core {
+  .row-lead {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .row-core {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .row-core {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.row-lead .tile h3 {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.row-lead .tile-body {
+  padding: 26px 28px 28px;
+}
+.row-core .tile h3 {
+  font-size: 1.1875rem;
+}
+.row-core .rows {
+  font-size: 0.9rem;
+  gap: 12px;
+}
+.row-core .tile-media {
+  aspect-ratio: 16 / 10;
+}
+.tile .facts {
+  padding: 18px 0 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
 }
 .tile {
   display: flex;
@@ -490,35 +509,12 @@
   padding: 0 0 28px;
   position: relative;
 }
-.journey .steps li::before {
-  content: "";
-  position: absolute;
-  inset-block: 10px -2px;
-  inset-inline-start: calc(7.5rem + 11px);
-  width: 1px;
-  background: var(--border);
-}
-.journey .steps li:last-child::before {
-  display: none;
-}
 .journey .steps li > div {
-  position: relative;
-  padding-inline-start: 24px;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid var(--border);
 }
-.journey .steps li > div::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: -5px;
-  top: 8px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--text-muted);
-}
-.journey .steps li.major > div::before {
-  border-color: var(--accent);
-  background: var(--accent);
+.journey .steps li.major > div {
+  border-inline-start: 2px solid var(--accent);
 }
 .journey time {
   font-family: var(--mono);
@@ -560,32 +556,6 @@
 @media (max-width: 559px) {
   .journey .steps li {
     grid-template-columns: minmax(0, 1fr);
-    padding-inline-start: 24px;
-  }
-  .journey .steps li::before {
-    inset-inline-start: 4px;
-    inset-block: 10px -2px;
-  }
-  .journey .steps li > div {
-    padding-inline-start: 0;
-  }
-  .journey .steps li > div::before {
-    display: none;
-  }
-  .journey .steps li::after {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    top: 6px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--text-muted);
-  }
-  .journey .steps li.major::after {
-    border-color: var(--accent);
-    background: var(--accent);
   }
 }
 

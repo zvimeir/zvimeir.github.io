@@ -26,7 +26,7 @@ const media = image
     "Use YouTube ID",
   );
 // Home-page card. Text is translated; problem/built/value are required for
-// flagship and core tiers (checked in data.ts), short is enough for the rest.
+// lead and core tiers (checked in data.ts), short is enough for the rest.
 const card = z
   .object({
     eyebrow: text.optional(),
@@ -80,8 +80,9 @@ const original = copy
     links: z
       .object({ code: url, demo: url, readme: url, docs: url, video: url })
       .strict(),
-    // Home placement: one flagship, core grid, the rest in the carousel.
-    tier: z.enum(["flagship", "core", "more"]).default("more"),
+    // Home placement: lead = first row (two large cards), core = second row
+    // (three cards), more = carousel. Re-tier by changing this one line.
+    tier: z.enum(["lead", "core", "more"]).default("more"),
     // Kept for older entries; the home page uses tier + order.
     featured: z.boolean().default(false),
     order: z.number().default(999),
@@ -125,7 +126,6 @@ export const collections = {
       lead: z.string().trim(),
       email: z.string().trim(),
       linkedin: text,
-      cv: z.string().trim().optional(),
       stats: z
         .array(z.object({ value: text, label: text, source: text, href: text }))
         .max(4)

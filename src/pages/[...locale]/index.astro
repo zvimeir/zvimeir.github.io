@@ -6,7 +6,7 @@ import Bidi from "../../Bidi.astro";
 import ReadMore from "../../ReadMore.astro";
 import { render } from "astro:content";
 import { portfolio, filled } from "../../data";
-import { domain, tech } from "../../content/taxonomy";
+import { domain } from "../../content/taxonomy";
 import "../../home.css";
 export async function getStaticPaths() {
   return Promise.all(
@@ -23,7 +23,7 @@ const t = (en, heb) => (he ? heb : en);
 // The layout reads only tier and order from each project; adding a project
 // never needs a change here. The carousel shows the first CAROUSEL_MAX.
 const CAROUSEL_MAX = 12;
-const flagship = projects.filter((p) => p.tier === "flagship");
+const lead = projects.filter((p) => p.tier === "lead");
 const core = projects.filter((p) => p.tier === "core");
 const more = projects.filter((p) => p.tier === "more");
 const rail = more.slice(0, CAROUSEL_MAX);
@@ -34,15 +34,11 @@ const img = (p) => ({
   alt: p.card?.imageAlt ?? p.cover.alt,
 });
 const short = (p) => p.card?.short ?? p.pitch;
-const techLine = (p) => p.tech.slice(0, 3).map((k) => tech[k]).join(" · ");
 const L = {
   problem: t("The problem", "הבעיה"),
   built: t("What I built", "מה בניתי"),
   value: t("Result", "התוצאה"),
-  need: t("The need", "הצורך"),
   complexity: t("Why it's hard", "המורכבות"),
-  rnd: t("Research and development", "המחקר והפיתוח"),
-  key: t("Key result", "הישג מרכזי"),
 };
 ---
 
@@ -97,10 +93,7 @@ const L = {
       </ul>
       {a.award && (
         <p class="award">
-          <span class="award-title">{a.award.title}</span>
-          <span class="sep" aria-hidden="true">·</span>
-          <bdi lang="en">{a.award.project}</bdi>
-          <span class="sep" aria-hidden="true">·</span>
+          <bdi lang="en">{a.award.project}</bdi> {t("won", "זכה בפרס")} <span class="award-title">{t(a.award.title.toLowerCase(), a.award.title) + "."}</span>{" "}
           <a href={a.award.href} rel="noopener">{a.award.source} ↗</a>
         </p>
       )}
@@ -110,56 +103,19 @@ const L = {
   <section class="wrap work" id="projects" aria-labelledby="projects-title">
     <h2 class="sec-title" id="projects-title">{t("Projects", "פרויקטים")}</h2>
 
-    {flagship.map((p) => (
-      <article class="flag">
-        <div class="flag-text">
-          <p class="kicker">
-            <span>{t("Flagship", "פרויקט הדגל")}</span>
-            {p.card.eyebrow && <span class="soft">{p.card.eyebrow}</span>}
-          </p>
-          <h3>
-            <a class="stretch" href={url(p)}>{p.title.split(":")[0]}</a>
-          </h3>
-          <p class="flag-pitch">{p.pitch}</p>
-          {p.card.meta && <p class="meta-line"><Bidi t={p.card.meta} he={he} /></p>}
-          <dl class="rows">
-            <div><dt>{L.need}</dt><dd>{p.card.problem}</dd></div>
-            {p.card.complexity && <div><dt>{L.complexity}</dt><dd>{p.card.complexity}</dd></div>}
-            <div><dt>{L.rnd}</dt><dd><Bidi t={p.card.built} he={he} /></dd></div>
-            <div class="key"><dt>{L.key}</dt><dd>{p.card.value}</dd></div>
-          </dl>
-          <span class="more-link" aria-hidden="true">{t("Read the full story", "לסיפור המלא")} <span class="arr">→</span></span>
-        </div>
-        <div class="flag-side">
-          <div class="flag-media">
-            <img
-              {...imageAttrs(img(p).src, "(max-width: 899px) 100vw, 480px")}
-              src={img(p).src}
-              alt={img(p).alt}
-              decoding="async"
-            />
-          </div>
-          {p.card.facts && (
-            <ul class="facts">
-              {p.card.facts.map((f) => (
-                <li><span class="num" dir="ltr">{f.value}</span><span>{f.label}</span></li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </article>
-    ))}
-
-    {core.length > 0 && (
-      <div class="core">
-        {core.map((p) => (
+    {[
+      { list: lead, cls: "row-lead", sizes: "(max-width: 767px) 100vw, 560px", eager: true },
+      { list: core, cls: "row-core", sizes: "(max-width: 767px) 100vw, (max-width: 1099px) 50vw, 370px", eager: false },
+    ].filter((r) => r.list.length > 0).map((r) => (
+      <div class:list={["row", r.cls]}>
+        {r.list.map((p) => (
           <article class="tile">
             <div class="tile-media">
               <img
-                {...imageAttrs(img(p).src, "(max-width: 767px) 100vw, 560px")}
+                {...imageAttrs(img(p).src, r.sizes)}
                 src={img(p).src}
                 alt={img(p).alt}
-                loading="lazy"
+                loading={r.eager ? undefined : "lazy"}
                 decoding="async"
               />
             </div>
@@ -167,20 +123,27 @@ const L = {
               {p.card.eyebrow && <p class="kicker"><span>{p.card.eyebrow}</span></p>}
               <h3>
                 {p.logo && <img class="emblem" src={p.logo} alt="" {...imageAttrs(p.logo, "22px")} loading="lazy" decoding="async" />}
-                <a class="stretch" href={url(p)}>{p.title}</a>
+                <a class="stretch" href={url(p)}>{r.eager ? p.title.split(":")[0] : p.title}</a>
               </h3>
-              {p.card.meta && <p class="meta-line"><Bidi t={p.card.meta} he={he} /></p>}
+              {p.card.meta && <p class="meta-line"><Bidi t={p.card.meta.replace(/ · /g, ", ")} he={he} /></p>}
               <dl class="rows">
-                <div><dt>{L.problem}</dt><dd>{p.card.problem}</dd></div>
+                <div><dt>{L.problem}</dt><dd><Bidi t={p.card.problem} he={he} /></dd></div>
+                {r.eager && p.card.complexity && <div><dt>{L.complexity}</dt><dd><Bidi t={p.card.complexity} he={he} /></dd></div>}
                 <div><dt>{L.built}</dt><dd><Bidi t={p.card.built} he={he} /></dd></div>
                 <div class="key"><dt>{L.value}</dt><dd><Bidi t={p.card.value} he={he} /></dd></div>
               </dl>
-              {p.tech.length > 0 && <p class="tags"><bdi lang="en">{techLine(p)}</bdi></p>}
+              {r.eager && p.card.facts && (
+                <ul class="facts">
+                  {p.card.facts.map((f) => (
+                    <li><span class="num" dir="ltr">{f.value}</span><span><Bidi t={f.label} he={he} /></span></li>
+                  ))}
+                </ul>
+              )}
             </div>
           </article>
         ))}
       </div>
-    )}
+    ))}
   </section>
 
   {rail.length > 0 && (

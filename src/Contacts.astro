@@ -1,7 +1,6 @@
 ---
 import { filled } from "./data";
-const { email, linkedin, cv } = Astro.props.about.data;
-const he = Astro.props.about.id === "he";
+const { email, linkedin } = Astro.props.about.data;
 const hasLinkedin = filled(linkedin) && linkedin.startsWith("https://");
 const hasEmail = filled(email) && email.includes("@");
 ---
@@ -12,11 +11,6 @@ const hasEmail = filled(email) && email.includes("@");
 {hasLinkedin && (
   <a class="btn btn-ghost" href={linkedin} lang="en" rel="me noopener">
     LinkedIn ↗
-  </a>
-)}
-{filled(cv) && (
-  <a class="btn" href={cv} download>
-    {he ? "קורות חיים (PDF)" : "CV (PDF)"} ↓
   </a>
 )}
 {hasEmail && (

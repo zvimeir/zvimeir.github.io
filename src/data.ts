@@ -1,5 +1,5 @@
 import { getCollection, getEntry } from "astro:content";
-export const tiers = ["flagship", "core", "more"];
+export const tiers = ["lead", "core", "more"];
 export async function portfolio(lang: string) {
   const he = lang === "he";
   const about = await getEntry("about", lang);

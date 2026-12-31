@@ -20,11 +20,15 @@ export const tech = {
   numpy: "NumPy",
   "html-css": "HTML/CSS",
   sms: "SMS",
+  sql: "SQL",
+  c: "C",
 };
 export const status = {
+  past: ["Past project", "פרויקט שהסתיים"],
   testing: ["Testing", "בבדיקות"],
   live: ["Live", "חי"],
   "open-source": ["Open source", "קוד פתוח"],
   research: ["Research", "מחקר"],
+  development: ["Project in development", "פרויקט בפיתוח"],
   soon: ["Coming soon", "בקרוב"],
 };

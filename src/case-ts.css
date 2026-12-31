@@ -1,0 +1,849 @@
+/* TesseraSense case page. Additive to case.css; everything is scoped under
+   .case .ts so ai360 and the other pages are untouched. Palette: deep blue,
+   teal (the site accent) and metallic grey. */
+.case .ts {
+  --ts-deep: #0f1922;
+  --ts-blue: #6fa8dc;
+  --ts-steel: #8b98a5;
+  --ts-panel: #121a21;
+  --ts-line: #24303a;
+}
+.case .ts svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.case .ts figure {
+  margin: 0;
+}
+.case .ts .ts-fig {
+  border-radius: 12px;
+  border: 1px solid var(--ts-line);
+}
+
+/* Hero: wide panel, a little wider than the content column */
+.case .ts-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px 56px;
+  margin-inline: clamp(-120px, calc((1120px - 100vw) / 2 + 16px), 0px);
+  padding: 44px 0 20px;
+  padding-inline-start: 48px;
+  border-radius: 22px;
+  border: 1px solid var(--ts-line);
+  background:
+    radial-gradient(120% 90% at 70% 40%, #15232e 0%, transparent 60%),
+    linear-gradient(180deg, #0f171d, #0c1116);
+  overflow: hidden;
+}
+[dir="rtl"] .case .ts-hero {
+  background:
+    radial-gradient(120% 90% at 30% 40%, #15232e 0%, transparent 60%),
+    linear-gradient(180deg, #0f171d, #0c1116);
+}
+.case .ts-hero h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.case .ts-tagline {
+  margin: 10px 0 18px;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--accent-hover);
+}
+.case .ts-hero .sub {
+  margin: 0 0 12px;
+  font-size: 1.24rem;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 38ch;
+}
+.case .ts-hero .lede {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 40ch;
+}
+.case .ts-hero .pills {
+  margin-block-start: 18px;
+}
+.case .ts-hero .pills li.ts-status {
+  border-color: color-mix(in srgb, var(--status-research) 60%, transparent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--status-research) 12%, transparent);
+}
+.case .ts-hero .pills li.ts-status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--status-research);
+  vertical-align: 1px;
+}
+.case .ts-hero-fig {
+  margin-block: -24px -20px;
+}
+
+/* What I did: one numbered line under the hero, linked to the sections */
+.case .ts-did {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: start;
+  padding-block: 8px 4px;
+}
+.case .ts-did h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  padding-top: 18px;
+  white-space: nowrap;
+}
+.case .ts-did ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid color-mix(in srgb, var(--accent) 50%, var(--ts-line));
+}
+.case .ts-did li + li {
+  border-inline-start: 1px solid var(--ts-line);
+}
+.case .ts-did a {
+  display: block;
+  height: 100%;
+  padding: 16px 20px 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.case .ts-did a:hover b {
+  color: var(--accent-hover);
+}
+.case .ts-did small {
+  display: block;
+  font: 600 0.8rem var(--mono);
+  color: var(--accent);
+  margin-block-end: 6px;
+}
+[lang="he"] .case .ts-did small {
+  font-family: var(--font);
+  font-size: 0.9rem;
+}
+.case .ts-did b {
+  display: block;
+  font-size: 1.12rem;
+  margin-block-end: 4px;
+  color: var(--text);
+}
+.case .ts-did span {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #c9d1d9;
+}
+.case .ts-hero-fig figcaption {
+  margin: 0 0 12px;
+  padding-inline: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.case .ts-kit {
+  margin-block-start: 28px !important;
+}
+
+/* 09: decisions as forks: path not taken vs path taken */
+.case .ts-forks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+.case .ts-forks > li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 28px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ts-line);
+}
+.case .ts-forks h3 {
+  margin: 4px 0 6px;
+  font-size: 1.3rem;
+}
+.case .ts-forks p {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #c9d1d9;
+}
+.case .ts-forks small {
+  display: block;
+  margin-block-end: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.case .ts-fb {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-inline-start: 22px;
+  border-inline-start: 2px solid var(--ts-line);
+}
+.case .ts-off,
+.case .ts-on {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.case .ts-off {
+  border: 1px dashed #3a454e;
+}
+.case .ts-off p {
+  color: #8a96a1;
+}
+.case .ts-on {
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.case .ts-on p {
+  color: var(--text);
+  font-weight: 500;
+}
+.case .ts-off::before,
+.case .ts-on::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-start: -24px;
+  width: 22px;
+  border-top: 2px solid #3a454e;
+}
+.case .ts-on::before {
+  border-top-color: var(--accent);
+}
+.case .ts-fr {
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--accent);
+}
+
+/* 10: four worlds figure */
+.case .ts-worlds {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+.case .ts-wfig {
+  border: 0 !important;
+}
+.case .ts-worlds dl {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+.case .ts-worlds dt {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.case .ts-worlds dd {
+  margin: 2px 0 0;
+  font-size: 1.04rem;
+  color: #c9d1d9;
+}
+
+/* 11: role themes */
+.case .ts-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+}
+.case .ts-themes h3 {
+  margin-block-end: 8px;
+  font-size: clamp(1.4rem, 2.4vw, 1.7rem);
+  padding-block-start: 14px;
+  border-block-start: 2px solid color-mix(in srgb, var(--accent) 50%, var(--ts-line));
+}
+.case .ts-themes p {
+  font-size: 1.08rem;
+  margin-block-end: 12px;
+}
+
+/* Sections: shared bits */
+.case .ts .ts-n {
+  display: block;
+  font: 600 0.85rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+[lang="he"] .case .ts .ts-n {
+  font-family: var(--font);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+.case .ts .ts-note {
+  margin-block-start: 14px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.case .ts .ts-flag {
+  display: inline-block;
+  margin-block-start: 6px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px dashed color-mix(in srgb, var(--status-research) 55%, transparent);
+  font-size: 0.95rem;
+  color: #e6d3a3;
+}
+.case .ts .ts-big {
+  margin-block-start: 32px;
+  max-width: 58ch;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--text);
+}
+.case .ts .ts-sub {
+  margin: 22px 0 10px;
+  font-weight: 600;
+  color: var(--text);
+}
+.case .ts .ts-aside {
+  margin-block-start: 22px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* 01: three questions */
+.case .ts-q {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.case .ts-q h3 {
+  margin: 18px 0 8px;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+.case .ts-q p {
+  font-size: 1.04rem;
+  color: #c9d1d9;
+}
+
+/* 02: comparison */
+.case .ts-compare {
+  border-top: 1px solid var(--ts-line);
+}
+.case .ts-crow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.6fr) minmax(0, 3.4fr) minmax(0, 2fr);
+  gap: 24px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--ts-line);
+  align-items: baseline;
+}
+.case .ts-crow b {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.case .ts-crow span {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #c9d1d9;
+}
+.case .ts-chead span {
+  font: 600 0.8rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+[lang="he"] .case .ts-chead span {
+  font-family: var(--font);
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+.case .ts-deps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.case .ts-deps i {
+  font-style: normal;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  background: color-mix(in srgb, var(--ts-blue) 14%, transparent);
+  color: #cfe2f4;
+}
+
+/* 03: vision stages */
+.case .ts-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.case .ts-stages li {
+  position: relative;
+}
+.case .ts-stages li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 30%;
+  inset-inline-end: -32px;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+[dir="rtl"] .case .ts-stages li:not(:last-child)::after {
+  content: "←";
+}
+.case .ts-stages .ts-n {
+  margin-block-start: 16px;
+}
+.case .ts-stages h3 {
+  margin: 4px 0 6px;
+  font-size: 1.3rem;
+}
+.case .ts-stages p {
+  font-size: 1.04rem;
+  color: #c9d1d9;
+}
+
+/* 04: principles, big type in a two-column band */
+.case .ts-principles {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: start;
+}
+.case .ts-principles > header {
+  position: sticky;
+  top: 90px;
+  margin: 0;
+}
+.case .ts-principles ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.case .ts-principles li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ts-line);
+}
+.case .ts-principles li:first-child {
+  border-top: 1px solid var(--ts-line);
+}
+.case .ts-principles li .ts-n {
+  font-size: 1.1rem;
+  padding-top: 6px;
+}
+.case .ts-principles h3 {
+  margin-block-end: 6px;
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  line-height: 1.25;
+}
+.case .ts-principles li p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #c9d1d9;
+  max-width: 52ch;
+}
+
+/* 05: military and police, a distinct band so it reads clearly */
+.case .ts-defense {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--ts-blue) 40%, var(--ts-line));
+  background: linear-gradient(150deg, #122231, var(--ts-deep) 65%);
+}
+.case .ts-defense h3 {
+  margin-block-end: 14px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.25;
+}
+.case .ts-defense .eyebrow {
+  color: var(--ts-blue);
+}
+.case .ts-uses {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.case .ts-uses li {
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--ts-blue);
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* 06: challenge */
+.case .ts-chal {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+}
+
+/* 07: research stages, alternating */
+.case .ts-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 56px;
+}
+.case .ts-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.case .ts-steps li:nth-child(even) .ts-step-text {
+  order: 2;
+}
+.case .ts-steps h3 {
+  margin: 6px 0 12px;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+}
+.case .ts-steps p {
+  font-size: 1.1rem;
+  max-width: 54ch;
+}
+
+/* 08: method cycle */
+.case .ts-cycle {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+.case .ts-cycle figure {
+  max-width: 420px;
+  justify-self: center;
+  width: 100%;
+}
+.case .ts-cyc {
+  border: 0 !important;
+}
+.case .ts-cycle ol {
+  margin: 0;
+  padding-inline-start: 1.4em;
+  display: grid;
+  gap: 10px;
+}
+.case .ts-cycle li {
+  font-size: 1.06rem;
+  color: #c9d1d9;
+}
+.case .ts-cycle li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.case .ts-cycle li b {
+  color: var(--text);
+}
+
+/* 10: four worlds */
+.case .ts-wgrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--ts-line);
+}
+.case .ts-wgrid > div {
+  padding: 34px 40px;
+  background: var(--ts-panel);
+}
+.case .ts-wgrid > div:nth-child(odd) {
+  padding-inline-end: 96px;
+}
+.case .ts-wgrid > div:nth-child(even) {
+  padding-inline-start: 96px;
+}
+.case .ts-wgrid h3 {
+  margin-block-end: 8px;
+  font-size: 1.6rem;
+}
+.case .ts-wgrid p {
+  margin: 0;
+  font-size: 1.06rem;
+  color: #c9d1d9;
+}
+.case .ts-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--ts-deep);
+  font-weight: 700;
+  color: var(--accent-hover);
+  white-space: nowrap;
+}
+
+/* 11: role */
+.case .ts-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  margin: 0;
+}
+.case .ts-areas > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ts-line);
+}
+.case .ts-areas dt {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.case .ts-areas dd {
+  margin: 4px 0 0;
+  font-size: 1.04rem;
+  color: #c9d1d9;
+}
+.case .ts-who {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-block-start: 36px;
+}
+.case .ts-who > div {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--surface);
+  border-inline-start: 3px solid var(--accent);
+}
+.case .ts-who > div:nth-child(2) {
+  border-inline-start-color: var(--ts-blue);
+}
+.case .ts-who > div:nth-child(3) {
+  border-inline-start-color: var(--ts-steel);
+}
+.case .ts-who b {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 1.1rem;
+}
+.case .ts-who p {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #c9d1d9;
+}
+
+/* 12: status */
+.case .ts-status3 {
+  display: grid;
+  grid-template-columns: 6fr 4fr 4fr;
+  gap: 18px;
+}
+.case .ts-status3 > div {
+  padding: 24px 26px;
+  border-radius: 16px;
+  border: 1px solid var(--ts-line);
+  background: var(--surface);
+}
+.case .ts-status3 .ts-now {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--ts-line));
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface) 70%);
+}
+.case .ts-status3 .ts-goal {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--status-research) 55%, transparent);
+  background: transparent;
+}
+.case .ts-status3 h3 {
+  margin-block-end: 12px;
+  font-size: 1.25rem;
+}
+.case .ts-status3 ul {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  display: grid;
+  gap: 6px;
+}
+.case .ts-status3 li {
+  font-size: 1.02rem;
+  color: #c9d1d9;
+}
+
+/* Ending */
+.case .ts-end {
+  margin-block-start: 96px;
+  padding: 48px;
+  border-radius: 20px;
+  border: 1px solid var(--ts-line);
+  background:
+    radial-gradient(80% 120% at 85% 0%, #15232e, transparent 60%),
+    var(--ts-deep);
+}
+.case .ts-end h2 {
+  margin-block-end: 18px;
+  max-width: 24ch;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  line-height: 1.2;
+}
+.case .ts-end p {
+  max-width: 62ch;
+}
+.case .ts-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 22px;
+}
+
+@media (max-width: 1000px) {
+  .case .ts-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 28px 8px;
+  }
+  .case .ts-hero-fig {
+    margin: 8px -28px 0;
+  }
+  .case .ts-did {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .case .ts-did ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case .ts-forks > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .case .ts-principles,
+  .case .ts-defense {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case .ts-principles > header {
+    position: static;
+  }
+  .case .ts-crow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .case .ts-crow b {
+    grid-column: 1 / -1;
+  }
+  .case .ts-chead {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .case .ts-hero {
+    padding: 26px 18px 4px;
+    margin-block-end: 40px;
+  }
+  .case .ts-hero-fig {
+    margin: 4px -18px 0;
+  }
+  .case .ts-hero-fig svg {
+    width: 150%;
+    margin-left: -22%;
+  }
+  .case .ts-tagline {
+    font-size: 1.45rem;
+  }
+  .case .ts-did ol,
+  .case .ts-themes,
+  .case .ts-worlds,
+  .case .ts-q,
+  .case .ts-stages,
+  .case .ts-steps li,
+  .case .ts-areas,
+  .case .ts-who,
+  .case .ts-status3,
+  .case .ts-crow,
+  .case .ts-chal,
+  .case .ts-cycle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case .ts-q,
+  .case .ts-stages {
+    gap: 36px;
+  }
+  .case .ts-stages li:not(:last-child)::after,
+  [dir="rtl"] .case .ts-stages li:not(:last-child)::after {
+    content: none;
+  }
+  .case .ts-steps li {
+    gap: 20px;
+  }
+  .case .ts-steps li:nth-child(even) .ts-step-text {
+    order: 0;
+  }
+  .case .ts-crow {
+    gap: 6px;
+  }
+  .case .ts-defense {
+    padding: 24px 18px;
+  }
+  .case .ts-wgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case .ts-wgrid > div,
+  .case .ts-wgrid > div:nth-child(odd),
+  .case .ts-wgrid > div:nth-child(even) {
+    padding: 22px 20px;
+  }
+  .case .ts-core {
+    position: static;
+    transform: none;
+    display: block;
+    text-align: center;
+    border-radius: 0;
+    border: 0;
+    border-block: 1px solid var(--accent);
+  }
+  .case .ts-wgrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .case .ts-wgrid .ts-core {
+    order: 2;
+  }
+  .case .ts-wgrid > div:nth-child(n + 3) {
+    order: 3;
+  }
+  .case .ts-end {
+    padding: 28px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case .ts * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .case .ts-did li + li {
+    border-inline-start: 0;
+    border-top: 1px solid var(--ts-line);
+  }
+  .case .ts-did a {
+    padding: 14px 4px 10px;
+  }
+}
+@media (max-width: 760px) {
+  .case .ts-hero .ts-badge {
+    display: none;
+  }
+}

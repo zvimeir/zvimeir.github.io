@@ -6,6 +6,8 @@ import Contacts from "../../../Contacts.astro";
 import { imageAttrs } from "../../../images.mjs";
 import Media from "../../../Media.astro";
 import "../../../project.css";
+import "../../../case.css";
+import "../../../case-ts.css";
 export async function getStaticPaths() {
   const sites = await Promise.all(["en", "he"].map(portfolio));
   return sites.flatMap((site) =>
@@ -29,6 +31,7 @@ const labels = {
   docs: t("Documentation", "תיעוד"),
   video: t("Video", "סרטון"),
 };
+const isCase = p.layout === "case";
 const role = filled(p.role) ? p.role : "";
 const stack = p.stack.filter((s) => filled(s.name) && filled(s.why));
 const links = Object.keys(labels).filter((k) => p.links[k]);
@@ -49,6 +52,12 @@ const quick =
       <a href={home + "#projects"}>{he ? "→ פרויקטים" : "← Projects"}</a> /{" "}
       {p.title}
     </nav>
+    {isCase ? (
+      <article class="case" id="story">
+        <Content />
+      </article>
+    ) : (
+    <>
     <header class="title">
       <h1>
         {p.logo && (
@@ -185,6 +194,8 @@ const quick =
       </section>
       )}
     </article>
+    </>
+    )}
     <nav class="pn">
       {nearby.map((item, j) => (
         <a

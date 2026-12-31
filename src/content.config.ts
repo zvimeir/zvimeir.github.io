@@ -67,6 +67,8 @@ const original = copy
     order: z.number().default(999),
     draft: z.boolean().default(false),
     longform: z.boolean().default(false),
+    // "case": wide case-study layout; the Markdown body carries its own hero and sections.
+    layout: z.enum(["case"]).optional(),
     devStatus: z.enum(["live", "testing", "inUse"]).optional(),
     availability: z.enum(["repo", "private", "site"]).optional(),
     license: text.optional(),

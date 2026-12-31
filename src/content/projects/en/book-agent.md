@@ -8,7 +8,7 @@ stack: [{"name":"Python","why":"Store scanners, matching, translation check, evi
 variant: "tool"
 domain: ["ai-tools"]
 tech: ["python","claude","javascript"]
-status: "testing"
+status: "live"
 year: null
 cover: {"src":"/book-agent/library-hero.webp","alt":"A long row of shelves full of books in a library reading room, with readers at wooden tables beside them","fit":"cover"}
 hero: {"type":"image","src":"/book-agent/library-hero.webp","alt":"A long row of shelves full of books in a library reading room, with readers at wooden tables beside them","fit":"cover","caption":"Photo: Davide Cantelli, New York Public Library (CC0, via Wikimedia Commons)"}
@@ -16,7 +16,7 @@ links: {}
 featured: false
 order: 7
 longform: true
-devStatus: testing
+devStatus: live
 availability: private
 ---
 
@@ -115,4 +115,4 @@ The agent works the same way. It updates the list in conversation, under a lock,
 
 **robots.txt is the minimum.** The terms of use matter too, even when the data is right there.
 
-The agent is still officially in testing. Recommendations and help at book fairs are planned, not built.
+The agent is live. Recommendations and help at book fairs are planned, not built.

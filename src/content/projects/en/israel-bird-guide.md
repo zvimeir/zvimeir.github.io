@@ -14,7 +14,7 @@ logo: "/israel-bird-guide-logo.png"
 cover: {"src":"/birding/card.webp","alt":"Home page of the Israel Bird Guide site, with a hoopoe photo and species search"}
 hero: {"type":"image","src":"/israel-bird-guide-home.webp","alt":"Home page of the Israel Bird Guide site, with a hoopoe photo and species search","fit":"cover","caption":"The home page of israelbirdguide.com"}
 links: {"demo":"https://israelbirdguide.com/"}
-featured: true
+featured: false
 order: 1
 longform: true
 devStatus: live

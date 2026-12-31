@@ -2,7 +2,7 @@
 
 > Zvi Meir is an industrial engineer (B.Sc. Industrial Engineering & Management, Ruppin Academic Center) and founder. He spots problems in everyday life, work and study, measures and analyzes what is actually causing them, and solves them with logic and advanced tools, today mostly systems of AI agents he designs, directs and quality-checks. This site publishes some of those solutions, each told as a story: the problem he noticed, how he took it apart, and what he built. The site is in English and Hebrew; every page has both versions.
 
-Background, from the About section: combat soldier and ops-room commander, then intelligence officer, then innovation and technology officer; co-founder of ai360, a platform for small businesses; founder of TesseraSense, a Wi-Fi sensing startup for locating people trapped under rubble.
+Background, from the About section: combat soldier and ops-room commander, then intelligence officer, then innovation and technology officer; co-founder of ai360, a platform for small businesses; founder of TesseraSense, a wireless sensing startup for locating people trapped under rubble.
 
 ## About and contact
 

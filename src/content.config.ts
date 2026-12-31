@@ -126,9 +126,6 @@ export const collections = {
       lead: z.string().trim(),
       email: z.string().trim(),
       linkedin: text,
-      award: z
-        .object({ title: text, project: text, source: text, href: z.string().url() })
-        .optional(),
       timeline: z
         .array(
           z.object({

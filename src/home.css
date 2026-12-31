@@ -54,24 +54,6 @@
   color: var(--text);
 }
 
-/* Proof band */
-.proof {
-  padding-block: 8px 72px;
-}
-.award {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 10px;
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-.award-title {
-  color: var(--text);
-  font-weight: 600;
-}
-
 /* Shared card behaviour */
 .flag,
 .tile,

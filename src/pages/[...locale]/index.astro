@@ -80,15 +80,6 @@ const L = {
     </script>
   </section>
 
-  {a.award && (
-    <section class="wrap proof" aria-label={t("At a glance", "במבט אחד")}>
-      <p class="award">
-        <bdi lang="en">{a.award.project}</bdi> {t("won", "זכה בפרס")} <span class="award-title">{t(a.award.title.toLowerCase(), a.award.title) + "."}</span>{" "}
-        <a href={a.award.href} rel="noopener">{a.award.source} ↗</a>
-      </p>
-    </section>
-  )}
-
   <section class="wrap work" id="projects" aria-labelledby="projects-title">
     <h2 class="sec-title" id="projects-title">{t("Projects", "פרויקטים")}</h2>
 

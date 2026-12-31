@@ -33,7 +33,7 @@ def page(L, preview=False):
     band = [("15", L("חודשי מחקר ופיתוח במשרה מלאה", "months of full-time R&amp;D"), L("מסתיו 2025. את 12 הראשונים עשיתי לבד, לפני שמערכת הסוכנים הצטרפה.", "From autumn 2025. The first 12 I did alone, before the agent system joined.")),
             ("2", L("דורות של מערכות ניסוי", "generations of test systems"), L("תכננתי ובניתי אותם. השני נבנה על המסקנות מהראשון.", "I designed and built them. The second was built on what the first taught me.")),
             ("16", L("תרחישי בדיקה בסדרת הניסויים הראשונה", "test scenarios in the first experiment series alone"), L("כל תרחיש הוגדר מראש, וכולם תועדו בדוח של 101 עמודים.", "Each one defined in advance, all documented in a 101-page report.")),
-            (L("הודגם", "Shown"), L("בתנאי ניסוי", "under test conditions"), L("זיהוי של אדם באותו חדר, ובתוכו גם דופק. מבעד לקיר עוד לא.", "Detecting a person in the same room, and heart rate inside it. Through a wall: not yet."))]
+            (L("הודגם", "Shown"), L("בתנאי ניסוי", "under test conditions"), L("זיהוי אדם בקו ראייה, ודופק בתוך אותו חדר. מבעד לקיר: עוד לא.", "Detecting a person in line of sight, and heart rate in the same room. Through a wall: not yet."))]
     A(f'<section class="ts-band" aria-label="{L("המיזם במספרים", "The venture in numbers")}"><ul>')
     for big, h, p in band:
         A(f'<li><b class="ts-bnum">{big}</b><span class="ts-bh">{h}</span><span class="ts-bp">{p}</span></li>')
@@ -82,7 +82,7 @@ def page(L, preview=False):
     sec("challenge", "03", L("האתגר הטכנולוגי", "The technical challenge"), L("למדוד אות זה דבר אחד. להבין מה הוא מספר לנו זה דבר אחר.", "Measuring a signal is one thing. Understanding what it tells us is another."))
     A('<div class="split ts-chal"><div>')
     A(f'<p>{L("קירות, עצמים, תנועה ונוכחות אנושית משנים גלים אלקטרומגנטיים. אבל המדידה מערבבת החזרים מכמה מקורות, רעש והשפעות של מערכת המדידה עצמה, והיא לא עונה ישירות על השאלה מה יש מעבר למכשול.", "Walls, objects, motion and human presence all change electromagnetic waves. But a measurement mixes reflections from many sources, noise and effects of the measuring system itself, and doesn’t directly answer what is beyond the obstacle.")}</p>')
-    A(f'<p>{L("האתגר הוא לחלץ את הרכיבים שחשובים, ולדעת מה אפשר להסיק מהם באופן אמין. לשם כך הייתי צריך ללמוד לבד תחומים שלא היו חלק מההכשרה שלי:", "The challenge is to pull out the parts that matter, and to know what can reliably be concluded from them. That meant teaching myself fields that weren’t part of my training:")}</p><ul class="tags">' + "".join(f"<li>{x}</li>" for x in [L("פיזיקה של גלים", "Wave physics"), L("עיבוד אותות", "Signal processing"), L("חומרה", "Hardware"), L("תוכנה", "Software"), L("ניתוח נתונים", "Data analysis"), L("תכנון ניסויים", "Experiment design")]) + '</ul>')
+    A(f'<p>{L("האתגר הוא לחלץ את הרכיבים שחשובים, ולדעת מה אפשר להסיק מהם באופן אמין. לשם כך הייתי צריך לשלב כמה תחומים, ואת חלקם למדתי לבד מאפס:", "The challenge is to pull out the parts that matter, and to know what can reliably be concluded from them. That meant combining several fields, some of which I taught myself from scratch:")}</p><ul class="tags">' + "".join(f"<li>{x}</li>" for x in [L("פיזיקה של גלים", "Wave physics"), L("עיבוד אותות", "Signal processing"), L("חומרה", "Hardware"), L("תוכנה", "Software"), L("ניתוח נתונים", "Data analysis"), L("תכנון ניסויים", "Experiment design")]) + '</ul>')
     A(f'</div><figure>{F.challenge(L)}</figure></div></section>')
 
     # ------------------------------------------------------------ 04 journey
@@ -112,7 +112,7 @@ def page(L, preview=False):
                L("להמשיך, לשנות או לעצור, וכל תשובה פותחת את השאלה הבאה.", "Continue, change or stop, and every answer opens the next question.")]
     A(f'<div class="split ts-cycle"><figure>{F.cycle(L, cyc)}</figure><div><h3 class="ts-h3">{L("ככה מתקבלת כל החלטה", "How every decision gets made")}</h3><ol>' + "".join(f"<li><b>{c}.</b> {x}</li>" for c, x in zip(cyc, cyc_txt)) + '</ol></div></div>')
     if preview:
-        A(f'<figure class="ts-pending"><span class="ts-pend-tag">{L("מועמד · ממתין לאישור · מוצג רק בתצוגה המקומית", "Candidate · pending approval · local preview only")}</span><img src="/tessera-sense/_preview/C3_gen1_report_101pages.jpg" alt="{L("101 עמודי דוח הסיכום של דור 1, מוקטנים כך שאי אפשר לקרוא אותם", "The 101 pages of the Generation 1 summary report, shrunk so they can’t be read")}" loading="lazy"><figcaption>{L("דוח הסיכום של הדור הראשון: 101 עמודים, 16 תרחישים. מוקטן בכוונה כך שאי אפשר לקרוא.", "The Generation 1 summary report: 101 pages, 16 scenarios. Deliberately shrunk so it can’t be read.")}</figcaption></figure>')
+        A(f'<figure class="ts-pending"><span class="ts-pend-tag">{L("מועמד · ממתין לאישור · מוצג רק בתצוגה המקומית", "Candidate · pending approval · local preview only")}</span><img src="/tessera-sense/_preview/C3_gen1_report_101pages.jpg" loading="eager" alt="{L("101 עמודי דוח הסיכום של דור 1, מוקטנים כך שאי אפשר לקרוא אותם", "The 101 pages of the Generation 1 summary report, shrunk so they can’t be read")}"><figcaption>{L("דוח הסיכום של הדור הראשון: 101 עמודים, 16 תרחישים. מוקטן בכוונה כך שאי אפשר לקרוא.", "The Generation 1 summary report: 101 pages, 16 scenarios. Deliberately shrunk so it can’t be read.")}</figcaption></figure>')
     A('</section>')
 
     # ------------------------------------------------------------ 05 decisions
@@ -144,7 +144,7 @@ def page(L, preview=False):
         (L("נובמבר 2026", "November 2026"), L("לעצור כיוון מעניין", "Stopping an interesting direction"),
          [(K("המצב", "Situation"), L("כשהגילוי מאחורי קיר נתקע, משכתי את העבודה למיפוי של החדר. כעשרה ימים של עבודה נתנו תוצאות יפות ומעניינות.", "When through-wall detection stalled, I pulled the work toward mapping the room. About ten days of work gave nice, interesting results.")),
           (K("הבדיקה", "Check"), L("בסקירה של התקופה שאלתי שאלה פשוטה: האם זה מקרב אותי לאדם מאחורי קיר? התשובה הייתה לא.", "Reviewing the period, I asked one simple question: does this get me closer to a person behind a wall? The answer was no.")),
-          (K("ההחלטה", "Decision"), L("לעצור את הכיוון, גם כשהוא נראה טוב. מאז כל צעד נבדק מול המטרה האחת.", "Stop the direction, even though it looked good. Since then every step is checked against the one goal."))])]
+          (K("ההחלטה", "Decision"), L("לעצור את הכיוון, גם כשהוא נראה טוב. מאז כל צעד נבדק מול המטרה האחת.", "I stopped pursuing room mapping, even though it looked good. Since then every step is checked against the one goal."))])]
     A('<ol class="ts-stories">')
     for i, (when, h, rows_) in enumerate(stories):
         A(f'<li><header><span class="ts-n">0{i + 1}</span><span class="ts-when">{when}</span><h3>{h}</h3></header><dl>' + "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows_) + '</dl></li>')
@@ -156,7 +156,7 @@ def page(L, preview=False):
           "Because the gap is real: in rescue, minutes spent searching in the wrong place can cost lives. Today, seeing beyond a wall mostly takes expensive or limited tools, and if it can be made affordable, portable and simple, it reaches more teams. Search and rescue is the starting point, not necessarily the limit."))
     A('<div class="ts-defense">')
     A(f'<div class="ts-defense-text"><span class="eyebrow">{L("כיוון עתידי", "Future direction")}</span><h3>{L("שימוש צבאי ומשטרתי: אנשים וחללים מאחורי קירות", "Military and police use: people and voids behind walls")}</h3>')
-    A(f'<p>{L("לפני כניסה למבנה, כוח צבאי או משטרתי שואל את אותן שאלות: האם יש מישהו בחדר הבא, ואיפה יש חלל מוסתר. מידע כזה לפני שעוברים את הדלת יכול לשנות את ההחלטה איך ומתי להיכנס.", "Before entering a building, a military or police unit asks the same questions: is anyone in the next room, and where is a hidden space? Knowing that before the door can change how and when to go in.")}</p>')
+    A(f'<p>{L("לפני כניסה למבנה, כוח צבאי או משטרתי שואל את אותן שאלות: האם יש מישהו בחדר הבא, ואיפה יש חלל מוסתר. מידע כזה לפני שעוברים את הדלת יכול לשנות את ההחלטה איך ומתי להיכנס.", "Before entering a building, a military or police unit asks the same questions: is anyone in the next room, and where is a hidden space? Knowing this before entering can change how and when to go in.")}</p>')
     A(f'<ul class="ts-uses"><li>{L("זיהוי אנשים מאחורי קיר לפני כניסה", "Detecting people behind a wall before entry")}</li><li>{L("איתור חללים ומסתורים בתוך מבנה", "Finding voids and hiding places inside a building")}</li></ul>')
     A(f'<p>{L("מערכות כאלה לכוחות אכיפה כבר קיימות, וגם שם העלות, היכולת והפענוח הם שאלות פתוחות. העקרונות של TesseraSense (נגישות, ניידות ופשטות) רלוונטיים גם כאן.", "Such systems already exist for law enforcement, and there too cost, capability and interpretation are open questions. TesseraSense’s principles (affordability, portability, simplicity) are relevant here too.")}</p>')
     A(f'<p class="ts-flag">{L("כיוון אפשרי לעתיד, לא מוצר קיים. המיקוד כרגע: חיפוש והצלה.", "A possible future direction, not an existing product. The current focus is search and rescue.")}</p></div>')
@@ -169,8 +169,8 @@ def page(L, preview=False):
     sec("status", "07", L("התפקיד שלי ומצב המיזם", "My role and where it stands"), L("להוביל פרויקט שאין לו הוראות הרכבה", "Leading a project with no assembly instructions"),
         [L("ב־TesseraSense אין צוות שאפשר להעביר אליו חלק מהעבודה. את השאלה, את הדרישות, את מחקר השוק, את מערכות הניסוי, את הניסויים ואת ההחלטות עשיתי אני, כולל בתחומים שלא למדתי לפני כן. הדור הראשון ורוב הדור השני הם מחקר ופיתוח שעשיתי בעצמי.",
            "At TesseraSense there is no team to hand work to. The question, the requirements, the market research, the test systems, the experiments and the decisions were mine, including in fields I hadn’t studied before. Generation 1 and most of Generation 2 are research and development I did myself."),
-         L("מערכת הסוכנים מכפילה את קצב הניתוח והביקורת, לא מחליפה את ההחלטות, וגם היא הישג של הפרויקט.",
-           "The agent system multiplies the pace of analysis and review without replacing the decisions, and it is an achievement of the project too.")])
+         L("מערכת הסוכנים מאיצה את הניתוח והביקורת, לא מחליפה את ההחלטות, וגם היא הישג של הפרויקט.",
+           "The agent system speeds up analysis and review without replacing the decisions, and it is an achievement of the project too.")])
     hon = [("built", L("נבנה בפועל", "Built"), L("שני דורות של מערכות ניסוי, כלי איסוף וניתוח משלי, ותהליך ביקורת אוטומטי שרץ בהנחייתי.", "Two generations of test systems, my own capture and analysis tools, and an automated review process that runs under my direction.")),
            ("shown", L("הודגם בניסוי", "Shown in experiments"), L("זיהוי אמין של אדם באותו חדר, עם קשר עין. מידע על כיוון. דופק בתוך החדר.", "Reliable detection of a person in the same room, with line of sight. Direction information. Heart rate inside the room.")),
            ("failed", L("נבדק ולא הצליח", "Tried and failed"), L("זיהוי אמין של אדם מבעד לקיר. אף שיטה לא עברה את הביקורת.", "Reliable detection of a person through a wall. No method passed the control.")),
